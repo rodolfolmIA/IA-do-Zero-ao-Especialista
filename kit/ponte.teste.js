@@ -50,5 +50,8 @@ S.run('atualizarQuadro()');const Qd=S.abas['Mês a mês'].d;igual([Qd[0][6],Qd[1
 S.ui=['1'];S.run('desligarCelular()');igual([S.post({chave:a.chave,acao:'ola'}).ok,S.post({chave:b2.chave,acao:'ola'}).ok],[false,true],'desliga um e mantém o outro');S.ui=['9'];S.run('desligarCelular()');ok(/Não achei/.test(S.avisos.at(-1)),'número que não existe');
 ok(S.erros.every(x=>/^Claude \d|SyntaxError/.test(x)),'nenhum erro inesperado',S.erros);
 const man=JSON.parse(require('fs').readFileSync(O+'ponte/appsscript.json','utf8'));igual([man.oauthScopes.length,man.webapp.access,man.dependencies.enabledAdvancedServices.map(x=>x.userSymbol)],[7,'ANYONE_ANONYMOUS',['Gmail','Calendar']],'manifesto');
+// modelo do Claude citado na ponte tem de ser um dos que estão em ../fatos.js: saiu modelo novo, a ponte muda junto
+const idsDe=f=>new Set(require('fs').readFileSync(f,'utf8').match(/claude-(?:opus|fable|sonnet|haiku)-\d[\d-]*/g)||[]),hojeTem=idsDe(O+'../fatos.js'),naPonte=[...idsDe(O+'ponte/Codigo.gs')];
+ok(naPonte.length>1&&naPonte.every(x=>hojeTem.has(x)),'modelos citados em orcamento/ponte/Codigo.gs são os de fatos.js',{ponte:naPonte,fatos:[...hojeTem]});
 module.exports={n,ruim};
 if(require.main===module){ruim.forEach(x=>console.log('ERRADO: '+x));console.log(`Ponte: ${n-ruim.length} conferências certas, ${ruim.length} erradas.`);process.exit(ruim.length?1:0)}
