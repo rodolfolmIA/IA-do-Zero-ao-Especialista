@@ -11,6 +11,7 @@ Mudou alguma coisa? O caminho é este
      projeto do GitHub da lista do mês                 ../projetos.js. Veja "A lista do mês"
      tarefa, mapa ou regra de modelo e esforço         ../regras.js
      outra ferramenta da Bancada                       ../regras-mais.js
+     o aplicativo Orçamento da Família                 ../orcamento/. Veja "O aplicativo da família"
      números de uma planilha                           planilhas.py
   2. Dentro de kit/, rode:  node conferir.js
      Ele lista cada vídeo, capa, planilha, imagem e texto que ficou para trás e dá o comando para refazer.
@@ -19,10 +20,10 @@ Mudou alguma coisa? O caminho é este
 O selo dos vídeos
   Cada vídeo tem um selo em selos.json: a marca do que entrou nele (fala, voz, nomes, desenho e cena).
   Quando uma dessas coisas muda, o selo deixa de bater, e o conferidor diz qual vídeo e qual cena refazer.
-  O palco.html entra em todos: mudou uma linha dele, os 95 vídeos ficam para refazer.
+  O palco.html entra em todos: mudou uma linha dele, os 109 vídeos ficam para refazer.
   Não dá para gravar agora? node conferir.js --marcar "motivo" põe um aviso na página, embaixo de cada
   vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
-  A imagem de prévia do link, previa.png, também tem selo.
+  A imagem de prévia do link, previa.png, e as três telas do aplicativo da família também têm selo.
   Documentos do Word e o certificado são montados na hora, com o texto atual. Não têm como ficar para trás.
 
 A lista do mês: skills, conjuntos, agentes, times e projetos do GitHub
@@ -87,6 +88,26 @@ Gravar vídeos
 
   Imagem de prévia do link, a que aparece no WhatsApp (precisa de Node com Playwright):
     node previa.js                                               desenha ../previa.png e registra o selo
+  Telas do aplicativo na aula "O app da família no celular" (precisa de Node com Playwright):
+    node telas.js                                                abre o aplicativo, fotografa e registra o selo
+
+O aplicativo da família
+  Mora em ../orcamento/ e abre sozinho, no endereço do site com /orcamento/ no fim. Com ?demo=1, abre a Família Moreira.
+  Não passa pela entrada por e-mail do curso, para funcionar na tela inicial do celular.
+    contas.js, leitor.js, agenda.js   dinheiro, leitura e datas, sem tela. É o que os testes conferem
+    app.js, entrada.js, dividas.js, mais.js, olho.js, guarda.js, ponte.js, inicio.js, app.css   as telas
+    sw.js                             faz abrir sem internet. A lista ARQ diz o que ele guarda: arquivo novo entra nela
+    ponte/                            o código opcional que mora na planilha da família, e o guia de seis passos
+    vendor/                           bibliotecas de outras pessoas, com as licenças em LICENCAS.txt. Não se edita
+    telas/                            as três imagens da aula. Geradas, não se editam
+  As aulas "Orçamento da família" e "Sair das dívidas" e a ferramenta "Plano para sair das dívidas" usam o mesmo
+  contas.js. Mudou uma conta? Rode node orcamento.teste.js e node casa.teste.js: eles comparam aulas, planilhas e motor.
+  Mudou a ponte? Rode node ponte.teste.js: ele executa o código dela em um Google de mentira. Depois, prove em uma conta
+  de teste, porque a simulação não prova tudo.
+  Em sw.js, a linha "const V=" muda a cada publicação: é ela que avisa os celulares de que há versão nova.
+  O endereço do aplicativo está escrito em ../marca.js, ../lar.js, ../bancada.js, ../familia.js e ../orcamento/ponte/Codigo.gs.
+  Nada sai do aparelho por conta própria. Antes de juntar qualquer recurso que envie um dado, mude a página de
+  privacidade e peça o "sim" da pessoa na tela.
 
 Arquivos do kit
   roteiros.js     fala e cenas dos vídeos. É o que se edita
@@ -96,11 +117,16 @@ Arquivos do kit
   gerar.js        vídeos, capas e índice
   planilhas.py    dados e fórmulas das planilhas
   previa.js       imagem de prévia do link
+  telas.js        fotos do aplicativo da família
   conferir.js     conferidor
   radar.js        visita as fontes da lista do mês e diz o que mudou
   radar.json      a foto das fontes no dia da última revisão. Gerada, não se edita
   regras.teste.js, regras-mais.teste.js, vitrine.teste.js, rede.teste.js
-                  testes das ferramentas, da lista e do laboratório do prédio. O conferidor também roda os quatro
+                  testes das ferramentas, da lista e do laboratório do prédio
+  orcamento.teste.js, casa.teste.js, ponte.teste.js
+                  testes do dinheiro da família, dos números das 7 aulas de "Claude em casa" e da ponte com o Google.
+                  O conferidor roda os sete
+  google-falso.js planilha, Gmail e Agenda de mentira, para o teste da ponte
   radar.teste.js  teste do radar
   selos.json      selos. Gerado, não se edita
   base.js         o que os programas têm em comum
@@ -115,17 +141,21 @@ Onde fica cada aula
   cloudflare.js  as 3 aulas de Cloudflare, os casos do prédio, os 36 pedidos e os 5 documentos delas
   seguranca.js   as 5 aulas de Segurança, os laboratórios e os 6 documentos delas
   escritorio.js  as 5 aulas de Office, administrativo e Duet no escritório, os 78 pedidos e os 5 documentos delas
+  familia.js     as 3 aulas do orçamento da família e os 7 documentos delas
+  casa.js        as 4 aulas de curiosidades, as 12 histórias, os 48 pedidos da casa e os 6 documentos delas
   dicas.js       a aula "Uma parte por vez", os 2 documentos de dicas e a tabela de bolso de modelo e esforço
   bonus.js       as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
   docs.js        os documentos e códigos da biblioteca
   paginas.js     Preços e limites, projeto final, certificado, privacidade e sobre
   labs.js        os laboratórios de Segurança e o prédio da aula "Cloudflare do zero"
+  labs-casa.js   os 5 laboratórios de "Claude em casa"
 
-Onde ficam as 16 ferramentas da Bancada
+Onde ficam as 18 ferramentas da Bancada
   regras.js       modelo e esforço: as 38 tarefas, o mapa, as perguntas e o que fazer quando não fica bom
   regras-mais.js  outras 11: perguntas, contas e textos de cada uma
   equipe.js       "Monte o seu kit", "Fábrica de agente" e os seis agentes da equipe da casa
   rede.js         "Raio X do repositório" e "Que peças da Cloudflare usar?"
+  lar.js          "Plano para sair das dívidas" e "Dá para resolver em casa?"
   bancada.js      a tela de todas, dentro das aulas e na página Bancada
   lista.js        a tela da lista do mês, dentro das aulas e na página dela
   A ferramenta errou com o pedido de alguém? Some a frase em regras.teste.js, corrija a regra e rode o teste.

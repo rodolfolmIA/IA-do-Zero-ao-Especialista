@@ -9,7 +9,7 @@ const val=c=>c&&typeof c==='object'?c.v:c,fmt=(a,l,j)=>(l[j]&&typeof l[j]==='obj
 const mostra=(v,f)=>v===''||v==null?'':f==='m'?rs(+v):f==='d'?String(v).split('-').reverse().join('/'):f==='p'?num(v*100,1)+'%':f==='i'?num(v):f==='n'?num(v,Math.abs(v%1)>.001?1:0):typeof v==='number'?String(v).replace('.',','):v;
 
 /* ---------- fórmulas em português ---------- */
-const NF={SUMIFS:'SOMASES',SUMPRODUCT:'SOMARPRODUTO',SUM:'SOMA',IF:'SE',AND:'E',INDEX:'ÍNDICE',MATCH:'CORRESP',MAX:'MÁXIMO',RANK:'ORDEM',ABS:'ABS',INT:'INT'};
+const NF={SUMIFS:'SOMASES',SUMPRODUCT:'SOMARPRODUTO',SUM:'SOMA',IF:'SE',AND:'E',INDEX:'ÍNDICE',MATCH:'CORRESP',MAX:'MÁXIMO',RANK:'ORDEM',ABS:'ABS',INT:'INT',OR:'OU',MIN:'MÍNIMO',ROUND:'ARRED',COUNTIF:'CONT.SE',IFERROR:'SEERRO',DATE:'DATA',YEAR:'ANO',MONTH:'MÊS',DAY:'DIA',EOMONTH:'FIMMÊS',RATE:'TAXA',N:'N'};
 const ptf=f=>'='+f.split(/("[^"]*"|'[^']*'!)/).map((t,i)=>i%2?t:t.replace(/\b([A-Z]+)\(/g,(m,n)=>(NF[n]||n)+'(').replace(/,/g,';').replace(/(\d)\.(\d)/g,'$1,$2')).join('');
 const col=j=>j>25?col((j/26|0)-1)+col(j%26):String.fromCharCode(65+j);
 const cru=(v,f)=>v===''||v==null?'':f==='d'?String(v).split('-').reverse().join('/'):f==='p'?String(+(v*100).toFixed(4)).replace('.',',')+'%':typeof v==='number'?String(v).replace('.',','):v;
@@ -54,7 +54,7 @@ let ia=null;const mostraIa=()=>$$('.ia').forEach(b=>b.hidden=!ia);
 if(window.claude?.use){claude.use('downloads').then(n=>{baixa=n;mostraBx()}).catch(()=>{});claude.use('sample').then(n=>{ia=n;mostraIa()}).catch(()=>{})}
 const ERR={declined:'Tudo bem, nada foi salvo.',rate_limited:'Há outro pedido aberto. Espere um pouco e tente de novo.',host_unavailable:'Este aplicativo não salva arquivos. Abra o curso no navegador do computador.'};
 async function baixar(b,id,av){const d=D[id],v=b.textContent;b.disabled=true;b.textContent='Montando o arquivo…';av.textContent='';
-  try{const dado=d.tipo==='planilha'?await xlsx(id):d.tipo==='codigo'?d.cod:await docx(id);await salvaArq(d.tipo==='codigo'&&!/\.md$/.test(d.arq)?d.arq+'.txt':d.arq,dado);av.textContent='Arquivo pronto. '+(d.tipo==='planilha'?'Os dados são fictícios: troque pelos seus.':d.tipo==='codigo'&&!/\.md$/.test(d.arq)?'Tire o “.txt” do fim do nome antes de usar.':'Adapte antes de usar.')}
+  try{const dado=d.tipo==='planilha'?await xlsx(id):d.tipo==='codigo'?d.cod:await docx(id);const lerJa=/\.(md|txt)$/.test(d.arq);await salvaArq(d.tipo==='codigo'&&!lerJa?d.arq+'.txt':d.arq,dado);av.textContent='Arquivo pronto. '+(d.tipo==='planilha'?'Os dados são fictícios: troque pelos seus.':d.tipo==='codigo'&&!lerJa?'Tire o “.txt” do fim do nome antes de usar.':/\.txt$/.test(d.arq)?'Abra, leia e copie o texto inteiro.':'Adapte antes de usar.')}
   catch(e){av.textContent=ERR[e?.code]||'Não foi possível gerar o arquivo aqui. Use “Copiar pedido”: o Claude monta o mesmo arquivo para você.';if(['unavailable','not_granted','capability_disabled','capability_removed','host_unavailable','extension_not_enabled'].includes(e?.code)){baixa=null;mostraBx()}}
   b.disabled=false;b.textContent=v}
 // documento montado na hora, fora da biblioteca (projeto final)

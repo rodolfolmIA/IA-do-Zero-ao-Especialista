@@ -16,6 +16,8 @@ const MARCA={
     exemplo:{nome:'Vasco',artigo:'o',papel:'Exemplo',voz:'pm_alex',velocidade:1}},
   site:'https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/',
   repositorio:'https://github.com/rodolfolmIA/IA-do-Zero-ao-Especialista',
+  curto:'https://bit.ly/ia-do-zero-ao-especialista', // endereço para divulgar: leva ao site
+  aplicativo:'https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/orcamento/', // Orçamento da Família. Também está em lar.js, bancada.js, familia.js e orcamento/ponte/Codigo.gs
   // nomes que o curso já teve e que não podem mais aparecer em nenhum texto, vídeo ou arquivo
   antigos:['Oficina de Claude','Oficina-de-Claude','Dora','Alex'],
   // empresas e pessoas reais que já foram usadas em casos. Os casos do curso são todos inventados

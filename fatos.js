@@ -4,6 +4,7 @@
 // fichas: valores curtos usados nos textos, como {opus}, {api-opus} ou {apple-conta}. Mude aqui e o curso inteiro acompanha.
 // motores e niveis: TODOS os modelos e TODOS os níveis de esforço. A aula "Modelos e esforço", a tabela de bolso e a ferramenta da bancada
 // (regras.js) leem daqui, e o conferir.js cobra que nenhum fique de fora. Saiu ou entrou um modelo? Mude aqui primeiro.
+// o (opcional): como a aula apresenta o grupo na frase "... desta aula ficam em uma página com data e fonte".
 // usa: aulas que dependem do grupo. procura: expressões que o "node kit/conferir.js --fato <id>" usa para achar os textos a revisar.
 (raiz=>{
 // preço da API por milhão de tokens: [entrada, saída]
@@ -190,6 +191,58 @@ grupos:[
     ['Tempo de cada execução','6 minutos','6 minutos'],
     ['Destinatários de e-mail por dia','100','1.500']],
   fonte:[['Cotas do Apps Script','https://developers.google.com/apps-script/guides/services/quotas']]},
+{id:'dividas',o:'Tetos, prazos e direitos',t:'Dívidas no Brasil: tetos, prazos e direitos',visto:'26/12/2026',usa:['dividas','orcamento'],procura:['cheque especial','rotativo','\\bCET\\b','Desenrola','superendividamento','mínimo existencial','antecipa(?:r|ção)'],
+  cab:['Assunto','A regra','O que fazer com ela'],
+  lin:[
+    ['Cheque especial','Juro de no máximo 8% ao mês, para pessoa e MEI','8% ao mês dá 151,8% ao ano. Peça para trocar por um empréstimo com parcela'],
+    ['Cartão: o rotativo','Só dura até o vencimento da fatura seguinte. Depois, o banco precisa oferecer parcelamento em condição melhor','Não deixe rolar sozinho: peça a condição por escrito'],
+    ['Cartão: o teto','Juros e encargos do rotativo e do parcelamento da fatura não passam do valor original da dívida, desde janeiro de 2024','Uma fatura de R$ 1.000,00 não pode virar mais de R$ 2.000,00'],
+    ['CET, o custo efetivo total','Precisa ser informado antes de contratar, em porcentagem ao ano, com juros, tarifas, impostos e seguros','Compare propostas pelo CET e pelo total, e não pela parcela'],
+    ['Pagar antes','Quem adianta parcela ou quita tem desconto proporcional dos juros. Em contrato desde 10/12/2007, pessoa e microempresa não pagam tarifa por isso','Peça o valor para quitar hoje e compare com a soma das parcelas'],
+    ['Levar a dívida para outro banco','O saldo do cartão, inclusive parcelado, também pode mudar de banco','Só mude se o total novo for menor'],
+    ['Ver tudo o que está no seu CPF','Registrato, do Banco Central: relatório de graça, com conta gov.br prata ou ouro','Compare a lista com a sua'],
+    ['Dívida que passou da conta','Superendividamento: um plano com todos os credores, em até 5 anos, com a primeira parcela em até 180 dias. Fica de fora o financiamento da casa e a dívida com garantia real','Procon, Defensoria Pública ou Cejusc do tribunal'],
+    ['O que não pode ser tomado','O mínimo existencial, para as despesas básicas, é de R$ 600,00. O Supremo mandou rever esse valor todo ano','Confirme o valor do ano na hora de negociar'],
+    ['Novo Desenrola para famílias','Terminou em 31/08/2026','Mensagem dizendo que ainda está aberto é sinal de golpe']],
+  nota:'Vale para pessoa física no Brasil. Esta tabela não é orientação jurídica: para o seu caso, procure o Procon ou a Defensoria Pública.',
+  fonte:[['Cheque especial (Resolução 4.765/2019)','https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50875/Res_4765_v2_P.pdf'],['Rotativo do cartão (Resolução 4.549/2017)','https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50330/Res_4549_v1_O.pdf'],['Teto do cartão e portabilidade (Lei 14.690/2023, voto do CMN)','https://normativos.bcb.gov.br/Votos/CMN/202367/Voto_do_CMN_67_2023.pdf'],['CET (Resolução 3.517/2007)','https://normativos.bcb.gov.br/Lists/Normativos/Attachments/48005/Res_3517_v4_P.pdf'],['Código de Defesa do Consumidor, artigo 52 (Procon-SP)','https://www.procon.sp.gov.br/wp-content/uploads/2025/02/CDC_2025.pdf'],['Antecipar empréstimo (Procon-SP)','https://www.procon.sp.gov.br/antecipacao-de-emprestimo/'],['Registrato','https://www.gov.br/pt-br/servicos/obter-relatorio-do-sistema-de-informacoes-de-credito-scr'],['Superendividamento (cartilha do CNJ)','https://www.cnj.jus.br/wp-content/uploads/2022/08/cartilha-superendividamento.pdf'],['Mínimo existencial (Supremo, 2026)','https://noticias.stf.jus.br/postsnoticias/governo-federal-deve-revisar-anualmente-valor-do-minimo-existencial-em-negociacoes-de-superendividamento/']]},
+// as seis primeiras linhas aparecem no laboratório do controle remoto, na ordem de casa.js: mude o texto, e não a ordem
+{id:'tv',o:'Nomes e velocidades',t:'TV e internet: nomes dos ajustes e velocidades',visto:'26/12/2026',usa:['tv'],procura:['Auto Motion Plus','TruMotion','Motionflow','\\d+ Mbps','ESAQ','Anatel'],
+  cab:['O que incomoda','Como se chama na sua marca','Bom saber'],
+  lin:[
+    ['Filme com cara de novela','Samsung: Auto Motion Plus ou Nitidez da Imagem. LG: TruMotion. Sony: Motionflow. TCL: Action Smoothing','O modo Filmmaker já vem sem esse efeito'],
+    ['Imagem cortada nas bordas','LG: Proporção de tela, em 16:9 ou Original, com Just Scan ligado. Samsung: tamanho da imagem, na opção de ajustar à tela','Aplicativo de filme e decodificador têm um ajuste só deles'],
+    ['Tela que escurece sozinha','Samsung: Otimização de Brilho e Redução de Brilho, em Energia. LG: Etapa de Economia de Energia','Na Samsung, o Modo Inteligente trava os outros ajustes. Desligue antes'],
+    ['Voz baixa e música alta','LG: Clear Voice Pro, no modo de som. Samsung: Amplificar ou Amplificador de Voz Ativo','O da Samsung só funciona com o som saindo da própria TV'],
+    ['Voz fora de hora','LG: Sincronizar tela e som. Samsung: Atraso do áudio, na saída digital','Em caixa de som Bluetooth, a Samsung avisa que não há ajuste que resolva'],
+    ['Cor berrante e branco azulado','Troque o modo de imagem Dinâmico por Filme, Cinema ou Filmmaker. O nome muda, a ideia é a mesma','Dinâmico serve para sala muito clara. Filme, para sala escura'],
+    ['Vídeo que trava','A Netflix pede 3 Mbps em HD, 5 em Full HD e 15 em 4K, para cada tela ligada','Meça ao lado da TV, e não ao lado do roteador'],
+    ['Internet menor que a contratada','Aplicativos ESAQ e Anatel Qualidade, ou o site Brasil Banda Larga, todos de graça','O mínimo é 40% do contratado em cada medição e 80% na média do mês'],
+    ['TV box','Só com a marca da Anatel e o número do certificado, que você confere no site da agência','A Anatel achou programa espião em mais de 1,8 milhão de aparelhos piratas no Brasil']],
+  nota:'O caminho do menu muda com o ano da TV. Por isso a aula começa pela foto do menu. A Anatel prepara um canal oficial para testar a velocidade contratada, e as operadoras têm até 19/03/2027 para se adaptar.',
+  fonte:[['Samsung: ajustes de imagem','https://www.samsung.com/us/support/answer/ANS10006969/'],['Samsung: a tela muda de brilho sozinha','https://www.samsung.com/hk_en/support/tv-audio-video/how-to-troubleshoot-if-the-screen-brightness-of-your-samsung-tv-changes-automatically-or-is-too-dark/'],['Samsung: atraso do áudio','https://www.samsung.com/africa_pt/support/tv-audio-video/how-to-troubleshoot-audio-delay/'],['Samsung: Amplificador de Voz Ativo','https://www.samsung.com/au/support/tv-audio-video/active-voice-amplifier-on-samsung-tvs/'],['LG: imagem cortada','https://www.lg.com/us/support/help-library/how-to-fix-a-zoomedin-picture-or-cutoff-text-on-your-lg-tv-CT10000018-20155399003922'],['LG: tela escura','https://www.lg.com/us/support/help-library/how-to-fix-a-dark-or-dim-picture-on-your-lg-tv--20155311256311'],['LG: ouvir melhor a voz','https://www.lg.com/us/support/help-library/lg-tv-how-to-hear-dialogue-clearly-when-background-music-is-loud--20155047763772'],['LG: som fora de hora','https://www.lg.com/us/support/help-library/lg-tv-troubleshooting-audio-and-video-out-of-sync-on-webos-60--20153130430724'],['Sony: Motionflow','https://www.sony.com/electronics/support/articles/00153243'],['Netflix: velocidade recomendada','https://help.netflix.com/en/node/306'],['Anatel: medir a internet','https://www.gov.br/anatel/pt-br/dados/qualidade/qualidade-dos-servicos-/duvidas-frequentes/velocidade-da-banda-larga/22'],['Anatel: TV box pirata','https://www.gov.br/anatel/pt-br/regulado/fiscalizacao/combate-a-pirataria/riscos-ao-utilizar-equipamentos-piratas']]},
+{id:'casa',o:'Recursos e limites',t:'O Claude no celular e em casa',visto:'26/12/2026',usa:['app-familia','casa-carro','computador'],procura:['3D Builds','conector(?:es)? do (?:Gmail|Google)','Lembretes','modo de voz','ditado'],
+  cab:['O quê','Como está hoje','Plano'],
+  lin:[
+    ['Ler o Gmail e criar evento no Google Agenda','Pelos conectores. Criar, mudar e enviar pedem a sua aprovação, no modo Manual','Todos, inclusive o gratuito'],
+    ['Agenda, alarme e lembrete do próprio celular','No Android, cria evento, alarme e timer. No iPhone, cria evento e item em uma lista de Lembretes que já existe','Todos'],
+    ['Falar em vez de digitar','Ditado em 60 línguas. O modo de voz fala português, em teste. Escolha a língua antes','Todos'],
+    ['Foto e PDF na conversa','Até 20 arquivos por conversa. PDF de até 100 páginas é lido com as imagens. Acima disso, só o texto','Todos'],
+    ['Claude 3D Builds','Em teste. Você descreve a peça, com medidas e foto, e ele entrega o arquivo para a impressora 3D','Pro, Max e Ultra'],
+    ['Cartão do Claude na tela inicial, feito por você','Em teste. Android 12 ou mais novo, iPhone com iOS 26.4 ou mais novo','Pro, Max e Ultra'],
+    ['Ligar o banco ao Claude','A área de finanças pessoais só funciona nos Estados Unidos. No Brasil, use o PDF do extrato','Não disponível aqui']],
+  nota:'O que está em teste muda depressa. Se o botão não aparecer para você, atualize o aplicativo e confira o plano.',
+  fonte:[['Conector do Gmail','https://claude.com/docs/connectors/google/gmail'],['Conector do Google Agenda','https://claude.com/docs/connectors/google/calendar'],['Claude com os aplicativos do Android','https://support.claude.com/en/articles/11869629-use-claude-with-android-apps'],['Claude com os aplicativos do iPhone','https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps'],['Ditado','https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile'],['Modo de voz','https://support.claude.com/en/articles/11101966-use-voice-mode'],['Enviar arquivos','https://support.claude.com/en/articles/8241126-upload-files-to-claude'],['Claude 3D Builds','https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds'],['Finanças pessoais','https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude']]},
+{id:'pc',o:'Prazos e números',t:'Computador e celular: prazos, bateria e ajuda oficial',visto:'26/12/2026',usa:['computador'],procura:['Windows 10','Celular Seguro','ciclos','\\d+% livres'],
+  cab:['O quê','Como está hoje','O que fazer'],
+  lin:[
+    ['Windows 10','O suporte acabou em 14/10/2025. O programa de atualizações de segurança para casa vai até 12/10/2027','Inscreva o aparelho: sem custo com a cópia das configurações ligada, com 1.000 pontos da Microsoft ou por US$ 30. Se ele aceitar, passe para o Windows 11'],
+    ['Espaço livre no disco','A Microsoft recomenda deixar de 10% a 15% livres','Olhe em Configurações, Sistema, Armazenamento'],
+    ['Bateria do notebook com Windows','O comando powercfg /batteryreport cria um relatório com a capacidade de fábrica e a de hoje','Divida a de hoje pela de fábrica'],
+    ['Bateria do iPhone','Até o iPhone 14, guarda 80% depois de 500 ciclos. Do 15 em diante, depois de 1.000','Olhe em Ajustes, Bateria'],
+    ['Celular perdido ou levado','O Celular Seguro, do governo, avisa bancos e operadoras de uma vez','Cadastre antes, com uma pessoa de confiança. Não substitui o boletim de ocorrência, e o governo não manda link']],
+  nota:'O nome dos menus muda com a versão. Se não achar, peça ao Claude o caminho e diga a versão que aparece na tela.',
+  fonte:[['Microsoft: segurança estendida do Windows 10','https://www.microsoft.com/pt-br/windows/extended-security-updates'],['Microsoft: espaço livre no disco','https://learn.microsoft.com/windows-hardware/drivers/debugger/bug-check-0x24--ntfs-file-system'],['Microsoft: opções do powercfg','https://learn.microsoft.com/windows-hardware/design/device-experiences/powercfg-command-line-options'],['Apple: ciclos da bateria do iPhone','https://support.apple.com/pt-br/106348'],['Celular Seguro','https://www.gov.br/mj/pt-br/acesso-a-informacao/acoes-e-programas/celular-seguro']]},
 {id:'anpd',t:'Vazamento de dados pessoais: prazos no Brasil',visto:'24/12/2026',usa:['seguranca-empresa'],procura:['três dias úteis','3 dias úteis','ANPD'],
   cab:['O que fazer','Prazo'],
   lin:[

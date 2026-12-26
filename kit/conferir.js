@@ -6,8 +6,8 @@
 //   node conferir.js --selar planilhas  registra as planilhas (planilhas.py já faz isso no fim)
 const fs=require('fs'),path=require('path'),b=require('./base.js'),{MARCA,FATOS,R}=b,[,,op,arg]=process.argv;
 globalThis.window=globalThis;
-const RG=require('../regras.js'),RM=require('../regras-mais.js'),VT=require('../vitrine.js');require('../equipe.js');require('../rede.js'); // antes das aulas: a tabela de bolso nasce das regras, e a equipe e a rede põem 4 ferramentas na Bancada
-const carrega=()=>{for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','bonus','planilhas','docs'])new Function('window',b.le(f+'.js'))(globalThis);return MARCA.aplica({CURSO:globalThis.CURSO,DOCS:globalThis.DOCS,PLANILHAS:globalThis.PLANILHAS})};
+const RG=require('../regras.js'),RM=require('../regras-mais.js'),VT=require('../vitrine.js');require('../equipe.js');require('../rede.js');require('../lar.js'); // antes das aulas: a tabela de bolso nasce das regras, e estes três põem 6 ferramentas na Bancada
+const carrega=()=>{for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','familia','casa','bonus','planilhas','docs'])new Function('window',b.le(f+'.js'))(globalThis);return MARCA.aplica({CURSO:globalThis.CURSO,DOCS:globalThis.DOCS,PLANILHAS:globalThis.PLANILHAS})};
 const pronto=carrega(),C=pronto.CURSO,D=pronto.DOCS,ids=C.aulas.map(a=>a.id);
 const inteira=(s,o='u')=>new RegExp('(?<![\\p{L}\\p{N}_])(?:'+s+')(?![\\p{L}\\p{N}_])',o),lit=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // todo texto do curso, com o lugar onde ele está
@@ -20,7 +20,7 @@ const textos=(K,V)=>{const l=[],anda=(x,onde,parte)=>{if(typeof x==='string')l.p
   anda(MARCA.aplica(structuredClone(FATOS.grupos)),'página de fatos');VT.itens.forEach(x=>anda(x,'lista do mês, '+x.id));anda([VT.criterios,VT.limite,VT.fora,VT.hist,VT.P.criterios,VT.P.limite,VT.P.fora,VT.P.LIC],'lista do mês, página');return l};
 const acha=(testes)=>{const g={};textos(pronto,R).forEach(([o,p,s],i)=>{for(const r of testes){const m=s.match(r);if(m){const k=Math.max(0,m.index-32);(g[o]=g[o]||[]).push(`${p?p+': ':''}…${s.slice(k,m.index+m[0].length+44).replace(/\s+/g,' ')}…`);break}}});return g};
 // as ferramentas são programas: aqui a busca é linha por linha
-const FER=['regras.js','regras-mais.js','bancada.js','equipe.js','vitrine.js','lista.js','agentes.js','projetos.js','rede.js','cloudflare.js'],achaFer=(testes,g)=>{for(const f of FER)b.le(f).split('\n').forEach((s,i)=>{for(const r of testes){const m=s.match(r);if(m){const k=Math.max(0,m.index-32);(g['ferramentas, '+f]=g['ferramentas, '+f]||[]).push(`linha ${i+1}: …${s.slice(k,m.index+m[0].length+44).trim()}…`);break}}});return g};
+const FER=['regras.js','regras-mais.js','bancada.js','equipe.js','vitrine.js','lista.js','agentes.js','projetos.js','rede.js','cloudflare.js','lar.js'],achaFer=(testes,g)=>{for(const f of FER)b.le(f).split('\n').forEach((s,i)=>{for(const r of testes){const m=s.match(r);if(m){const k=Math.max(0,m.index-32);(g['ferramentas, '+f]=g['ferramentas, '+f]||[]).push(`linha ${i+1}: …${s.slice(k,m.index+m[0].length+44).trim()}…`);break}}});return g};
 const mostra=g=>{const k=Object.keys(g);if(!k.length)return console.log('Nada encontrado.');for(const o of k){console.log('\n'+o);[...new Set(g[o])].slice(0,6).forEach(x=>console.log('   '+x));if(g[o].length>6)console.log(`   e mais ${g[o].length-6}`)}
   const v=[...new Set(k.filter(x=>x.startsWith('vídeo ')).map(x=>x.slice(6)))];console.log(`\n${k.length} lugares.`+(v.length?` Vídeos: ${v.join(', ')}`:' Nenhum vídeo.'))};
 
@@ -49,13 +49,19 @@ const cop=[['palco.html','palco.txt'],['voz.py','voz.txt'],['planilhas.py','plan
 // imagem de prévia do link, e quem aponta para ela
 const pv=[],sp=S.previa||{};if(!b.tem('previa.png'))pv.push('previa.png não existe');else{if(sp.fonte!==require('./previa.js').fonte())pv.push('o nome, a frase ou um desenho mudou depois que previa.png foi feita');if(sp.saida!==b.arquivo('previa.png'))pv.push('previa.png não é a que o programa fez')}
 erro('Imagem de prévia do link',pv,['Dentro de kit/: node previa.js']);ok('Imagem de prévia do link em dia',pv);
+// telas do aplicativo da família, na aula "O app da família no celular"
+const tl=[],st=S.telas||{},TL=require('./telas.js');if(st.fonte!==TL.fonte())tl.push('o aplicativo mudou depois que as telas foram fotografadas');if(st.saida!==TL.saida())tl.push('as imagens em orcamento/telas não são as que o programa fez');
+erro('Telas do aplicativo da família',tl,['Dentro de kit/: node telas.js']);ok('Telas do aplicativo da família em dia',tl);
 // 4. nomes antigos e empresas reais, em todo arquivo de texto
-const arqs=[],lista=(p='')=>{for(const f of fs.readdirSync(path.join(b.raiz,p),{withFileTypes:true})){const q=p?p+'/'+f.name:f.name;if(f.isDirectory()){if(!/^(v|\.git|node_modules)$/.test(f.name))lista(q)}else if(/\.(js|html|md|gs|txt|py|json|yml)$|^(LICENSE|NOTICE)$/.test(f.name)&&q!=='marca.js')arqs.push(q)}};lista();
+const arqs=[],lista=(p='')=>{for(const f of fs.readdirSync(path.join(b.raiz,p),{withFileTypes:true})){const q=p?p+'/'+f.name:f.name;if(f.isDirectory()){if(!/^(v|\.git|node_modules|vendor)$/.test(f.name))lista(q)}else if(/\.(js|html|md|gs|txt|py|json|yml)$|^(LICENSE|NOTICE)$/.test(f.name)&&q!=='marca.js')arqs.push(q)}};lista();
 const nomes=[];for(const n of[...MARCA.antigos,...MARCA.semCaso]){const r=inteira(lit(n));for(const f of arqs)if(r.test(b.le(f)))nomes.push(`“${n}” ainda está em ${f}`)}
 erro('Nomes que não podem aparecer',nomes,['A lista fica em marca.js: antigos e semCaso']);ok('Nenhum nome antigo e nenhuma empresa real nos casos',nomes);
 // 5. fato que muda dentro de vídeo
 const fala=[];for(const id in R)R[id].c.forEach((c,i)=>{const t=JSON.stringify([c.d,c.f,c.p||0]),m=t.match(/US\$ ?\d[\d.,]*|(?:Opus|Fable|Sonnet|Haiku) \d[\d.]*|(?<![\p{L}\p{N}])(?:plano (?:Free|Pro|Max|Ultra|Team|Enterprise)|Enterprise)(?![\p{L}\p{N}])/u);if(m)fala.push(`${id}, cena ${i+1}: “${m[0]}”`)});
 erro('Preço, versão ou plano dentro de vídeo',fala,['Tire do roteiro e aponte para a página “Preços e limites”']);ok('Nenhum vídeo fala preço, versão de modelo ou plano',fala);
+// letra com acento, sozinha entre dois sinais: a voz diz o nome do acento (“É: eu devo?” vira “É agudo”)
+const soltas=[];for(const id in R)R[id].c.forEach((c,i)=>c.f.forEach(f=>{const m=f.match(/(?:^|[.:;,!?…] )[ÀÁÂÃÉÊÍÓÔÕÚ](?=[:;,.!?…])/iu);if(m)soltas.push(`${id}, cena ${i+1}: “${f.slice(Math.max(0,m.index-20),m.index+30)}”`)}));
+erro('Letra solta que a voz lê errado',soltas,['Junte a letra com outra palavra, sem sinal depois dela']);
 // 6. estrutura
 const F=b.icones(),e=[],conta={};C.assuntos.forEach(a=>a.aulas.forEach(i=>{conta[i]=(conta[i]||0)+1;if(!ids.includes(i))e.push(`assunto ${a.id}: a aula ${i} não existe`)}));
 C.aulas.forEach(a=>{const p=t=>e.push(`aula ${a.id}: ${t}`);if(conta[a.id]!==1)p('precisa estar em um assunto, e só um');if(!F[a.icone])p(`o desenho ${a.icone} não existe`);for(const t of['teoria','exemplo'])if(!R[`${a.id}-${t}`])p('falta o vídeo de '+t);(a.docs||[]).forEach(d=>D[d]||p(`o documento ${d} não existe`));
@@ -69,7 +75,7 @@ textos(pronto,R).forEach(([o,p,s])=>{const m=s.match(/\{(curso|teoria|exemplo|[a
  // ferramentas: identificador único, aula que existe e links com destino
  const fs1=['modelos',...RM.FERRAS.map(f=>f.id)],alvo={aula:ids,bancada:fs1,doc:Object.keys(D),fato:FATOS.grupos.map(g=>g.id),assunto:C.assuntos.map(a=>a.id),lista:['agentes','projetos','equipe',...VT.itens.map(x=>x.id)]};if(new Set(fs1).size!==fs1.length)e.push('duas ferramentas com o mesmo id');
  RM.FERRAS.forEach(f=>[f.aula,...(f.mais||[])].forEach(i=>ids.includes(i)||e.push(`ferramenta ${f.id}: a aula ${i} não existe`)));
- for(const f of FER)for(const m of b.le(f).matchAll(/#(aula|bancada|doc|fato|assunto|lista)-([a-z][a-z0-9-]*)(?!\$)/g))if(!alvo[m[1]].includes(m[2]))e.push(`${f}: o link ${m[0]} não leva a lugar nenhum`)}
+ for(const f of[...FER,'familia.js','casa.js'])for(const m of b.le(f).matchAll(/#(aula|bancada|doc|fato|assunto|lista)-([a-z][a-z0-9-]*)(?!\$)/g))if(!alvo[m[1]].includes(m[2]))e.push(`${f}: o link ${m[0]} não leva a lugar nenhum`)}
 erro('Estrutura do curso',e);ok(`${C.aulas.length} aulas em ${C.assuntos.length} assuntos, ${Object.keys(D).length} arquivos e ${C.desafio.length} perguntas no desafio, sem ponta solta`,e);
 // 7. números e nome nos textos fixos
 const T={aulas:C.aulas.length,assuntos:C.assuntos.length,'v[ií]deos|videoaulas':Object.keys(R).length,arquivos:Object.keys(D).length,ferramentas:RM.FERRAS.length+1},fx=[];
@@ -94,8 +100,8 @@ const cad=FATOS.motores.flatMap(m=>[[FATOS.fichas[m.k],`fichas: ${m.k}, com a ve
  for(const x of LB){const y=RG.entende(x[0]),t=y.tipo&&RG.tipo(y.tipo),d=t&&RG.decide(t,y.aj);if(!d||d.i<x[1][0]||d.i>x[1][1]||d.e<x[2][0]||d.e>x[2][1])me.push(`laboratório: a ferramenta discorda do gabarito em “${x[0]}”`)}
  const V=R['modelos-teoria'].c;falta('vídeo modelos-teoria',fora(JSON.stringify(V),[...NM,...NV]));for(const l of V.flatMap(x=>x.k==='tabela'?x.d[1]:[])){const m=FATOS.motores.find(m=>m.nome===l[0]);if(m&&l[1]!==NV[m.padrao])me.push(`vídeo modelos-teoria: diz que o ${m.nome} começa no ${l[1]}, e fatos.js diz ${NV[m.padrao]}`)}
  for(const l of R['modelos-tarefas'].c.flatMap(x=>x.k==='tabela'?x.d[1]:[])){const y=RG.entende(l[0]),t=y.tipo&&RG.tipo(y.tipo),d=t&&RG.decide(t,y.aj),r=d&&`${RG.nome(d.m)}, ${NV[d.e]}`;if(r!==l[1])me.push(`vídeo modelos-tarefas: “${l[0]}” diz ${l[1]}, e a ferramenta indica ${r||'nada'}`)}
- for(const n of['regras.teste.js','regras-mais.teste.js','rede.teste.js']){let t;try{t=require('./'+n)}catch(x){me.push(`${n}: parou no meio (${x.message})`);continue}t.ruim.slice(0,8).forEach(x=>me.push(`${n}: ${x}`))}}
-erro('Modelos, esforço e ferramentas',me,['Os modelos e os níveis moram em fatos.js (motores e niveis). As tarefas, o mapa e as perguntas, em regras.js.','A aula fica em curso.js, id "modelos". Depois de mudar: node regras.teste.js, node regras-mais.teste.js e node rede.teste.js']);
+ for(const n of['regras.teste.js','regras-mais.teste.js','rede.teste.js','orcamento.teste.js','casa.teste.js','ponte.teste.js']){let t;try{t=require('./'+n)}catch(x){me.push(`${n}: parou no meio (${x.message})`);continue}t.ruim.slice(0,8).forEach(x=>me.push(`${n}: ${x}`))}}
+erro('Modelos, esforço e ferramentas',me,['Os modelos e os níveis moram em fatos.js (motores e niveis). As tarefas, o mapa e as perguntas, em regras.js.','A aula fica em curso.js, id "modelos". Depois de mudar: node regras.teste.js, node regras-mais.teste.js e node rede.teste.js. O dinheiro da família: node orcamento.teste.js, node casa.teste.js e node ponte.teste.js']);
 ok(`${NM.length} modelos e ${NV.length} níveis de esforço em toda a aula, nos vídeos e na ferramenta. ${RM.FERRAS.length+1} ferramentas com as regras testadas`,me);
 // 8b. lista do mês: as regras da lista, da equipe e das duas ferramentas. O radar (radar.js) olha as fontes na internet; aqui só se olha o que está no curso
 const lm=[],nomes1=C.aulas.map(a=>a.nome);{let t;try{t=require('./vitrine.teste.js');t.ruim.slice(0,20).forEach(x=>lm.push(x))}catch(x){lm.push(`vitrine.teste.js: parou no meio (${x.message})`)}

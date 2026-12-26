@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia da ponte: Orçamento da Família</title>
+<meta name="description" content="Seis passos para ligar o Orçamento da Família à planilha, ao Gmail e à agenda da sua conta Google.">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../app.css">
+<style>
+main{max-width:760px;padding:28px 16px 80px}.passo{margin-top:16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;padding:20px 18px}
+.passo>b{font-size:30px;line-height:1;font-weight:750}.passo>div>*+*{margin-top:10px}.passo ol,.ajuda ol{list-style:decimal;padding-left:22px}.passo li+li,.ajuda li+li{margin-top:6px}
+td,th{text-align:left!important;vertical-align:top;padding:9px 10px 9px 0!important}.rola{overflow-x:auto}.ajuda>*+*{margin-top:10px}details{border-top:1px solid var(--friso)}details>*+*{margin-bottom:12px}
+.leia{max-height:min(420px,60vh);overflow:auto;padding:14px;border:1px solid var(--friso);border-radius:10px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;tab-size:2;white-space:pre}.passo>div{min-width:0}
+@media (max-width:420px){.passo{grid-template-columns:1fr}.passo>b{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Ligar o aplicativo ao Google da família</h1>
+<p style="margin-top:10px;font-size:19px">Um pequeno programa na planilha de vocês junta os celulares, acha contas no Gmail e põe os vencimentos na agenda. É opcional: o aplicativo funciona sem ele.</p>
+<div class="prova" style="margin-top:16px"><p><b>Faça no computador, com a conta que recebe as contas da casa.</b> Os dados ficam nessa conta. O curso não recebe nada. Em conta de empresa ou de escola, a administração pode bloquear alguns passos.</p></div>
+
+<section class="papel passo"><b aria-hidden="true">1</b><div><h2>Crie a planilha</h2>
+<p>Abra <a href="https://sheets.new" target="_blank" rel="noopener noreferrer">sheets.new</a> e dê um nome, como <b>Orçamento da casa</b>.</p></div></section>
+
+<section class="papel passo"><b aria-hidden="true">2</b><div><h2>Cole o código</h2>
+<ol><li>Na planilha, abra <b>Extensões, Apps Script</b>.</li><li>Apague o que estiver no arquivo <b>Código.gs</b>.</li><li>Copie o código daqui e cole lá.</li><li>Clique no disquete, <b>Salvar projeto</b>.</li></ol>
+<div class="botoes"><button class="forte" data-copia="codigo">Copiar o código</button><button data-ver="codigo" aria-expanded="false" aria-controls="ver-codigo">Ler antes de copiar</button></div><pre class="leia" id="ver-codigo" tabindex="0" aria-label="Código da ponte" hidden></pre></div></section>
+
+<section class="papel passo"><b aria-hidden="true">3</b><div><h2>Cole a lista de permissões</h2>
+<p>Esta lista pede ao Google só o necessário, e nada além dela.</p>
+<ol><li>À esquerda, abra <b>Configurações do projeto</b>, a engrenagem.</li><li>Marque <b>Mostrar arquivo de manifesto "appsscript.json" no editor</b>.</li><li>Volte ao <b>Editor</b> e abra o arquivo <b>appsscript.json</b>.</li><li>Troque tudo pelo texto daqui e salve.</li></ol>
+<div class="botoes"><button class="forte" data-copia="permissoes">Copiar as permissões</button><button data-ver="permissoes" aria-expanded="false" aria-controls="ver-permissoes">Ler antes de copiar</button></div><pre class="leia" id="ver-permissoes" tabindex="0" aria-label="Lista de permissões" hidden></pre></div></section>
+
+<section class="papel passo"><b aria-hidden="true">4</b><div><h2>Prepare a planilha</h2>
+<ol><li>Volte ao arquivo <b>Código.gs</b>.</li><li>Na barra de cima, escolha a função <b>preparar</b> e clique em <b>Executar</b>.</li><li>Clique em <b>Revisar permissões</b> e escolha a sua conta.</li><li>Aparece "O Google não verificou este app". É esperado: o app é o código que você acabou de colar. Clique em <b>Avançado</b> e em <b>Acessar</b>.</li><li>Marque todas as caixas e continue.</li></ol>
+<details><summary>O que cada permissão faz</summary><div class="rola"><table><thead><tr><th>O Google pergunta</th><th>Para que serve</th></tr></thead><tbody>
+<tr><td>Ver, editar, criar e excluir planilhas</td><td>Gravar nesta planilha. O Google não oferece uma permissão de uma planilha só para este tipo de programa. No código, a única que ele abre é a sua: procure por <b>openById</b>.</td></tr>
+<tr><td>Ver mensagens e configurações do Gmail</td><td>Ler as contas com o marcador <b>Contas da casa</b>. Só leitura: não apaga, não responde e não envia.</td></tr>
+<tr><td>Criar agendas e mexer nelas</td><td>Criar a agenda <b>Contas da casa</b>. As suas outras agendas não aparecem para ele.</td></tr>
+<tr><td>Enviar e-mail por você</td><td>Mandar para você mesmo o link do celular e, se você ligar, o resumo de segunda.</td></tr>
+<tr><td>Conectar a um serviço externo</td><td>Conferir o endereço da ponte. Se você puser uma chave, também falar com o Claude.</td></tr>
+<tr><td>Funcionar quando você não está</td><td>Mandar o resumo toda segunda de manhã.</td></tr>
+<tr><td>Ver o endereço de e-mail da conta</td><td>Saber para quem mandar o link e o resumo.</td></tr></tbody></table></div>
+<p>Não quer que ele leia o Gmail? No passo 3, apague a linha que tem <b>gmail.readonly</b>. O resto funciona.</p></details></div></section>
+
+<section class="papel passo"><b aria-hidden="true">5</b><div><h2>Publique o endereço</h2>
+<ol><li>Clique em <b>Implantar, Nova implantação</b>.</li><li>Na engrenagem, escolha <b>App da Web</b>.</li><li>Em <b>Executar como</b>, deixe <b>Eu</b>. Em <b>Quem pode acessar</b>, deixe <b>Qualquer pessoa</b>.</li><li>Clique em <b>Implantar</b> e copie o endereço que termina em <b>/exec</b>.</li></ol>
+<p class="suave">"Qualquer pessoa" quer dizer que o endereço responde sem pedir login. Sem a chave de um celular ligado, ele não mostra nada.</p></div></section>
+
+<section class="papel passo"><b aria-hidden="true">6</b><div><h2>Ligue os celulares</h2>
+<ol><li>Volte à planilha e recarregue a página. Aparece o menu <b>Orçamento</b>.</li><li>Escolha <b>Ligar um celular</b>, cole o endereço e dê um nome ao aparelho.</li><li>Um link chega no seu e-mail. No Android, abra nele e confirme.</li><li>No iPhone, segure o botão do e-mail e copie o link. No aplicativo, abra <b>Mais, Google da família</b> e cole.</li></ol>
+<p>Repita para cada pessoa da casa. Cada aparelho tem a própria chave: se um sumir, você desliga só ele.</p></div></section>
+
+<section class="ajuda"><h2>Contas que chegam no Gmail</h2>
+<ol><li>No Gmail do computador, clique no ícone de filtros da busca.</li><li>Em <b>Contém as palavras</b>, escreva: <b>fatura OR boleto OR vencimento OR "sua conta"</b>. Clique em <b>Criar filtro</b>.</li><li>Marque <b>Aplicar o marcador</b> e crie o marcador <b>Contas da casa</b>.</li><li>Marque também <b>Aplicar filtro às conversas correspondentes</b> e conclua.</li></ol>
+<p>No aplicativo, em <b>Mais, Google da família</b>, toque em <b>Procurar contas novas</b>. Ele mostra o que achou, e você confere antes de guardar.</p></section>
+
+<section class="ajuda"><h2>Agenda para a casa toda</h2><p>Depois de pôr as contas na agenda pelo aplicativo, abra o Google Agenda no computador. Em <b>Contas da casa</b>, escolha <b>Configurações e compartilhamento</b> e convide as pessoas. Cada uma liga os próprios avisos, porque o aviso é de cada conta.</p></section>
+
+<section class="ajuda"><h2>Ler com o Claude</h2><p>Para o documento que o aplicativo não conseguiu ler. Crie uma chave em <a href="https://platform.claude.com" target="_blank" rel="noopener noreferrer">platform.claude.com</a>, só para isto e com limite de gasto. Na planilha, escolha <b>Orçamento, Chave do Claude</b>. O uso da API é pago à parte da assinatura do Claude, e o arquivo vai para a Anthropic, que pode guardá-lo por até 30 dias.</p><p>Sem chave, dá no mesmo com um passo a mais: em <b>Mais, Pedir ajuda ao Claude</b>, copie o pedido, mande o arquivo na sua conversa e cole a resposta no aplicativo.</p></section>
+
+<section class="ajuda"><h2>Cortar o acesso</h2><ul style="list-style:disc;padding-left:22px"><li>De um celular: na planilha, <b>Orçamento, Desligar um celular</b>.</li><li>De todos: no Apps Script, <b>Implantar, Gerenciar implantações, Arquivar</b>.</li><li>Do programa inteiro: em <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">conexões da Conta do Google</a>, remova o projeto. Depois, apague a planilha.</li></ul>
+<p>Quem pode editar a planilha vê tudo o que está nela e pode abrir o código. Compartilhe só com a família.</p></section>
+
+<section class="ajuda"><h2>Se algo não funcionar</h2>
+<details><summary>"Este endereço não respondeu"</summary><p>Em <b>Implantar, Gerenciar implantações</b>, confira se o acesso está em <b>Qualquer pessoa</b>. "Qualquer pessoa com Conta do Google" não serve.</p></details>
+<details><summary>Mudei o código e nada aconteceu</summary><p>Publique de novo: <b>Implantar, Gerenciar implantações</b>, lápis, <b>Versão: Nova versão</b>, <b>Implantar</b>. O endereço continua o mesmo, e os celulares seguem ligados.</p></details>
+<details><summary>O menu Orçamento não aparece</summary><p>Recarregue a planilha e espere alguns segundos. Se ainda faltar, confira se o código foi salvo no Apps Script <b>desta</b> planilha.</p></details>
+<details><summary>"Falta ligar o serviço de Gmail" ou "de agenda"</summary><p>Refaça o passo 3 e execute <b>preparar</b> de novo. Depois, publique uma <b>Nova versão</b>.</p></details>
+<details><summary>Copiei o aplicativo para o meu endereço</summary><p>No começo do código, troque o endereço da linha <b>const APP</b> pelo seu. É para lá que o link do celular leva.</p></details></section>
+<p class="peq suave" style="margin-top:28px">Conferido em dezembro de 2026. Os nomes dos menus do Google podem mudar.</p>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="guia.js"></script>
+</body>
+</html>

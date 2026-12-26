@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "Orçamento da Família",
+  "short_name": "Orçamento",
+  "description": "Fale o gasto, fotografe a nota, traga o extrato em PDF e saia das dívidas com um plano. Os dados ficam no seu celular.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d3e8df",
+  "theme_color": "#d3e8df",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    {"src": "icones/icone.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icones/icone-cheio-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Falar um gasto", "short_name": "Falar", "url": "./#falar", "icons": [{"src": "icones/icone-192.png", "sizes": "192x192"}]},
+    {"name": "Contas da semana", "short_name": "Contas", "url": "./#contas", "icons": [{"src": "icones/icone-192.png", "sizes": "192x192"}]},
+    {"name": "Plano das dívidas", "short_name": "Dívidas", "url": "./#dividas", "icons": [{"src": "icones/icone-192.png", "sizes": "192x192"}]}
+  ],
+  "share_target": {
+    "action": "./receber",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "titulo",
+      "text": "texto",
+      "url": "endereco",
+      "files": [{"name": "arquivos", "accept": ["application/pdf", ".pdf", "image/*", "text/csv", ".csv", "application/x-ofx", ".ofx", "text/plain"]}]
+    }
+  }
+}

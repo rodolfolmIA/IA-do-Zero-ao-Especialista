@@ -3,6 +3,7 @@
 // O que a pessoa escreve fica na memória da página, para não se perder entre a aula e a bancada. Não é enviado nem guardado.
 window.BANCADA=({C,$,$$,E,X,copia,app,ico,K})=>{
 const R=window.REGRAS,RM=window.REGRASMAIS,num=X._t.le,clona=x=>JSON.parse(JSON.stringify(x));
+const APP='https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/orcamento/';
 const LOCAL='O que você escreve fica só nesta tela: não é enviado nem guardado.';
 const MOD={id:'modelos',aula:'modelos',n:'Qual modelo e qual esforço?',f:'Escreva o que você quer pedir. A ferramenta indica o modelo e o esforço, diz por quê e entrega o pedido pronto.',
   tr:'Traga três tarefas suas: uma rápida, uma de trabalho e uma difícil. Rode uma delas na indicação e depois um nível abaixo. Se as respostas forem iguais, fique com o de baixo.'};
@@ -12,7 +13,8 @@ const MARCADO={microsoft:{b:0},google:{b:1}};
 // aulas sem ferramenta própria: qual das outras ajuda a levar o assunto para um caso seu
 const PERTO={conheca:['lugares','modelos'],fluencia:['conversar','boas-praticas'],artifacts:['lugares'],conectores:['lugares'],tarefas:['agente','lugares'],duet:['duet-seguranca'],'duet-dia':['duet-seguranca'],'duet-ideias':['duet-seguranca'],
   code:['modelos'],'code-avancado':['agente','modelos'],'github-recursos':['raiox'],'github-claude':['raiox','modelos'],'github-ideias':['raiox'],'cloudflare-claude':['cloudflare','modelos'],'cloudflare-ideias':['cloudflare'],'publicar-seguro':['cloudflare'],'seguranca-codigo':['modelos'],'seguranca-empresa':['seguranca-diaria'],
-  'office-excel':['boas-praticas'],'office-textos':['conversar'],'office-outlook':['seguranca-diaria'],administrativo:['organizacao'],'duet-escritorio':['duet-seguranca'],financeiro:['boas-praticas'],faturamento:['boas-praticas'],estoque:['boas-praticas']};
+  'office-excel':['boas-praticas'],'office-textos':['conversar'],'office-outlook':['seguranca-diaria'],administrativo:['organizacao'],'duet-escritorio':['duet-seguranca'],financeiro:['boas-praticas'],faturamento:['boas-praticas'],estoque:['boas-praticas'],
+  orcamento:['dividas'],'app-familia':['por-partes','apps'],curiosidades:['por-partes','resolver']};
 const daAula=a=>FS.find(f=>f.aula===a.id)||FS.find(f=>f.mais?.includes(a.id));
 // a aula de Skills tem duas: a fábrica e o kit. A primeira fica em #fer, as outras em #fer-<id>
 const dasAulas=a=>{const l=FS.filter(f=>f.aula===a.id),u=daAula(a);return l.length?l:u?[u]:[]};
@@ -40,7 +42,7 @@ const PC=[
   ['nm',b=>`<div class="ops">${b.nm.map(x=>`<button type="button" data-nm="${E(x)}">Esconder ${E(x)}</button>`).join('')}</div>`],
   ['cp',b=>b.arq?`<div class="b-cod" tabindex="0">${E(b.cp)}</div><div class="ops">${COP}<button type="button" class="bx" data-arq hidden>Baixar ${E(b.arq[0])}</button>${b.zip?`<button type="button" class="bx" data-zip hidden>Baixar em ZIP, para enviar ao Claude</button>`:''}</div><p class="av" role="status"></p>`:`<div class="b-cx"><div class="cxt">${E(b.cp)}</div><div class="ops">${COP}</div></div>`],
   ['ed',(b,S)=>editavel(S.ed[b.t]?.de===b.ed?S.ed[b.t].tx:b.ed,b.t)],
-  ['lk',b=>`<ul class="tl">${b.lk.map(([t,u])=>`<li><a href="${E(u)}">${E(t)}</a></li>`).join('')}</ul>`]];
+  ['lk',b=>`<ul class="tl">${b.lk.filter((x,i,l)=>x[1]!==location.hash||l.length<2).map(([t,u])=>`<li><a href="${E(u)}">${E(t)}</a></li>`).join('')}</ul>`]];
 // blocos curtos vão de dois em dois; tabela, texto para copiar e o que sobra sozinho ocupam a linha inteira
 const larga=b=>!!(b.lar||b.tab||b.ed!=null||b.cp!=null||b.cm||b.nm||!b.t);
 function blocos(bl,S,N){let par=0;return`<div class="b-bl">${bl.map((b,i)=>{const px=bl[i+1];let l=larga(b);if(l)par=0;else{par++;l=par%2===1&&(!px||larga(px))}
@@ -209,6 +211,14 @@ const GR=id=>window.FATOS.grupos.find(g=>g.id===id),p2=(t,p)=>`<h2 class="p-t" t
 const nivel=e=>`<span class="p-e"><i style="--e:${e+1}" aria-hidden="true"></i>${NV[e]}</span>`;
 const PECAS={
 'lista-skills':()=>K.bloco('skills'),'lista-agentes':()=>K.bloco('agentes'),'lista-projetos':()=>K.bloco('projetos'),licencas:()=>K.licencas(),equipe:()=>K.equipe(),
+// telas de verdade do aplicativo da família, tiradas por kit/telas.js com os dados inventados do exemplo
+'app-telas':()=>p2('Três telas do aplicativo','Abra o exemplo no celular e encontre cada uma. Tudo o que aparece nele foi inventado: pode mexer à vontade.')
+  +`<div class="f-tl" tabindex="0" role="group" aria-label="Três telas do aplicativo, lado a lado">${[['inicio','Início','Quanto ainda dá para gastar, e quanto isso é por dia.','Tela de início do aplicativo: quanto ainda dá para gastar no mês, o valor por dia e o que vence nos próximos dias.'],
+    ['conferir','Conferir','A foto fica ao lado do que foi lido. Nada entra sem o seu toque.','Tela de conferência: a foto do cupom, o valor lido, a data, o lugar e a categoria, com o botão de guardar.'],
+    ['dividas','Dívidas','Em que mês cada uma acaba, e quanto de juro a fila evita.','Tela das dívidas: a fila, o mês em que cada dívida acaba e os juros até o fim.']]
+    .map(([a,t,x,alt])=>`<figure><img src="orcamento/telas/${a}.webp" width="390" height="780" loading="lazy" alt="${alt}"><figcaption><b>${t}</b>${x}</figcaption></figure>`).join('')}</div>
+  <div class="ops"><a class="bt pri" href="${APP}?demo=1" target="_blank" rel="noopener">Abrir o exemplo</a><a class="bt" href="${APP}" target="_blank" rel="noopener">Começar com a minha casa</a></div>
+  <p class="nota">O aplicativo abre sem cadastro, em outra aba. O que você anotar fica só no seu celular.</p>`,
 perguntas:()=>p2('Quatro perguntas que decidem','O caminho, o tamanho e a repetição escolhem o modelo. O risco do erro escolhe o esforço. A ferramenta do laboratório faz estas mesmas perguntas.')
   +X.tab(['Pergunta','Pede o mais leve','No meio','Pede mais'],R.DECIDE),
 niveis:()=>{const g=GR('esforco');return p2(g.t,'O nome muda conforme o lugar: Baixo, no aplicativo, é <code>low</code> na API e no Claude Code.')

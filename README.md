@@ -6,9 +6,13 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 
 **Abrir o curso:** https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/
 
+**Endereço curto:** https://bit.ly/ia-do-zero-ao-especialista
+
+**Aplicativo Orçamento da Família:** https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/orcamento/ (com [dados inventados para experimentar](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/orcamento/?demo=1))
+
 ## O que tem aqui
 
-- **44 aulas em 7 assuntos** (as 8 extras levam o selo Bônus):
+- **51 aulas em 8 assuntos** (as 8 extras levam o selo Bônus):
   - **Primeiros passos:** Conheça o Claude; Modelos e esforço; Claude onde você está
   - **Pedir e conferir:** Pedir bem; Usar com juízo; Uma parte por vez; Boas práticas
   - **Ferramentas do dia a dia:** Projetos e memória; Criar com artifacts; Conectores e pesquisa; Skills; Delegar tarefas inteiras; Agentes
@@ -16,14 +20,17 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
   - **Sistemas e programação:** Claude Code (duas aulas); GitHub do zero; Todos os recursos do GitHub; Claude dentro do GitHub; O que fazer com GitHub e Claude; Cloudflare do zero; Cloudflare com o Claude; O que fazer com Cloudflare e Claude; API, agentes e MCP; Microsoft 365; Google Workspace; Apps para Android e iPhone
   - **Segurança:** Segurança no uso diário; Golpes e ordens escondidas; Segurança em projetos e código; Publicar na internet com segurança; Implantar com segurança na empresa
   - **Claude na empresa:** Projetos de IA na empresa; Claude no Excel; Claude no Word e no PowerPoint; Outlook e os quatro juntos; Rotinas administrativas; Claude Duet no Office e no administrativo; Financeiro; Faturamento; Estoque
-- **95 vídeos curtos**, com transcrição e perguntas no meio: Stella apresenta a teoria, e Vasco mostra os exemplos
-- **16 ferramentas na Bancada:** a pessoa escreve o próprio caso e recebe a resposta na hora. Qual modelo e qual esforço usar, qual Claude abrir, o que falta no pedido, como repartir um projeto, que skills e agentes instalar, se um projeto do GitHub serve para o trabalho, que peças da Cloudflare usar, como escrever um agente, quanto conferir, o que pode colar, quanto a API custa por mês e outras. Nada do que ela escreve é guardado
+  - **Claude em casa:** Orçamento da família; Sair das dívidas; O app da família no celular; TV, som e internet; Computador e celular; Casa, carro e hobbies; O que já fizeram com o Claude
+- **109 vídeos curtos**, com transcrição e perguntas no meio: Stella apresenta a teoria, e Vasco mostra os exemplos
+- **18 ferramentas na Bancada:** a pessoa escreve o próprio caso e recebe a resposta na hora. Qual modelo e qual esforço usar, qual Claude abrir, o que falta no pedido, como repartir um projeto, que skills e agentes instalar, se um projeto do GitHub serve para o trabalho, que peças da Cloudflare usar, como escrever um agente, quanto conferir, o que pode colar, quanto a API custa por mês, que dívida pagar primeiro, se dá para consertar em casa e outras. Nada do que ela escreve é guardado
+- **Um aplicativo de celular de verdade, o Orçamento da Família:** lê o cupom pela foto, o extrato e a fatura em PDF e o gasto falado, compara três jeitos de pagar as dívidas e põe os vencimentos na agenda. Os números ficam no aparelho, e o aplicativo abre sem internet. O código está em `orcamento/`
+- **Doze histórias reais** do que já fizeram com o Claude, com a fonte, o que deu errado e como fazer a sua
 - **A lista do mês:** as melhores skills, os melhores agentes e os melhores projetos do GitHub no momento, por tipo de trabalho. Cada ficha diz quando usar, o cuidado, por onde começar, o primeiro pedido e como saber se valeu. Nos projetos, diz também o que a licença deixa fazer. A lista é revista todo mês
 - **Seis agentes prontos, em português,** que leem e apontam, sem a chave de mudar arquivo
 - **Um método próprio**, os cinco passos da bancada: riscar, separar, provar, medir e assinar
-- **Exercícios com gabarito**, quizzes, laboratórios interativos e um desafio final com 46 perguntas
+- **Exercícios com gabarito**, quizzes, laboratórios interativos e um desafio final com 53 perguntas
 - **Projeto final** avaliado por régua e certificado de curso livre
-- **45 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
+- **58 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
 - **Preços e limites** em uma página só, com data e fonte
 - **Convites com aprovação:** quem administra convida por nome e e-mail, cada aluno pode enviar 2 convites por mês, e a entrada só vale depois da aprovação
 - **Barra de progresso** em cada aula e a tela “Meu progresso”, com a opção de marcar a aula como assistida ou não assistida
@@ -67,7 +74,7 @@ O passo a passo está nas [instruções do kit](kit/LEIA.txt), em “A lista do 
 | `index.html` | a página |
 | `marca.js` | nome, autoria, subtítulo, avisos, personagens e endereços |
 | `fatos.js` | modelos, preços, planos, limites e prazos, com data e fonte |
-| `regras.js`, `regras-mais.js`, `equipe.js`, `rede.js`, `bancada.js` | as 16 ferramentas da Bancada: as regras e a tela |
+| `regras.js`, `regras-mais.js`, `equipe.js`, `rede.js`, `lar.js`, `bancada.js` | as 18 ferramentas da Bancada: as regras e a tela |
 | `vitrine.js`, `projetos.js`, `lista.js` | a lista do mês: os dados e a tela |
 | `agentes.js`, `equipe.js` | a aula de Agentes e os seis agentes prontos |
 | `curso.js` | as 13 aulas principais, o guia e o desafio |
@@ -77,6 +84,9 @@ O passo a passo está nas [instruções do kit](kit/LEIA.txt), em “A lista do 
 | `seguranca.js` | as 5 aulas de Segurança |
 | `labs.js` | os laboratórios de Segurança e o prédio da aula “Cloudflare do zero” |
 | `escritorio.js` | as 5 aulas de Office, administrativo e Duet no escritório |
+| `familia.js`, `casa.js` | as 7 aulas de Claude em casa: o orçamento da família e as curiosidades |
+| `labs-casa.js` | os 5 laboratórios de Claude em casa |
+| `orcamento/` | o aplicativo Orçamento da Família, a ponte opcional para o Google e as bibliotecas, com as licenças |
 | `dicas.js` | a aula “Uma parte por vez”, os documentos de dicas e a tabela de bolso de modelo e esforço |
 | `bonus.js` | as 8 aulas bônus, os assuntos, os exercícios, o glossário e as trilhas por perfil |
 | `docs.js`, `planilhas.js` | os documentos, os códigos e as planilhas da biblioteca |
@@ -96,10 +106,11 @@ O passo a passo está nas [instruções do kit](kit/LEIA.txt), em “A lista do 
 - Curso independente. Não é produzido, patrocinado nem certificado pela Anthropic. Claude e Anthropic são marcas da Anthropic, PBC, citadas apenas para identificar a ferramenta ensinada.
 - Os textos são originais, e cada aula aponta para as páginas oficiais que serviram de fonte.
 - As skills, os agentes e os projetos da lista do mês são de quem os criou, cada um com a própria licença. O curso indica e aponta para a fonte, sem copiar. Só os seis agentes da casa foram escritos aqui.
-- As pessoas, as empresas e os números dos casos são inventados. A narração usa voz sintética.
+- As pessoas, as empresas e os números dos casos são inventados. As histórias da aula “O que já fizeram com o Claude” são reais, e cada uma aponta para a fonte. A narração usa voz sintética.
 - Preços, planos e regras mudam. O conteúdo foi conferido em 26/12/2026.
 - O certificado é de curso livre. O curso não promete emprego, renda nem certificação oficial, e não substitui orientação contábil, fiscal, jurídica ou de segurança da informação.
 - O código do Google que aparece na aula foi testado só em simulação, e a fórmula do Power Apps não foi executada. A receita do GitHub Actions teve só a sintaxe conferida. Teste com dados fictícios antes de usar. O conector de consulta das aulas de Cloudflare foi testado em um simulador, no computador, e não em uma conta de verdade. O código da entrada por e-mail já roda no site, e o dos convites foi testado em simulação.
+- O aplicativo Orçamento da Família foi testado com celulares simulados, notas e extratos inventados e um Google de mentira. A leitura de foto e de PDF erra às vezes: por isso, ele mostra tudo antes de gravar. Ele ajuda a fazer conta, e não substitui o banco, o Procon nem um advogado.
 
 ## Direitos e créditos
 

@@ -76,7 +76,13 @@
 ["Cloudflare", "cláudi flér"],
 ["\\bWorker\\b", "uôrker"],
 ["\\bRollback\\b", "roubéqui"],
-["\\bClaim\\b", "clêimi"]
+["\\bClaim\\b", "clêimi"],
+["\\bKnuth\\b", "Canúti"],
+["\\b[Nn]otebook\\b", "nôuti búqui"],
+["\\b[Pp]neu\\b", "pinêu"],
+["\\bComeço pelo\\b", "Coméço pelo"],
+["mais gosto é", "mais gósto é"],
+["que não para,", "que não pára,"]
 ],
 "som-leia": "Corrige o som de uma palavra: [palavra como está no roteiro depois da troca acima, fonema que o programa gera, fonema certo]. Para ver os fonemas: python voz.py fonemas \"frase\".",
 "som": [
