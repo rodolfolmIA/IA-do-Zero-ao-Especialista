@@ -46,7 +46,7 @@ const itens=[
  p:'Desenhe em Mermaid o caminho de um pedido na minha loja: cliente, estoque, pagamento e entrega. Use até dez caixas, com nomes curtos em português.',
  m:'Quem não estava na conversa entendeu o desenho sozinho.',
  ini:['Abra excalidraw.com.','No menu, escolha “Mermaid para Excalidraw”.','Cole o texto do Claude e arraste o que quiser.'],
- site:'https://excalidraw.com',ex:{lic:'MIT'},rad:{rep:'excalidraw/excalidraw'}},
+ site:'https://excalidraw.com',ex:{lic:'MIT',est:138103},rad:{rep:'excalidraw/excalidraw'}},
 
 {id:'buzz',n:'Buzz',de:'Chidi Williams',selo:'comunidade',lc:'livre',alc:['instala'],onde:['pronto'],proj:['texto','gestao','estudo'],pt:1,
  f:'Transforma áudio e vídeo em texto dentro do seu computador, sem enviar a gravação.',
@@ -57,7 +57,7 @@ const itens=[
  p:'Esta é a transcrição de uma reunião de 40 minutos. Corrija os erros óbvios, marque com [conferir] o que for dúvida e liste decisões, tarefas com dono e perguntas em aberto. [cole o texto]',
  m:'Você ouviu três trechos do áudio, e os três batem com o texto.',
  ini:['Em Releases, no GitHub, baixe o instalador do seu sistema.','Escolha português e um modelo pequeno, para testar.','Exporte em texto e leia antes de levar ao Claude.'],
- ex:{lic:'MIT'},rad:{rep:'chidiwilliams/buzz'}},
+ ex:{lic:'MIT',est:23673},rad:{rep:'chidiwilliams/buzz'}},
 
 {id:'stirling-pdf',n:'Stirling PDF',de:'Stirling PDF',selo:'marca',lc:'livre',alc:['instala'],onde:['pronto'],proj:['gestao','texto','numero'],pt:1,
  f:'Mais de 50 ferramentas de PDF: juntar, separar, assinar, tarjar, converter e ler texto de imagem.',
@@ -68,7 +68,7 @@ const itens=[
  p:'Este contrato já está tarjado. Liste as cláusulas com prazo, valor e multa, com o número da página. Onde houver tarja, escreva “tarjado” e não tente adivinhar.',
  m:'O documento saiu certo e não passou por nenhum site desconhecido.',
  ini:['Na página do projeto, escolha a versão para computador.','Abra uma cópia do PDF, e nunca o original.','Faça a operação e confira página por página.'],
- site:'https://docs.stirlingpdf.com',ex:{lic:'MIT, com partes de licença própria'},rad:{rep:'Stirling-Tools/Stirling-PDF'}},
+ site:'https://docs.stirlingpdf.com',ex:{lic:'MIT, com partes de licença própria',est:99920},rad:{rep:'Stirling-Tools/Stirling-PDF'}},
 
 {id:'languagetool',n:'LanguageTool',de:'LanguageTool',selo:'marca',lc:'biblioteca',alc:['abre'],onde:['pronto'],proj:['texto','estudo'],pt:1,
  f:'Confere ortografia, concordância e crase em português e em mais de 20 outras línguas.',
@@ -79,7 +79,7 @@ const itens=[
  p:'Estes são os avisos do corretor sobre o meu texto. Diga quais são erro, quais são questão de estilo e quais eu ignoro, com o motivo em uma linha. [cole os avisos]',
  m:'O texto saiu limpo, e você aprendeu uma regra que não conhecia.',
  ini:['Abra languagetool.org e escolha português do Brasil.','Cole um texto sem dado de ninguém.','Leia cada aviso antes de aceitar.'],
- site:'https://languagetool.org',ex:{lic:'LGPL 2.1'},rad:{rep:'languagetool-org/languagetool'}},
+ site:'https://languagetool.org',ex:{lic:'LGPL 2.1',est:15411},rad:{rep:'languagetool-org/languagetool'}},
 
 {id:'actual',n:'Actual Budget',de:'comunidade do Actual',selo:'comunidade',lc:'livre',alc:['instala'],onde:['pronto'],proj:['numero'],pt:2,
  f:'Controle do dinheiro da casa: cada real ganha um destino antes de ser gasto.',
@@ -90,7 +90,7 @@ const itens=[
  p:'Transforme este extrato em CSV com data no formato AAAA-MM-DD, descrição e valor com ponto. Saída fica negativa. Já tirei nome, agência e conta. [cole aqui]',
  m:'O saldo do programa bate com o do banco.',
  ini:['Baixe a versão para Windows, Mac ou Linux em actualbudget.org.','Crie uma conta com o saldo de hoje.','Importe um mês só, para testar.'],
- site:'https://actualbudget.org',ex:{lic:'MIT'},rad:{rep:'actualbudget/actual'}},
+ site:'https://actualbudget.org',ex:{lic:'MIT',est:31067},rad:{rep:'actualbudget/actual'}},
 
 {id:'grist',n:'Grist Desktop',de:'Grist Labs',selo:'marca',lc:'apache',alc:['instala'],onde:['pronto'],proj:['numero','gestao'],pt:1,
  f:'Planilha com jeito de sistema: tabelas ligadas, telas de ficha e fórmulas, sem internet.',
@@ -101,7 +101,7 @@ const itens=[
  p:'Na minha planilha de pedidos, o nome do cliente se repete em cada linha. Proponha as tabelas, as colunas de cada uma e como elas se ligam. Ainda não escreva fórmula.',
  m:'Você troca o telefone do cliente em um lugar só.',
  ini:['Em Releases, no GitHub, baixe o instalador.','Importe uma cópia da planilha.','Crie a primeira ligação entre duas tabelas.'],
- ex:{lic:'Apache 2.0'},rad:{rep:'gristlabs/grist-desktop'}},
+ ex:{lic:'Apache 2.0',est:557},rad:{rep:'gristlabs/grist-desktop'}},
 
 {id:'zotero',n:'Zotero',de:'Corporation for Digital Scholarship',selo:'grupo',lc:'rede',alc:['instala'],onde:['pronto'],proj:['estudo','texto'],pt:1,
  f:'Guarda artigos, livros e páginas e monta a lista de referências no formato pedido.',
@@ -112,7 +112,7 @@ const itens=[
  p:'Anexei três artigos que guardei. Compare em uma tabela a pergunta, o método e a conclusão de cada um. Cite a página de cada afirmação.',
  m:'Toda citação do texto abre uma obra que existe.',
  ini:['Baixe em zotero.org, com o botão para o navegador.','Guarde uma página e veja a ficha que ele cria.','No Word, insira a primeira citação.'],
- site:'https://www.zotero.org',ex:{lic:'AGPL 3.0'},rad:{rep:'zotero/zotero'}},
+ site:'https://www.zotero.org',ex:{lic:'AGPL 3.0',est:16309},rad:{rep:'zotero/zotero'}},
 
 {id:'anki',n:'Anki',de:'comunidade do Anki',selo:'comunidade',lc:'rede',alc:['instala'],onde:['pronto'],proj:['estudo'],pt:1,
  f:'Cartões de memória que voltam no dia em que você está quase esquecendo.',
@@ -123,7 +123,7 @@ const itens=[
  p:'Com este capítulo, faça 20 cartões de pergunta e resposta, um fato por cartão. Separe as duas partes com ponto e vírgula e diga a página de cada um.',
  m:'Em duas semanas, você acerta a maioria sem pensar muito.',
  ini:['Baixe em apps.ankiweb.net.','Crie um baralho e importe o arquivo de texto.','Reveja dez minutos por dia.'],
- site:'https://apps.ankiweb.net',ex:{lic:'AGPL 3.0'},rad:{rep:'ankitects/anki'}},
+ site:'https://apps.ankiweb.net',ex:{lic:'AGPL 3.0',est:33743},rad:{rep:'ankitects/anki'}},
 
 {id:'penpot',n:'Penpot',de:'Penpot',selo:'marca',lc:'arquivo',alc:['abre'],onde:['pronto'],proj:['visual','sistema'],pt:1,
  f:'Desenha telas, cartazes e protótipos no navegador, com a equipe junto.',
@@ -134,7 +134,7 @@ const itens=[
  p:'Este é o código que o Penpot mostrou para a tela de inscrição. Monte a página em HTML e CSS com as mesmas medidas e cores. Depois liste o que não deu para copiar. [cole o código]',
  m:'Lado a lado, a página pronta e o desenho parecem a mesma coisa.',
  ini:['Abra penpot.app e crie a conta.','Abra um modelo da comunidade.','Mude cor e texto antes de criar do zero.'],
- site:'https://penpot.app',ex:{lic:'MPL 2.0'},rad:{rep:'penpot/penpot'}},
+ site:'https://penpot.app',ex:{lic:'MPL 2.0',est:63786},rad:{rep:'penpot/penpot'}},
 
 /* ================= usar pronto, com servidor ================= */
 {id:'easyappointments',n:'Easy!Appointments',de:'A. Tselegidis',selo:'comunidade',lc:'copia',alc:['servidor'],onde:['pronto'],proj:['venda','gestao'],pt:1,
@@ -146,7 +146,7 @@ const itens=[
  p:'Quero o Easy!Appointments no ar para uma barbearia com três cadeiras. Antes de instalar, faça um plano: o que contratar, o custo por mês e quem cuida da cópia.',
  m:'Em um mês, metade dos horários entrou sem ninguém responder mensagem.',
  ini:['Teste em uma máquina de treino, com nomes inventados.','Cadastre três serviços e um profissional.','Só depois escolha onde ele vai morar.'],
- site:'https://easyappointments.org',ex:{lic:'GPL 3.0'},rad:{rep:'alextselegidis/easyappointments'}},
+ site:'https://easyappointments.org',ex:{lic:'GPL 3.0',est:4569},rad:{rep:'alextselegidis/easyappointments'}},
 
 {id:'chatwoot',n:'Chatwoot',de:'Chatwoot',selo:'marca',lc:'livre',alc:['servidor'],onde:['pronto'],proj:['venda'],pt:1,
  f:'Uma caixa de entrada só para o chat do site, o e-mail, o WhatsApp e as redes.',
@@ -157,7 +157,7 @@ const itens=[
  p:'Estes são os motivos de contato da semana, sem nomes. Agrupe em até seis assuntos, diga quais viram resposta pronta e escreva as três primeiras, em tom cordial. [cole a lista]',
  m:'Nesta semana, nenhum cliente recebeu duas respostas diferentes.',
  ini:['Comece por uma conta na nuvem deles ou por um servidor de treino.','Ligue só o chat do site.','Responda dez conversas inventadas antes de ligar um canal de verdade.'],
- site:'https://www.chatwoot.com',ex:{lic:'MIT, com uma parte paga'},rad:{rep:'chatwoot/chatwoot'}},
+ site:'https://www.chatwoot.com',ex:{lic:'MIT, com uma parte paga',est:41953},rad:{rep:'chatwoot/chatwoot'}},
 
 {id:'docuseal',n:'DocuSeal',de:'DocuSeal',selo:'marca',lc:'rede',alc:['servidor'],onde:['pronto'],proj:['gestao','venda'],pt:1,
  f:'Envia documento para preencher e assinar pelo celular, com campos e vários assinantes.',
@@ -168,7 +168,7 @@ const itens=[
  p:'Escreva um termo de entrega de uniforme em uma página, com linguagem simples. No fim, liste os campos, quem preenche cada um e qual é obrigatório.',
  m:'O documento voltou assinado no mesmo dia, sem ninguém imprimir.',
  ini:['Use a demonstração do site com um documento inventado.','Peça a uma pessoa que preencha pelo celular.','Só então decida entre a nuvem deles e um servidor seu.'],
- site:'https://www.docuseal.com',ex:{lic:'AGPL 3.0, com o nome deles na tela'},rad:{rep:'docusealco/docuseal'}},
+ site:'https://www.docuseal.com',ex:{lic:'AGPL 3.0, com o nome deles na tela',est:19413},rad:{rep:'docusealco/docuseal'}},
 
 {id:'paperless-ngx',n:'Paperless-ngx',de:'comunidade do Paperless',selo:'comunidade',lc:'copia',alc:['servidor'],onde:['pronto'],proj:['gestao','numero'],pt:1,
  f:'Arquivo de papéis digitalizados: lê o texto, põe etiqueta e data e acha depois.',
@@ -179,7 +179,7 @@ const itens=[
  p:'Vou digitalizar os papéis de uma empresa de 12 pessoas. Proponha até dez tipos de documento, até quinze etiquetas e a regra de nomes, com três exemplos de cada.',
  m:'Você achou uma nota do ano passado em menos de um minuto.',
  ini:['Abra a demonstração do projeto e procure uma palavra.','Instale em um computador que fica no local, com o Docker.','Comece por uma caixa só.'],
- site:'https://docs.paperless-ngx.com',ex:{lic:'GPL 3.0'},rad:{rep:'paperless-ngx/paperless-ngx'}},
+ site:'https://docs.paperless-ngx.com',ex:{lic:'GPL 3.0',est:49756},rad:{rep:'paperless-ngx/paperless-ngx'}},
 
 {id:'metabase',n:'Metabase',de:'Metabase',selo:'marca',lc:'rede',alc:['servidor'],onde:['pronto'],proj:['numero'],
  f:'Painéis e gráficos ligados ao banco de dados, com perguntas feitas sem programar.',
@@ -190,7 +190,7 @@ const itens=[
  p:'Escreva a consulta SQL de vendas por mês e por vendedor, para estas tabelas: [nomes e colunas]. Explique cada linha e diga como eu confiro o total com o sistema.',
  m:'A reunião começou com o número na tela.',
  ini:['Abra a versão de teste, que já vem com dados de exemplo.','Monte o gráfico da pergunta mais comum da equipe.','Peça a quem cuida do banco um acesso só de leitura.'],
- site:'https://www.metabase.com',ex:{lic:'AGPL, com uma parte paga'},rad:{rep:'metabase/metabase'}},
+ site:'https://www.metabase.com',ex:{lic:'AGPL, com uma parte paga',est:51130},rad:{rep:'metabase/metabase'}},
 
 {id:'n8n',n:'n8n',de:'n8n',selo:'marca',lc:'interna',alc:['servidor'],onde:['pronto','montar'],proj:['gestao','venda','sistema'],
  f:'Liga aplicativos em fluxos: chegou isto, faça aquilo e avise alguém.',
@@ -201,7 +201,7 @@ const itens=[
  p:'Quero um fluxo: chegou pedido pelo formulário, grava na planilha, avisa a equipe e espera o meu “sim” antes de responder. Desenhe os passos e diga o que pode dar errado em cada um.',
  m:'O fluxo rodou um mês, e você soube de cada falha antes do cliente.',
  ini:['Teste no seu computador, com dados inventados.','Monte um fluxo de três passos.','Ligue conta de verdade só depois de ver o que acontece quando dá erro.'],
- site:'https://n8n.io',ex:{lic:'Sustainable Use, só para uso interno'},rad:{rep:'n8n-io/n8n'}},
+ site:'https://n8n.io',ex:{lic:'Sustainable Use, só para uso interno',est:215620},rad:{rep:'n8n-io/n8n'}},
 
 /* ================= montar com o Claude Code ================= */
 {id:'markitdown',n:'MarkItDown',de:'Microsoft',selo:'marca',lc:'livre',alc:['terminal'],onde:['montar'],proj:['texto','numero','estudo'],
@@ -213,7 +213,7 @@ const itens=[
  p:'Instale o markitdown em um ambiente separado e converta uma cópia da pasta contratos. Mostre o primeiro arquivo ao lado do original antes de converter o resto.',
  m:'Os números da página que você conferiu são os mesmos.',
  ini:['Peça ao Claude Code que prepare o Python em um ambiente separado.','Converta um arquivo e compare.','Só depois converta a pasta.'],
- ex:{lic:'MIT'},rad:{rep:'microsoft/markitdown'}},
+ ex:{lic:'MIT',est:204561},rad:{rep:'microsoft/markitdown'}},
 
 {id:'duckdb',n:'DuckDB',de:'DuckDB Foundation',selo:'grupo',lc:'livre',alc:['terminal'],onde:['montar'],proj:['numero','sistema'],
  f:'Lê planilhas e arquivos enormes direto do disco e responde rápido, sem servidor.',
@@ -224,7 +224,7 @@ const itens=[
  p:'Use o DuckDB para ler vendas-2026.csv, sem trazer o arquivo para a conversa. Diga quantas linhas tem, as colunas, os vazios e as repetidas. Ainda não conclua nada.',
  m:'O total dele bate com o do sistema, centavo por centavo.',
  ini:['Peça ao Claude Code que instale a versão de linha de comando.','Aponte para uma cópia do arquivo.','Comece contando linhas.'],
- site:'https://duckdb.org',ex:{lic:'MIT'},rad:{rep:'duckdb/duckdb'}},
+ site:'https://duckdb.org',ex:{lic:'MIT',est:44463},rad:{rep:'duckdb/duckdb'}},
 
 {id:'brasilapi',n:'BrasilAPI',de:'comunidade da BrasilAPI',selo:'comunidade',lc:'livre',alc:['consulta','codigo'],onde:['montar','consulta'],proj:['sistema','venda','numero'],pt:1,
  f:'Um endereço só para CEP, CNPJ, bancos, feriados, câmbio e outros dados públicos do Brasil.',
@@ -236,7 +236,7 @@ const itens=[
  m:'O endereço aparece sozinho, e o cadastro funciona até quando a busca falha.',
  traz:[['CEP e DDD','endereço e cidade'],['CNPJ','cadastro da empresa'],['Bancos e Pix','códigos e participantes'],['Feriados','os nacionais de cada ano'],['FIPE','preço médio de veículos'],['Câmbio','cotação do dia']],
  ini:['Abra brasilapi.com.br/docs.','Teste ali mesmo a busca de um CEP que você conhece.','Peça ao Claude que use no seu formulário.'],
- site:'https://brasilapi.com.br/docs',ex:{lic:'MIT'},rad:{rep:'BrasilAPI/BrasilAPI'}},
+ site:'https://brasilapi.com.br/docs',ex:{lic:'MIT',est:11771},rad:{rep:'BrasilAPI/BrasilAPI'}},
 
 {id:'sped-nfe',n:'sped-nfe',de:'comunidade NFePHP',selo:'comunidade',lc:'livre',alc:['codigo'],onde:['montar'],proj:['sistema','venda'],pt:1,
  f:'Biblioteca que monta, assina e envia nota fiscal eletrônica para a SEFAZ.',
@@ -247,7 +247,7 @@ const itens=[
  p:'Leia a documentação da sped-nfe e monte a emissão de uma nota em homologação, com dados inventados. Antes do código, liste o que eu preciso pedir à contabilidade.',
  m:'A contabilidade leu o arquivo de teste e não mudou nada.',
  ini:['Confirme o regime e os códigos com a contabilidade.','Peça o ambiente de homologação.','Emita uma nota de teste e leia a resposta.'],
- ex:{lic:'MIT ou LGPL 3.0, você escolhe'},rad:{rep:'nfephp-org/sped-nfe'}},
+ ex:{lic:'MIT ou LGPL 3.0, você escolhe',est:1694},rad:{rep:'nfephp-org/sped-nfe'}},
 
 {id:'astro',n:'Astro',de:'comunidade do Astro',selo:'comunidade',lc:'livre',alc:['terminal'],onde:['montar'],proj:['visual','sistema'],
  f:'Monta sites rápidos e leves a partir de textos e de peças que se repetem.',
@@ -258,7 +258,7 @@ const itens=[
  p:'Crie com o Astro o site de uma pousada: início, quartos, como chegar e contato. Cada quarto é um arquivo de texto. Rode no meu computador e me mostre antes de publicar.',
  m:'Alguém da equipe criou uma página nova sem chamar você.',
  ini:['Peça ao Claude Code um projeto novo com o modelo básico.','Troque os textos de exemplo pelos seus.','Publique no GitHub Pages ou na Cloudflare.'],
- site:'https://astro.build',ex:{lic:'MIT'},rad:{rep:'withastro/astro'}},
+ site:'https://astro.build',ex:{lic:'MIT',est:64918},rad:{rep:'withastro/astro'}},
 
 {id:'reveal-js',n:'reveal.js',de:'Hakim El Hattab',selo:'comunidade',lc:'livre',alc:['codigo'],onde:['montar'],proj:['visual','estudo'],
  f:'Apresentação que abre no navegador, escrita em texto.',
@@ -269,7 +269,7 @@ const itens=[
  p:'Com este roteiro, faça uma apresentação em reveal.js com dez slides, uma ideia em cada, letra grande e notas para quem fala. Um arquivo HTML só. [cole o roteiro]',
  m:'Você apresentou em um computador que não era o seu.',
  ini:['Peça a apresentação em um arquivo HTML.','Abra no navegador e passe com as setas.','Teste no projetor antes do dia.'],
- site:'https://revealjs.com',ex:{lic:'MIT'},rad:{rep:'hakimel/reveal.js'}},
+ site:'https://revealjs.com',ex:{lic:'MIT',est:72827},rad:{rep:'hakimel/reveal.js'}},
 
 {id:'lucide',n:'Lucide',de:'comunidade do Lucide',selo:'comunidade',lc:'livre',alc:['abre','codigo'],onde:['montar','pronto'],proj:['visual','sistema'],
  f:'Mais de 2.000 ícones com o mesmo traço, para site, sistema e slide.',
@@ -280,7 +280,7 @@ const itens=[
  p:'Troque os ícones desta página pelos do Lucide, todos com o mesmo tamanho e traço. Ponha um nome ao lado de cada um e liste a troca em uma tabela.',
  m:'Alguém de fora disse o que cada botão faz, sem ajuda.',
  ini:['Abra lucide.dev e procure em inglês.','Copie um ícone.','Cole no pedido ao Claude, como modelo de traço.'],
- site:'https://lucide.dev',ex:{lic:'ISC'},rad:{rep:'lucide-icons/lucide'}},
+ site:'https://lucide.dev',ex:{lic:'ISC',est:26773},rad:{rep:'lucide-icons/lucide'}},
 
 {id:'playwright',n:'Playwright',de:'Microsoft',selo:'marca',lc:'apache',alc:['terminal'],onde:['montar'],proj:['sistema'],
  f:'Abre o seu site em três navegadores, clica, preenche e confere se tudo funciona.',
@@ -291,7 +291,7 @@ const itens=[
  p:'Escreva um teste com o Playwright para o cadastro do meu site: abrir, preencher com dados inventados, enviar e ver a mensagem de sucesso. Rode e me mostre a foto de cada passo.',
  m:'O teste pegou um erro antes do cliente.',
  ini:['Peça ao Claude Code que instale no projeto.','Comece pelo caminho mais importante: cadastro ou compra.','Rode a cada mudança.'],
- site:'https://playwright.dev',ex:{lic:'Apache 2.0'},rad:{rep:'microsoft/playwright'}},
+ site:'https://playwright.dev',ex:{lic:'Apache 2.0',est:103493},rad:{rep:'microsoft/playwright'}},
 
 {id:'supabase',n:'Supabase',de:'Supabase',selo:'marca',lc:'apache',alc:['codigo'],onde:['montar'],proj:['sistema'],
  f:'Banco de dados com login, arquivos e painel de administração para o seu sistema.',
@@ -302,7 +302,7 @@ const itens=[
  p:'Crie no Supabase as tabelas de clientes e pedidos. Ligue a regra de acesso por linha e prove, com duas contas de teste, que uma não vê os pedidos da outra.',
  m:'Com a segunda conta, a tela da primeira veio vazia.',
  ini:['Abra uma conta ou rode no seu computador.','Crie uma tabela com dados inventados.','Teste a regra de acesso antes da tela.'],
- site:'https://supabase.com',ex:{lic:'Apache 2.0'},rad:{rep:'supabase/supabase'}},
+ site:'https://supabase.com',ex:{lic:'Apache 2.0',est:116416},rad:{rep:'supabase/supabase'}},
 
 {id:'spec-kit',n:'Spec Kit',de:'GitHub',selo:'marca',lc:'livre',alc:['terminal'],onde:['montar'],proj:['sistema','criar'],
  f:'Roteiro para criar com agente: regras, especificação, plano, tarefas e só então código.',
@@ -313,7 +313,7 @@ const itens=[
  p:'/speckit-specify Lista de espera de uma clínica: a pessoa entra na fila, vê a posição e recebe um aviso. Sem pagamento e sem prontuário.',
  m:'Você corrigiu a especificação, e não o código.',
  ini:['Peça ao Claude Code que instale o Specify e prepare o projeto para o Claude.','Escreva as regras da casa.','Especifique uma parte só.'],
- site:'https://github.github.io/spec-kit/',ex:{lic:'MIT'},rad:{rep:'github/spec-kit'}},
+ site:'https://github.github.io/spec-kit/',ex:{lic:'MIT',est:157033},rad:{rep:'github/spec-kit'}},
 
 {id:'betterleaks',n:'Betterleaks',de:'comunidade do Betterleaks',selo:'comunidade',lc:'livre',alc:['terminal'],onde:['montar'],proj:['sistema'],
  f:'Procura senhas e chaves esquecidas no projeto, até nas versões antigas.',
@@ -324,7 +324,7 @@ const itens=[
  p:'Rode o betterleaks neste repositório, no histórico inteiro. Não mostre o valor de nenhuma chave: diga o arquivo, a linha, o tipo e onde eu troco cada uma.',
  m:'A busca voltou vazia, e as chaves achadas já foram trocadas.',
  ini:['Peça ao Claude Code que instale.','Rode na pasta e no histórico.','Troque as chaves e rode de novo.'],
- ex:{lic:'MIT'},rad:{rep:'betterleaks/betterleaks'}},
+ ex:{lic:'MIT',est:3715},rad:{rep:'betterleaks/betterleaks'}},
 
 {id:'cloudflare-templates',n:'Modelos da Cloudflare',de:'Cloudflare',selo:'marca',lc:'livre',alc:['codigo'],onde:['montar'],proj:['sistema','visual'],
  f:'Modelos prontos de site, formulário, chat e sistema para publicar na Cloudflare.',
@@ -336,7 +336,7 @@ const itens=[
  m:'O modelo está no ar com o seu texto, e você sabe desligar.',
  traz:[['astro-blog-starter-template','site de textos'],['d1-template','página ligada a um banco'],['to-do-list-kv-template','lista de tarefas'],['llm-chat-app-template','conversa com IA'],['saas-admin-template','painel com clientes e assinaturas'],['r2-explorer-template','arquivos na nuvem']],
  ini:['Leia a aula “Cloudflare com o Claude” antes de mudar.','No painel da Cloudflare, abra os modelos e escolha um.','Crie o repositório a partir dele.'],
- ex:{lic:'MIT'},rad:{rep:'cloudflare/templates',tem:1}},
+ ex:{lic:'MIT',est:2200},rad:{rep:'cloudflare/templates',tem:1}},
 
 /* ================= o Claude por dentro ================= */
 {id:'claude-quickstarts',n:'Claude Quickstarts',de:'Anthropic',selo:'anthropic',lc:'livre',alc:['terminal','chave'],onde:['montar'],proj:['criar','sistema','venda'],
@@ -349,7 +349,7 @@ const itens=[
  m:'Ele respondeu com o conteúdo da empresa e disse “não sei” quando não sabia.',
  traz:[['customer-support-agent','atendimento com base de respostas'],['financial-data-analyst','gráficos a partir de dados'],['browser-use-demo','o Claude usando o navegador'],['autonomous-coding','um agente que programa em etapas'],['managed-agents','agentes que rodam na Anthropic']],
  ini:['Leia a aula “API, agentes e MCP”.','Crie uma chave com limite de gasto baixo.','Rode um projeto só, com dados inventados.'],
- ex:{lic:'MIT'},rad:{rep:'anthropics/claude-quickstarts',tem:1}},
+ ex:{lic:'MIT',est:22846},rad:{rep:'anthropics/claude-quickstarts',tem:1}},
 
 {id:'claude-cookbooks',n:'Claude Cookbooks',de:'Anthropic',selo:'anthropic',lc:'livre',alc:['consulta','chave'],onde:['consulta','montar'],proj:['criar','estudo','sistema'],
  f:'Receitas para a API do Claude: classificar, resumir, buscar em documentos e usar ferramentas.',
@@ -360,7 +360,7 @@ const itens=[
  p:'Leia a receita de classificação deste repositório. Explique em cinco passos e adapte para separar os chamados de uma escola em quatro assuntos, com dez exemplos inventados.',
  m:'A sua versão acertou nove de cada dez exemplos que você separou.',
  ini:['Abra a pasta capabilities e leia uma receita.','Peça a explicação antes do código.','Teste com dez exemplos seus, sem dado de ninguém.'],
- ex:{lic:'MIT'},rad:{rep:'anthropics/claude-cookbooks'}},
+ ex:{lic:'MIT',est:56836},rad:{rep:'anthropics/claude-cookbooks'}},
 
 /* ================= aprender e consultar ================= */
 {id:'freecodecamp',n:'freeCodeCamp',de:'freeCodeCamp',selo:'grupo',lc:'livre',alc:['abre'],onde:['consulta'],proj:['estudo','sistema'],pt:2,
@@ -372,7 +372,7 @@ const itens=[
  p:'Estou neste exercício do freeCodeCamp. Não me dê a resposta. Faça uma pergunta que me leve ao próximo passo e espere. [cole o enunciado e o seu código]',
  m:'Você resolveu o exercício seguinte sem ajuda.',
  ini:['Abra freecodecamp.org e escolha português.','Faça a primeira lição de páginas da web.','Volte amanhã: vinte minutos por dia bastam.'],
- site:'https://www.freecodecamp.org/portuguese/',ex:{lic:'BSD no programa, com as aulas reservadas'},rad:{rep:'freeCodeCamp/freeCodeCamp'}},
+ site:'https://www.freecodecamp.org/portuguese/',ex:{lic:'BSD no programa, com as aulas reservadas',est:460593},rad:{rep:'freeCodeCamp/freeCodeCamp'}},
 
 {id:'free-programming-books',n:'Free Programming Books',de:'Free Ebook Foundation',selo:'grupo',lc:'texto',alc:['consulta'],onde:['consulta'],proj:['estudo'],pt:1,
  f:'Índice de livros e cursos gratuitos de programação, com listas em português do Brasil.',
@@ -383,7 +383,7 @@ const itens=[
  p:'Esta é a parte de Python da lista em português. Monte um plano de oito semanas com até três materiais, 30 minutos por dia e um exercício por semana. [cole a lista]',
  m:'Em oito semanas, você terminou um material, em vez de abrir dez.',
  ini:['Na pasta books, abra o arquivo que termina em pt_BR.','Escolha um tema.','Abra dois materiais e fique com um.'],
- ex:{lic:'CC BY 4.0'},rad:{rep:'EbookFoundation/free-programming-books'}},
+ ex:{lic:'CC BY 4.0',est:404372},rad:{rep:'EbookFoundation/free-programming-books'}},
 
 {id:'querido-diario',n:'Querido Diário',de:'Open Knowledge Brasil',selo:'grupo',lc:'livre',alc:['abre'],onde:['consulta'],proj:['gestao','venda','estudo'],pt:1,
  f:'Busca nos diários oficiais de municípios brasileiros, em um lugar só.',
@@ -394,7 +394,7 @@ const itens=[
  p:'Este é um aviso de licitação. Diga o que se compra, o prazo da proposta, os documentos pedidos e onde confirmar. Cite o trecho de cada resposta. [cole o texto]',
  m:'Você achou a oportunidade antes do prazo e confirmou no original.',
  ini:['Abra queridodiario.ok.org.br.','Procure uma palavra e a sua cidade.','Abra o PDF original do resultado.'],
- site:'https://queridodiario.ok.org.br',ex:{lic:'MIT'},rad:{rep:'okfn-brasil/querido-diario'}},
+ site:'https://queridodiario.ok.org.br',ex:{lic:'MIT',est:1440},rad:{rep:'okfn-brasil/querido-diario'}},
 
 {id:'basedosdados',n:'Base dos Dados',de:'Base dos Dados',selo:'grupo',lc:'livre',alc:['abre','codigo'],onde:['consulta','montar'],proj:['numero','estudo'],pt:1,
  f:'Dados públicos do Brasil já limpos e no mesmo formato, prontos para cruzar.',
@@ -405,7 +405,7 @@ const itens=[
  p:'Quero saber quantas escolas com ensino médio há em cada município de Goiás. Diga qual tabela da Base dos Dados usar, escreva a consulta e explique como conferir o resultado.',
  m:'O gráfico traz a fonte, o ano e a consulta usada.',
  ini:['Abra basedosdados.org e procure o assunto.','Leia o dicionário das colunas.','Baixe uma amostra antes de consultar tudo.'],
- site:'https://basedosdados.org',ex:{lic:'MIT'},rad:{rep:'basedosdados/sdk',vivo:'basedosdados/pipelines'}}
+ site:'https://basedosdados.org',ex:{lic:'MIT',est:437},rad:{rep:'basedosdados/sdk',vivo:'basedosdados/pipelines'}}
 ].map(x=>({t:'projeto',...x}));
 
 const PROJETOS={ALC,USO,LIC,DE,itens,
