@@ -141,7 +141,7 @@ const montaSkill=v=>{const o=terceira(t1(semAspas(v.o||''))),q=linhas(v.q).map(s
   const d=`${o}.${aspas.length?` Use quando a pessoa disser ${aspas.length>1?aspas.slice(0,-1).join(', ')+' ou '+aspas[aspas.length-1]:aspas[0]}.`:''}${n?` Não use para ${mi(n)}.`:''}`;
   const md=`---\nname: ${nome||'minha-skill'}\ndescription: "${d}"\n---\n\n# ${o||'[Diga o que ela faz]'}\n\n## Passos\n\n${(p.length?p:['[Escreva o primeiro passo]']).map((x,i)=>`${i+1}. ${mai(x)}`).join('\n')}\n${f?`\n## Entrega\n\n${mai(f)}.\n`:''}${e.length?`\n## Onde costuma dar errado\n\n${e.map(x=>'- '+mai(x)).join('\n')}\n`:''}\n## Antes de terminar\n\n- Confira nomes, datas e números com o material recebido.\n- Diga o que supôs e o que ficou sem resposta.\n`;
   const av=[];
-  av.push([/^[a-z0-9]+(-[a-z0-9]+)*$/.test(nome)&&nome.length<=64&&!/claude|anthropic/.test(nome),`Nome: ${nome||'vazio'}`,!nome?'Escreva o que ela faz, ou dê um nome.':/claude|anthropic/.test(nome)?'As palavras “claude” e “anthropic” são reservadas.':nome.length>64?`Tem ${nome.length} letras. O limite é 64.`:!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(nome)?'Só letras minúsculas sem acento, números e hífens.':'Letras minúsculas e hífens, como pede a regra.']);
+  av.push([/^[a-z0-9]+(-[a-z0-9]+)*$/.test(nome)&&nome.length<=64&&!/claude|anthropic/.test(nome),`Nome: ${nome||'vazio'}`,!nome?'Escreva o que ela faz, ou dê um nome.':/claude|anthropic/.test(nome)?'As palavras “claude” e “anthropic” são reservadas.':nome.length>64?`Tem ${nome.length} letras. O limite é 64.`:!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(nome)?'Só letras minúsculas sem acento, números e hifens.':'Letras minúsculas e hifens, como pede a regra.']);
   av.push([d.length<=1024&&o.length>8,`Descrição: ${d.length} de 1.024 letras`,d.length>1024?'Corte: passou do limite.':o.length<=8?'Diga com mais palavras o que ela faz.':'Cabe no limite e está em terceira pessoa.']);
   av.push([q.length>=2,`Frases que chamam a skill: ${q.length}`,q.length>=2?'São as palavras que você diria.':'Ponha pelo menos duas. É por elas que a skill entra em cena.']);
   av.push([!!n,'Quando não usar',n?'O contraexemplo evita que ela apareça na hora errada.':'Dê um caso parecido que não deve chamar a skill.']);
@@ -286,6 +286,6 @@ const primeiro={id:'organizacao',aula:'organizacao',n:'Qual projeto fazer primei
    ps:[['Riscar','Um processo, uma dor, uma pessoa responsável.'],['Separar','Diga por escrito que dado pode ir.'],['Provar','Trinta dias, poucas pessoas.'],['Medir','Tempo e erro, antes e depois.'],['Assinar','A regra para parar é combinada antes de começar.']]}}};
 
 const FERRAS=[lugares,conversar,porPartes,conferir,morar,skills,duet,api,caminhos,colar,primeiro];
-const MAIS={FERRAS,revisa,limpaDados,nomesProvaveis,montaSkill,apelido,terceira,lugar,LUG,sugerePartes,cpfOk,cnpjOk,luhn,preco};
+const MAIS={FERRAS,revisa,limpaDados,nomesProvaveis,montaSkill,apelido,terceira,lugar,LUG,sugerePartes,cpfOk,cnpjOk,luhn,preco,aj:{t1,mai,mi,linhas,pega,semAcento,semAspas,fato}};
 raiz.REGRASMAIS=MAIS;if(typeof module==='object')module.exports=MAIS;
 })(typeof window==='object'?window:globalThis);

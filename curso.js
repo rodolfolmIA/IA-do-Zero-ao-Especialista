@@ -2,7 +2,7 @@
 // Mantenha os "id" das aulas: o progresso salvo depende deles.
 // Em quiz, desafio e perguntas de vídeo, a PRIMEIRA opção é a correta (a página embaralha).
 window.CURSO = {
-  "verificado": "25/12/2026",
+  "verificado": "26/12/2026",
   "novidades": [
     [
       "23/12/2026",
@@ -709,8 +709,8 @@ window.CURSO = {
       "id": "skills",
       "icone": "chave",
       "nome": "Skills",
-      "min": 13,
-      "resumo": "Ensine o seu jeito de fazer uma vez e reutilize sempre.",
+      "min": 19,
+      "resumo": "Ensine o seu jeito uma vez e escolha bem as que já vêm prontas.",
       "pontos": [
         [
           "A descrição decide tudo",
@@ -718,8 +718,23 @@ window.CURSO = {
         ],
         ["Crie conversando","Faça a tarefa uma vez com o Claude, corrija até ficar boa e peça: “transforme isso em uma skill”."],
         ["Instale só o que confia","Uma skill pode trazer scripts. Leia o conteúdo antes de usar algo feito por terceiros."],
-        ["Não disparou?","Quase sempre é descrição vaga. Acrescente exemplos de pedidos que deveriam ativá-la."]
+        ["Não disparou?","Quase sempre é descrição vaga. Acrescente exemplos de pedidos que deveriam ativá-la."],
+        ["Pronta ou sua?","A pronta resolve o que é igual para todo mundo: slide, planilha, revisão. A sua guarda o que só a sua casa sabe: regras, nomes e exceções."],
+        ["Conjunto é uma caixa fechada","Um plugin instala várias skills de uma vez. Às vezes traz também agentes, programas e conexões. Leia o que há dentro antes de instalar."],
+        ["Uma por semana","Instalou três hoje? Você não vai saber qual ajudou. Ponha uma, faça o mesmo pedido com e sem ela, e só então pense na próxima."],
+        ["Famosa não quer dizer boa para você","Milhares de pessoas gostaram dela para o trabalho delas. Quem decide é o seu teste: menos correções ou menos minutos."]
       ],
+      "quadro": {"t":"Skill, conjunto, projeto, conector ou agente?","cab":["O que você precisa","O que usar","Exemplo"],"lin":[
+        ["Que o Claude siga sempre o mesmo passo a passo","Skill","Fechar o relatório da semana"],
+        ["Várias skills do mesmo assunto, de uma vez","Conjunto, também chamado de plugin","Atendimento: responder, separar por urgência e escrever a ajuda"],
+        ["Que ele guarde os arquivos e as regras de um trabalho","Projeto","A reforma da loja"],
+        ["Que ele veja um dado que está em outro aplicativo","Conector","E-mail, agenda, pasta na nuvem"],
+        ["Outros olhos, ou muita leitura fora da conversa","Agente","Comparar a tabela com os recibos"],
+        ["Fazer uma vez só","Só a conversa","O convite de um aniversário"]],
+        "nota":"Eles se somam: a skill diz como fazer, o conector traz o dado, e o agente confere."},
+      "videos": [["skills-escolher","Como escolher uma skill pronta",1]],
+      "blocos": {"s1":["lista-skills"]},
+      "docs": ["ficha-com-e-sem"],
       "lab": {
         "tipo": "monta",
         "titulo": "Escreva a descrição de uma skill",
@@ -767,9 +782,11 @@ window.CURSO = {
         ["Vídeo oficial: ensine o seu jeito com skills","https://academy.claude.com/tutorials/teach-claude-your-way-of-working-using-skills"],
         ["Introduction to agent skills","https://academy.claude.com/courses/introduction-to-agent-skills"],
         ["Claude 101: skills","https://academy.claude.com/courses/claude-101/working-with-skills"],
-        ["Usar skills no Claude","https://support.claude.com/en/articles/12512180-use-skills-in-claude"]
+        ["Usar skills no Claude","https://support.claude.com/en/articles/12512180-using-skills-in-claude"],
+        ["Instalar conjuntos no aplicativo","https://support.claude.com/en/articles/13837440-use-plugins-in-claude-cowork"],
+        ["O que um conjunto pode fazer no seu computador","https://code.claude.com/docs/en/plugins/security"]
       ],
-      "objetivos": ["Reconhecer uma tarefa que merece virar skill","Escrever uma descrição que dispara na hora certa","Criar a primeira skill conversando"],
+      "objetivos": ["Reconhecer uma tarefa que merece virar skill","Escrever uma descrição que dispara na hora certa","Criar a primeira conversando e escolher uma pronta com critério"],
       "erro": [
         "Escrever um manual de dez páginas",
         "Skill enorme gasta atenção com o que não importa. Deixe no SKILL.md só os passos e os pontos em que o Claude costuma errar. Detalhes longos vão em outro arquivo, aberto quando for preciso."

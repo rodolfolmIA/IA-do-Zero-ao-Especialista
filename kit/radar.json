@@ -1,0 +1,1500 @@
+{
+ "em": "26/12/2026",
+ "repos": {
+  "anthropics/claude-plugins-official": {
+   "em": "2026-12-18"
+  },
+  "mattpocock/skills": {
+   "em": "2026-12-23"
+  },
+  "mercadopago/mercadopago-claude-marketplace": {
+   "em": "2026-12-22"
+  },
+  "canva-sdks/canva-skills": {
+   "em": "2026-12-21"
+  },
+  "anthropics/knowledge-work-plugins": {
+   "em": "2026-12-18"
+  },
+  "vercel-labs/agent-skills": {
+   "em": "2026-12-11"
+  },
+  "VoltAgent/awesome-claude-code-subagents": {
+   "em": "2026-12-21"
+  },
+  "obra/superpowers": {
+   "em": "2026-12-11"
+  },
+  "anthropics/skills": {
+   "em": "2026-12-22"
+  },
+  "wshobson/agents": {
+   "em": "2026-12-25"
+  }
+ },
+ "itens": {
+  "skill-creator": {
+   "h": {
+    "plugins/skill-creator": "5117ec09c9f5"
+   },
+   "v": null,
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [
+    "plugins/skill-creator/skills/skill-creator/eval-viewer/generate_review.py",
+    "plugins/skill-creator/skills/skill-creator/scripts/__init__.py",
+    "plugins/skill-creator/skills/skill-creator/scripts/aggregate_benchmark.py",
+    "plugins/skill-creator/skills/skill-creator/scripts/generate_report.py",
+    "plugins/skill-creator/skills/skill-creator/scripts/improve_description.py",
+    "plugins/skill-creator/skills/skill-creator/scripts/package_skill.py",
+    "plugins/skill-creator/skills/skill-creator/scripts/quick_validate.py",
+    "plugins/skill-creator/skills/skill-creator/scripts/run_eval.py",
+    "plugins/skill-creator/skills/skill-creator/scripts/run_loop.py",
+    "plugins/skill-creator/skills/skill-creator/scripts/utils.py"
+   ],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/skill-creator/skills/skill-creator/SKILL.md": "todas",
+    "plugins/skill-creator/skills/skill-creator/agents/analyzer.md": "sem cabeçalho",
+    "plugins/skill-creator/skills/skill-creator/agents/comparator.md": "sem cabeçalho",
+    "plugins/skill-creator/skills/skill-creator/agents/grader.md": "sem cabeçalho"
+   },
+   "skills": 1,
+   "agentes": 3
+  },
+  "frontend-design": {
+   "h": {
+    "plugins/frontend-design": "0cf916d497ca"
+   },
+   "v": "1.1.1",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/frontend-design/skills/frontend-design/SKILL.md": "todas"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "playground": {
+   "h": {
+    "plugins/playground": "3e3234abd735"
+   },
+   "v": null,
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/playground/skills/playground/SKILL.md": "todas"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "claude-md-management": {
+   "h": {
+    "plugins/claude-md-management": "972db693ebc9"
+   },
+   "v": "1.0.0",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/claude-md-management/skills/claude-md-improver/SKILL.md": "Bash, Edit, Glob, Grep, Read"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "claude-code-setup": {
+   "h": {
+    "plugins/claude-code-setup": "3498b8fdf356"
+   },
+   "v": "1.0.1",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md": "Bash, Glob, Grep, Read"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "code-explorer": {
+   "h": {
+    "plugins/feature-dev/agents/code-explorer.md": "e0f667ef65f7"
+   },
+   "v": "1.0.1",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/feature-dev/agents/code-explorer.md": "BashOutput, Glob, Grep, KillShell, LS, NotebookRead, Read, TodoWrite, WebFetch, WebSearch"
+   },
+   "skills": 0,
+   "agentes": 1
+  },
+  "code-simplifier": {
+   "h": {
+    "plugins/code-simplifier": "4161d1acaf0b"
+   },
+   "v": "1.0.0",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/code-simplifier/agents/code-simplifier.md": "todas"
+   },
+   "skills": 0,
+   "agentes": 1
+  },
+  "silent-failure-hunter": {
+   "h": {
+    "plugins/pr-review-toolkit/agents/silent-failure-hunter.md": "b8a8dfa41e18"
+   },
+   "v": "1.0.1",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/pr-review-toolkit/agents/silent-failure-hunter.md": "todas"
+   },
+   "skills": 0,
+   "agentes": 1
+  },
+  "agent-creator": {
+   "h": {
+    "plugins/plugin-dev/agents/agent-creator.md": "17e380c9c211"
+   },
+   "v": "0.1.2",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/plugin-dev/agents/agent-creator.md": "Read, Write"
+   },
+   "skills": 0,
+   "agentes": 1
+  },
+  "code-review": {
+   "h": {
+    "plugins/code-review": "0a12e55fc6b4"
+   },
+   "v": "1.0.1",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {},
+   "skills": 0,
+   "agentes": 0
+  },
+  "pr-review-toolkit": {
+   "h": {
+    "plugins/pr-review-toolkit": "a530148707d4"
+   },
+   "v": "1.0.1",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/pr-review-toolkit/agents/code-reviewer.md": "todas",
+    "plugins/pr-review-toolkit/agents/code-simplifier.md": "todas",
+    "plugins/pr-review-toolkit/agents/comment-analyzer.md": "todas",
+    "plugins/pr-review-toolkit/agents/pr-test-analyzer.md": "todas",
+    "plugins/pr-review-toolkit/agents/silent-failure-hunter.md": "todas",
+    "plugins/pr-review-toolkit/agents/type-design-analyzer.md": "todas"
+   },
+   "skills": 0,
+   "agentes": 6
+  },
+  "feature-dev": {
+   "h": {
+    "plugins/feature-dev": "d45488761fd5"
+   },
+   "v": "1.0.1",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "plugins/feature-dev/agents/code-architect.md": "BashOutput, Glob, Grep, KillShell, LS, NotebookRead, Read, TodoWrite, WebFetch, WebSearch",
+    "plugins/feature-dev/agents/code-explorer.md": "BashOutput, Glob, Grep, KillShell, LS, NotebookRead, Read, TodoWrite, WebFetch, WebSearch",
+    "plugins/feature-dev/agents/code-reviewer.md": "BashOutput, Glob, Grep, KillShell, LS, NotebookRead, Read, TodoWrite, WebFetch, WebSearch"
+   },
+   "skills": 0,
+   "agentes": 3
+  },
+  "claude-security": {
+   "h": {
+    "plugins/claude-security": "c183d17f8fe3"
+   },
+   "v": "0.13.1",
+   "lic": "outra 15d46b21bd3c",
+   "prog": [
+    "137 arquivos",
+    "635b917345a9"
+   ],
+   "gancho": [
+    "plugins/claude-security/hooks/hooks.json",
+    "plugins/claude-security/hooks/hooks.py",
+    "plugins/claude-security/hooks/hooks.sh",
+    "plugins/claude-security/hooks/live/atlas.js",
+    "plugins/claude-security/hooks/live/canvas.js",
+    "plugins/claude-security/hooks/live/chart.js",
+    "plugins/claude-security/hooks/live/listener.js",
+    "plugins/claude-security/hooks/live/map.js",
+    "plugins/claude-security/hooks/live/marks.js",
+    "plugins/claude-security/hooks/live/palette.js",
+    "plugins/claude-security/hooks/live/plan.js",
+    "plugins/claude-security/hooks/live/register.js",
+    "plugins/claude-security/hooks/live/scan.js",
+    "plugins/claude-security/hooks/live/view.js",
+    "plugins/claude-security/hooks/live/words.js",
+    "plugins/claude-security/hooks/python_check.py"
+   ],
+   "mcp": [],
+   "chaves": {
+    "plugins/claude-security/skills/attack-surface-analysis/SKILL.md": "AskUserQuestion, Read",
+    "plugins/claude-security/skills/ci-review/SKILL.md": "Glob, Grep, Read",
+    "plugins/claude-security/skills/claude-security/SKILL.md": "AskUserQuestion, Glob, Grep, Read",
+    "plugins/claude-security/skills/hosted/SKILL.md": "AskUserQuestion",
+    "plugins/claude-security/skills/install-cli/SKILL.md": "todas",
+    "plugins/claude-security/skills/threat-model/SKILL.md": "AskUserQuestion",
+    "plugins/claude-security/agents/attack-surface-redactor.md": "Edit, Read",
+    "plugins/claude-security/agents/attack-surface-stage.md": "Agent(claude-security:attack-surface-verifier), Bash, Edit, Glob, Grep, Read, TaskStop, Write",
+    "plugins/claude-security/agents/attack-surface-verifier.md": "Glob, Grep, Read",
+    "plugins/claude-security/agents/claude-security.md": "Agent(claude-security:scan-inventory, AskUserQuestion, Bash, Edit, Glob, Grep, Read, TaskCreate, TaskGet, TaskList, TaskOutput, TaskStop, TaskUpdate, Workflow, Workflow(claude-security:scan), Workflow(claude-security:triage), Write, claude-security:explore), claude-security:patch-generator, claude-security:patch-verifier, claude-security:scan-component-researcher, claude-security:scan-context, claude-security:scan-loader, claude-security:scan-path-checker, claude-security:scan-redactor, claude-security:scan-researcher, claude-security:scan-sheet-researcher, claude-security:scan-verifier",
+    "plugins/claude-security/agents/explore.md": "Bash, Glob, Grep, Read, TaskStop",
+    "plugins/claude-security/agents/finding-explainer.md": "Read, Write",
+    "plugins/claude-security/agents/patch-generator.md": "Agent(claude-security:explore), Bash, Edit, Glob, Grep, Read, TaskStop, Write",
+    "plugins/claude-security/agents/patch-verifier.md": "Agent(claude-security:explore), Bash, Glob, Grep, Read, TaskStop",
+    "plugins/claude-security/agents/scan-component-researcher.md": "Bash, Glob, Grep, Read, TaskStop",
+    "plugins/claude-security/agents/scan-context.md": "Read",
+    "plugins/claude-security/agents/scan-inventory.md": "Bash, Glob, Grep, Read, TaskStop",
+    "plugins/claude-security/agents/scan-loader.md": "Read",
+    "plugins/claude-security/agents/scan-path-checker.md": "Read",
+    "plugins/claude-security/agents/scan-redactor.md": "Edit, Read",
+    "plugins/claude-security/agents/scan-researcher.md": "Agent(claude-security:explore), Bash, Glob, Grep, Read, TaskStop",
+    "plugins/claude-security/agents/scan-sheet-researcher.md": "Bash, Glob, Grep, Read, TaskStop",
+    "plugins/claude-security/agents/scan-verifier.md": "Agent(claude-security:explore), Bash, Glob, Grep, Read, TaskStop"
+   },
+   "skills": 6,
+   "agentes": 17
+  },
+  "productivity": {
+   "h": {
+    "productivity": "f51844eefd7e"
+   },
+   "v": "1.3.1",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [
+    "productivity/.mcp.json"
+   ],
+   "chaves": {
+    "productivity/skills/memory-management/SKILL.md": "todas",
+    "productivity/skills/start/SKILL.md": "todas",
+    "productivity/skills/task-management/SKILL.md": "todas",
+    "productivity/skills/update/SKILL.md": "todas"
+   },
+   "skills": 4,
+   "agentes": 0
+  },
+  "small-business": {
+   "h": {
+    "small-business": "5f0503107853"
+   },
+   "v": "1.35.4",
+   "lic": "Apache 2.0 a6946284993a",
+   "prog": [],
+   "gancho": [],
+   "mcp": [
+    "small-business/.mcp.json"
+   ],
+   "chaves": {
+    "small-business/skills/ad-manager/SKILL.md": "todas",
+    "small-business/skills/ap-processor/SKILL.md": "todas",
+    "small-business/skills/brand-style/SKILL.md": "todas",
+    "small-business/skills/build-agent/SKILL.md": "todas",
+    "small-business/skills/build-connector/SKILL.md": "todas",
+    "small-business/skills/business-pulse/SKILL.md": "todas",
+    "small-business/skills/call-list/SKILL.md": "todas",
+    "small-business/skills/canva-creator/SKILL.md": "todas",
+    "small-business/skills/cash-flow-snapshot/SKILL.md": "todas",
+    "small-business/skills/close-month/SKILL.md": "todas",
+    "small-business/skills/content-strategy/SKILL.md": "todas",
+    "small-business/skills/contract-review/SKILL.md": "todas",
+    "small-business/skills/crm-autopilot/SKILL.md": "todas",
+    "small-business/skills/grant-rfp-writer/SKILL.md": "todas",
+    "small-business/skills/grow-pipeline/SKILL.md": "todas",
+    "small-business/skills/growth-pulse/SKILL.md": "todas",
+    "small-business/skills/hiring-screener/SKILL.md": "todas",
+    "small-business/skills/inbox-manager/SKILL.md": "todas",
+    "small-business/skills/inventory-planner/SKILL.md": "todas",
+    "small-business/skills/invoice-chase/SKILL.md": "todas",
+    "small-business/skills/job-post-builder/SKILL.md": "todas",
+    "small-business/skills/lead-finder/SKILL.md": "todas",
+    "small-business/skills/lead-triage/SKILL.md": "todas",
+    "small-business/skills/marketing-monday/SKILL.md": "todas",
+    "small-business/skills/monday-brief/SKILL.md": "todas",
+    "small-business/skills/month-end-prep/SKILL.md": "todas",
+    "small-business/skills/outreach-composer/SKILL.md": "todas",
+    "small-business/skills/pay-the-bills/SKILL.md": "todas",
+    "small-business/skills/payroll-prep/SKILL.md": "todas",
+    "small-business/skills/plan-payroll/SKILL.md": "todas",
+    "small-business/skills/proposal-builder/SKILL.md": "todas",
+    "small-business/skills/reactivate/SKILL.md": "todas",
+    "small-business/skills/report-builder/SKILL.md": "todas",
+    "small-business/skills/report-pack/SKILL.md": "todas",
+    "small-business/skills/restock/SKILL.md": "todas",
+    "small-business/skills/review-reputation/SKILL.md": "todas",
+    "small-business/skills/seo-ai-visibility/SKILL.md": "todas",
+    "small-business/skills/smb-onboard/SKILL.md": "todas",
+    "small-business/skills/smb-router/SKILL.md": "todas",
+    "small-business/skills/social-content-engine/SKILL.md": "todas",
+    "small-business/skills/speed-to-lead/SKILL.md": "todas",
+    "small-business/skills/tax-prep/SKILL.md": "todas",
+    "small-business/skills/tax-season-organizer/SKILL.md": "todas",
+    "small-business/skills/ticket-deflector/SKILL.md": "todas"
+   },
+   "skills": 44,
+   "agentes": 0
+  },
+  "web-design-guidelines": {
+   "h": {
+    "skills/web-design-guidelines": "8ff770c9b25b"
+   },
+   "v": "1.1.0",
+   "lic": null,
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/web-design-guidelines/SKILL.md": "todas"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "marketing": {
+   "h": {
+    "marketing": "a48d8b021758"
+   },
+   "v": "1.2.0",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [
+    "marketing/.mcp.json"
+   ],
+   "chaves": {
+    "marketing/skills/brand-review/SKILL.md": "todas",
+    "marketing/skills/campaign-plan/SKILL.md": "todas",
+    "marketing/skills/competitive-brief/SKILL.md": "todas",
+    "marketing/skills/content-creation/SKILL.md": "todas",
+    "marketing/skills/draft-content/SKILL.md": "todas",
+    "marketing/skills/email-sequence/SKILL.md": "todas",
+    "marketing/skills/performance-report/SKILL.md": "todas",
+    "marketing/skills/seo-audit/SKILL.md": "todas"
+   },
+   "skills": 8,
+   "agentes": 0
+  },
+  "customer-support": {
+   "h": {
+    "customer-support": "44169fd54e9d"
+   },
+   "v": "1.3.0",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [
+    "customer-support/.mcp.json"
+   ],
+   "chaves": {
+    "customer-support/skills/customer-escalation/SKILL.md": "todas",
+    "customer-support/skills/customer-research/SKILL.md": "todas",
+    "customer-support/skills/draft-response/SKILL.md": "todas",
+    "customer-support/skills/kb-article/SKILL.md": "todas",
+    "customer-support/skills/ticket-triage/SKILL.md": "todas"
+   },
+   "skills": 5,
+   "agentes": 0
+  },
+  "operations": {
+   "h": {
+    "operations": "576dc00b25b8"
+   },
+   "v": "1.3.0",
+   "lic": "Apache 2.0 a6946284993a",
+   "prog": [],
+   "gancho": [],
+   "mcp": [
+    "operations/.mcp.json"
+   ],
+   "chaves": {
+    "operations/skills/capacity-plan/SKILL.md": "todas",
+    "operations/skills/change-request/SKILL.md": "todas",
+    "operations/skills/compliance-tracking/SKILL.md": "todas",
+    "operations/skills/process-doc/SKILL.md": "todas",
+    "operations/skills/process-optimization/SKILL.md": "todas",
+    "operations/skills/risk-assessment/SKILL.md": "todas",
+    "operations/skills/runbook/SKILL.md": "todas",
+    "operations/skills/status-report/SKILL.md": "todas",
+    "operations/skills/vendor-review/SKILL.md": "todas"
+   },
+   "skills": 9,
+   "agentes": 0
+  },
+  "finance": {
+   "h": {
+    "finance": "ee097ecd05fc"
+   },
+   "v": "1.3.0",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [],
+   "gancho": [],
+   "mcp": [
+    "finance/.mcp.json"
+   ],
+   "chaves": {
+    "finance/skills/audit-support/SKILL.md": "todas",
+    "finance/skills/close-management/SKILL.md": "todas",
+    "finance/skills/financial-statements/SKILL.md": "todas",
+    "finance/skills/journal-entry-prep/SKILL.md": "todas",
+    "finance/skills/journal-entry/SKILL.md": "todas",
+    "finance/skills/reconciliation/SKILL.md": "todas",
+    "finance/skills/sox-testing/SKILL.md": "todas",
+    "finance/skills/variance-analysis/SKILL.md": "todas"
+   },
+   "skills": 8,
+   "agentes": 0
+  },
+  "human-resources": {
+   "h": {
+    "human-resources": "8af9f6c4d86b"
+   },
+   "v": "1.3.0",
+   "lic": "Apache 2.0 a6946284993a",
+   "prog": [],
+   "gancho": [],
+   "mcp": [
+    "human-resources/.mcp.json"
+   ],
+   "chaves": {
+    "human-resources/skills/comp-analysis/SKILL.md": "todas",
+    "human-resources/skills/draft-offer/SKILL.md": "todas",
+    "human-resources/skills/interview-prep/SKILL.md": "todas",
+    "human-resources/skills/onboarding/SKILL.md": "todas",
+    "human-resources/skills/org-planning/SKILL.md": "todas",
+    "human-resources/skills/people-report/SKILL.md": "todas",
+    "human-resources/skills/performance-review/SKILL.md": "todas",
+    "human-resources/skills/policy-lookup/SKILL.md": "todas",
+    "human-resources/skills/recruiting-pipeline/SKILL.md": "todas"
+   },
+   "skills": 9,
+   "agentes": 0
+  },
+  "data": {
+   "h": {
+    "data": "759a939cfcba"
+   },
+   "v": "1.1.1",
+   "lic": "Apache 2.0 cfc7749b96f6",
+   "prog": [
+    "data/skills/data-context-extractor/scripts/package_data_skill.py"
+   ],
+   "gancho": [],
+   "mcp": [
+    "data/.mcp.json"
+   ],
+   "chaves": {
+    "data/skills/analyze/SKILL.md": "todas",
+    "data/skills/build-dashboard/SKILL.md": "todas",
+    "data/skills/create-viz/SKILL.md": "todas",
+    "data/skills/data-context-extractor/SKILL.md": "todas",
+    "data/skills/data-visualization/SKILL.md": "todas",
+    "data/skills/explore-data/SKILL.md": "todas",
+    "data/skills/sql-queries/SKILL.md": "todas",
+    "data/skills/statistical-analysis/SKILL.md": "todas",
+    "data/skills/validate-data/SKILL.md": "todas",
+    "data/skills/write-query/SKILL.md": "todas"
+   },
+   "skills": 10,
+   "agentes": 0
+  },
+  "brand-voice": {
+   "h": {
+    "partner-built/brand-voice": "a04b82c478f0"
+   },
+   "v": "1.1.0",
+   "lic": "MIT 95ac05a64eb4",
+   "prog": [],
+   "gancho": [],
+   "mcp": [
+    "partner-built/brand-voice/.mcp.json"
+   ],
+   "chaves": {
+    "partner-built/brand-voice/skills/brand-voice-enforcement/SKILL.md": "todas",
+    "partner-built/brand-voice/skills/discover-brand/SKILL.md": "todas",
+    "partner-built/brand-voice/skills/guideline-generation/SKILL.md": "todas",
+    "partner-built/brand-voice/agents/content-generation.md": "Glob, Grep, Read",
+    "partner-built/brand-voice/agents/conversation-analysis.md": "todas",
+    "partner-built/brand-voice/agents/discover-brand.md": "todas",
+    "partner-built/brand-voice/agents/document-analysis.md": "todas",
+    "partner-built/brand-voice/agents/quality-assurance.md": "Glob, Grep, Read"
+   },
+   "skills": 3,
+   "agentes": 5
+  },
+  "meeting-notes-synthesizer": {
+   "h": {
+    "categories/08-business-product/meeting-notes-synthesizer.md": "f29f1923592c"
+   },
+   "v": "1.0.8",
+   "lic": "MIT 8ed27772f443",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "categories/08-business-product/meeting-notes-synthesizer.md": "Edit, Glob, Grep, Read, Write"
+   },
+   "skills": 0,
+   "agentes": 1
+  },
+  "assumption-mapping": {
+   "h": {
+    "categories/08-business-product/assumption-mapping.md": "4e9319f25f59"
+   },
+   "v": "1.0.8",
+   "lic": "MIT 8ed27772f443",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "categories/08-business-product/assumption-mapping.md": "Edit, Glob, Grep, Read, WebFetch, WebSearch, Write"
+   },
+   "skills": 0,
+   "agentes": 1
+  },
+  "ux-microcopy-reviewer": {
+   "h": {
+    "categories/08-business-product/ux-microcopy-reviewer.md": "769cadc44a4e"
+   },
+   "v": "1.0.8",
+   "lic": "MIT 8ed27772f443",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "categories/08-business-product/ux-microcopy-reviewer.md": "Glob, Grep, Read"
+   },
+   "skills": 0,
+   "agentes": 1
+  },
+  "voltagent": {
+   "h": {
+    "categories": "9244d3553c4e",
+    ".claude-plugin": "e88b516c1f41"
+   },
+   "v": null,
+   "lic": "MIT 8ed27772f443",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {},
+   "skills": 0,
+   "agentes": 172
+  },
+  "doc-coauthoring": {
+   "h": {
+    "skills/doc-coauthoring": "d9df960e61fe"
+   },
+   "v": null,
+   "lic": null,
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/doc-coauthoring/SKILL.md": "todas"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "internal-comms": {
+   "h": {
+    "skills/internal-comms": "9869687dcf6d"
+   },
+   "v": null,
+   "lic": "Apache 2.0 bc6b3af2f331",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/internal-comms/SKILL.md": "todas"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "discernment-nudge": {
+   "h": {
+    "skills/discernment-nudge": "290670f304c6"
+   },
+   "v": null,
+   "lic": "Apache 2.0 bc6b3af2f331",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/discernment-nudge/SKILL.md": "todas"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "theme-factory": {
+   "h": {
+    "skills/theme-factory": "e05534d132fb"
+   },
+   "v": null,
+   "lic": "Apache 2.0 bc6b3af2f331",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/theme-factory/SKILL.md": "todas"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "webapp-testing": {
+   "h": {
+    "skills/webapp-testing": "5ffb7dc66b9f"
+   },
+   "v": null,
+   "lic": "Apache 2.0 bc6b3af2f331",
+   "prog": [
+    "skills/webapp-testing/scripts/with_server.py"
+   ],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/webapp-testing/SKILL.md": "todas"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "office": {
+   "h": {
+    "skills/docx": "1ee48004300d",
+    "skills/xlsx": "aad9fca510bd",
+    "skills/pptx": "1c0176bffc87",
+    "skills/pdf": "ff7f37394819"
+   },
+   "v": null,
+   "lic": "Apache 2.0 58d1e17ffe51",
+   "prog": [
+    "skills/docx/scripts/__init__.py",
+    "skills/docx/scripts/accept_changes.py",
+    "skills/docx/scripts/comment.py",
+    "skills/docx/scripts/merge_runs.py",
+    "skills/docx/scripts/office/helpers/__init__.py",
+    "skills/docx/scripts/office/helpers/pptx_chart.py",
+    "skills/docx/scripts/office/helpers/pptx_slide.py",
+    "skills/docx/scripts/office/helpers/pptx_theme.py",
+    "skills/docx/scripts/office/soffice.py",
+    "skills/docx/scripts/office/validate.py",
+    "skills/docx/scripts/office/validators/__init__.py",
+    "skills/docx/scripts/office/validators/base.py",
+    "skills/docx/scripts/office/validators/docx.py",
+    "skills/docx/scripts/office/validators/pptx.py",
+    "skills/docx/scripts/office/validators/redlining.py",
+    "skills/pdf/scripts/check_bounding_boxes.py",
+    "skills/pdf/scripts/check_fillable_fields.py",
+    "skills/pdf/scripts/convert_pdf_to_images.py",
+    "skills/pdf/scripts/create_validation_image.py",
+    "skills/pdf/scripts/extract_form_field_info.py",
+    "skills/pdf/scripts/extract_form_structure.py",
+    "skills/pdf/scripts/fill_fillable_fields.py",
+    "skills/pdf/scripts/fill_pdf_form_with_annotations.py",
+    "skills/pptx/scripts/__init__.py",
+    "skills/pptx/scripts/add_slide.py",
+    "skills/pptx/scripts/apply_theme.js",
+    "skills/pptx/scripts/clean.py",
+    "skills/pptx/scripts/office/helpers/__init__.py",
+    "skills/pptx/scripts/office/helpers/pptx_chart.py",
+    "skills/pptx/scripts/office/helpers/pptx_slide.py",
+    "skills/pptx/scripts/office/helpers/pptx_theme.py",
+    "skills/pptx/scripts/office/soffice.py",
+    "skills/pptx/scripts/office/validate.py",
+    "skills/pptx/scripts/office/validators/__init__.py",
+    "skills/pptx/scripts/office/validators/base.py",
+    "skills/pptx/scripts/office/validators/docx.py",
+    "skills/pptx/scripts/office/validators/pptx.py",
+    "skills/pptx/scripts/office/validators/redlining.py",
+    "skills/pptx/scripts/slide_text.py",
+    "skills/pptx/scripts/thumbnail.py",
+    "skills/xlsx/scripts/office/helpers/__init__.py",
+    "skills/xlsx/scripts/office/helpers/pptx_chart.py",
+    "skills/xlsx/scripts/office/helpers/pptx_slide.py",
+    "skills/xlsx/scripts/office/helpers/pptx_theme.py",
+    "skills/xlsx/scripts/office/soffice.py",
+    "skills/xlsx/scripts/office/validate.py",
+    "skills/xlsx/scripts/office/validators/__init__.py",
+    "skills/xlsx/scripts/office/validators/base.py",
+    "skills/xlsx/scripts/office/validators/docx.py",
+    "skills/xlsx/scripts/office/validators/pptx.py",
+    "skills/xlsx/scripts/office/validators/redlining.py",
+    "skills/xlsx/scripts/recalc.py"
+   ],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/docx/SKILL.md": "todas",
+    "skills/pdf/SKILL.md": "todas",
+    "skills/pptx/SKILL.md": "todas",
+    "skills/xlsx/SKILL.md": "todas"
+   },
+   "skills": 4,
+   "agentes": 0
+  },
+  "mercadopago": {
+   "h": {
+    "plugins/mercadopago": "f397def00bc7"
+   },
+   "v": "4.3.2",
+   "lic": "Apache 2.0 4c2c955cb76d",
+   "prog": [
+    "plugins/mercadopago/hooks/check-version.sh",
+    "plugins/mercadopago/hooks/test_validate_mp_credentials.py",
+    "plugins/mercadopago/hooks/validate_mp_credentials.py",
+    "plugins/mercadopago/scripts/detect-checkout-cta.mjs",
+    "plugins/mercadopago/scripts/resolve-checkout-cta.mjs",
+    "plugins/mercadopago/scripts/test-bricks-tools.mjs",
+    "plugins/mercadopago/scripts/test-checkout-tools.mjs",
+    "plugins/mercadopago/scripts/test-marketplace-tools.mjs",
+    "plugins/mercadopago/scripts/test-payouts-tools.mjs",
+    "plugins/mercadopago/scripts/test-point-tools.mjs",
+    "plugins/mercadopago/scripts/test-qr-tools.mjs",
+    "plugins/mercadopago/scripts/test-smartapps-tools.mjs",
+    "plugins/mercadopago/scripts/test-subscriptions-tools.mjs",
+    "plugins/mercadopago/scripts/test-wallet-connect-tools.mjs",
+    "plugins/mercadopago/scripts/validate-bricks-integration.mjs",
+    "plugins/mercadopago/scripts/validate-checkout-cta.mjs",
+    "plugins/mercadopago/scripts/validate-checkout-pro-server.mjs",
+    "plugins/mercadopago/scripts/validate-checkout-screen.mjs",
+    "plugins/mercadopago/scripts/validate-marketplace-integration.mjs",
+    "plugins/mercadopago/scripts/validate-payouts-integration.mjs",
+    "plugins/mercadopago/scripts/validate-point-client.mjs",
+    "plugins/mercadopago/scripts/validate-point-server.mjs",
+    "plugins/mercadopago/scripts/validate-qr-client.mjs",
+    "plugins/mercadopago/scripts/validate-qr-server.mjs",
+    "plugins/mercadopago/scripts/validate-smartapps-integration.mjs",
+    "plugins/mercadopago/scripts/validate-subscriptions-integration.mjs",
+    "plugins/mercadopago/scripts/validate-wallet-connect-integration.mjs"
+   ],
+   "gancho": [
+    "plugins/mercadopago/hooks/check-version.sh",
+    "plugins/mercadopago/hooks/hooks.json",
+    "plugins/mercadopago/hooks/test_validate_mp_credentials.py",
+    "plugins/mercadopago/hooks/validate_mp_credentials.py"
+   ],
+   "mcp": [
+    "plugins/mercadopago/.mcp.json",
+    "plugins/mercadopago/.claude-plugin/plugin.json (mcpServers)"
+   ],
+   "chaves": {
+    "plugins/mercadopago/skills/mp-integrate/SKILL.md": "todas",
+    "plugins/mercadopago/skills/mp-review/SKILL.md": "todas",
+    "plugins/mercadopago/skills/mp-test-setup/SKILL.md": "todas",
+    "plugins/mercadopago/skills/mp-webhooks/SKILL.md": "todas",
+    "plugins/mercadopago/agents/mp-integration-expert.md": "AskUserQuestion, Bash, Edit, Glob, Grep, Read, WebFetch, Write"
+   },
+   "skills": 4,
+   "agentes": 1
+  },
+  "grill-me": {
+   "h": {
+    "skills/productivity/grill-me": "3df14e2d3a89",
+    "skills/productivity/grilling": "28aceb4c9567"
+   },
+   "v": "1.3.1",
+   "lic": "MIT 0e7ac423bf2c",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/productivity/grill-me/SKILL.md": "todas",
+    "skills/productivity/grilling/SKILL.md": "todas"
+   },
+   "skills": 2,
+   "agentes": 0
+  },
+  "teach": {
+   "h": {
+    "skills/productivity/teach": "3fd617b610e5"
+   },
+   "v": "1.3.1",
+   "lic": "MIT 0e7ac423bf2c",
+   "prog": [],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/productivity/teach/SKILL.md": "todas"
+   },
+   "skills": 1,
+   "agentes": 0
+  },
+  "canva": {
+   "h": {
+    "plugins/canva": "d450a026b6ce"
+   },
+   "v": "1.3.0",
+   "lic": "Apache 2.0 c71d239df917",
+   "prog": [],
+   "gancho": [],
+   "mcp": [
+    "plugins/canva/.mcp.json",
+    "plugins/canva/.claude-plugin/plugin.json (mcpServers)"
+   ],
+   "chaves": {
+    "plugins/canva/inactive-skills/branded-presentation/SKILL.md": "todas",
+    "plugins/canva/inactive-skills/classroom-helper/SKILL.md": "todas",
+    "plugins/canva/inactive-skills/design-translation/SKILL.md": "todas",
+    "plugins/canva/inactive-skills/generate-deck/SKILL.md": "todas",
+    "plugins/canva/inactive-skills/presentation-time-fitting/SKILL.md": "todas",
+    "plugins/canva/skills/canva-agent-guide/SKILL.md": "todas",
+    "plugins/canva/skills/canva-autofill/SKILL.md": "todas",
+    "plugins/canva/skills/canva-brand-check/SKILL.md": "todas",
+    "plugins/canva/skills/canva-bulk-create/SKILL.md": "todas",
+    "plugins/canva/skills/canva-cli/SKILL.md": "todas",
+    "plugins/canva/skills/canva-create-flyer/SKILL.md": "todas",
+    "plugins/canva/skills/canva-design-feedback/SKILL.md": "todas",
+    "plugins/canva/skills/canva-edit-design/SKILL.md": "todas",
+    "plugins/canva/skills/canva-implement-feedback/SKILL.md": "todas",
+    "plugins/canva/skills/canva-instagram-post/SKILL.md": "todas",
+    "plugins/canva/skills/canva-product-ad/SKILL.md": "todas",
+    "plugins/canva/skills/canva-resize-for-social-media/SKILL.md": "todas",
+    "plugins/canva/skills/canva-social-media-campaign/SKILL.md": "todas",
+    "plugins/canva/skills/canva-template-autofill-setup/SKILL.md": "todas",
+    "plugins/canva/skills/canva-thumbnail-maker/SKILL.md": "todas"
+   },
+   "skills": 15,
+   "agentes": 0,
+   "cod": "1.0.0"
+  },
+  "mattpocock-skills": {
+   "h": {
+    "skills": "34e2ef48cf07",
+    ".claude-plugin": "7e556f95a31f"
+   },
+   "v": "1.3.1",
+   "lic": "MIT 0e7ac423bf2c",
+   "prog": [
+    "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+    "skills/engineering/wizard/template.sh",
+    "skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs",
+    "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh"
+   ],
+   "gancho": [],
+   "mcp": [],
+   "chaves": {
+    "skills/engineering/ask-matt/SKILL.md": "todas",
+    "skills/engineering/code-review/SKILL.md": "todas",
+    "skills/engineering/codebase-design/SKILL.md": "todas",
+    "skills/engineering/diagnosing-bugs/SKILL.md": "todas",
+    "skills/engineering/domain-modeling/SKILL.md": "todas",
+    "skills/engineering/grill-with-docs/SKILL.md": "todas",
+    "skills/engineering/implement-spec/SKILL.md": "todas",
+    "skills/engineering/implement/SKILL.md": "todas",
+    "skills/engineering/improve-codebase-architecture/SKILL.md": "todas",
+    "skills/engineering/pr/SKILL.md": "todas",
+    "skills/engineering/prototype/SKILL.md": "todas",
+    "skills/engineering/research/SKILL.md": "todas",
+    "skills/engineering/retro/SKILL.md": "todas",
+    "skills/engineering/setup-matt-pocock-skills/SKILL.md": "todas",
+    "skills/engineering/tdd/SKILL.md": "todas",
+    "skills/engineering/to-spec/SKILL.md": "todas",
+    "skills/engineering/to-tickets/SKILL.md": "todas",
+    "skills/engineering/triage/SKILL.md": "todas",
+    "skills/engineering/wayfinder/SKILL.md": "todas",
+    "skills/engineering/wizard/SKILL.md": "todas",
+    "skills/in-progress/chief-of-staff/SKILL.md": "todas",
+    "skills/in-progress/claude-handoff/SKILL.md": "todas",
+    "skills/in-progress/loop-me/SKILL.md": "todas",
+    "skills/in-progress/setup-ts-deep-modules/SKILL.md": "todas",
+    "skills/in-progress/writing-beats/SKILL.md": "todas",
+    "skills/in-progress/writing-fragments/SKILL.md": "todas",
+    "skills/in-progress/writing-shape/SKILL.md": "todas",
+    "skills/misc/git-guardrails-claude-code/SKILL.md": "todas",
+    "skills/misc/migrate-to-shoehorn/SKILL.md": "todas",
+    "skills/misc/scaffold-exercises/SKILL.md": "todas",
+    "skills/misc/setup-pre-commit/SKILL.md": "todas",
+    "skills/productivity/grill-me/SKILL.md": "todas",
+    "skills/productivity/grilling/SKILL.md": "todas",
+    "skills/productivity/handoff/SKILL.md": "todas",
+    "skills/productivity/teach/SKILL.md": "todas",
+    "skills/productivity/to-questionnaire/SKILL.md": "todas",
+    "skills/productivity/wait-what/SKILL.md": "todas",
+    "skills/productivity/writing-for-agents/SKILL.md": "todas"
+   },
+   "skills": 27,
+   "agentes": 0
+  },
+  "superpowers": {
+   "h": {
+    "skills": "fcfa2f8a624b",
+    "hooks": "fb5e0d93b2a8",
+    ".claude-plugin": "93640a606ada"
+   },
+   "v": "7.0.2",
+   "lic": "MIT a37e0e969714",
+   "prog": [
+    "hooks/run-hook.cmd",
+    "skills/brainstorming/scripts/helper.js",
+    "skills/brainstorming/scripts/server.cjs",
+    "skills/brainstorming/scripts/start-server.sh",
+    "skills/brainstorming/scripts/stop-server.sh",
+    "skills/systematic-debugging/condition-based-waiting-example.ts",
+    "skills/systematic-debugging/find-polluter.sh",
+    "skills/writing-skills/render-graphs.js"
+   ],
+   "gancho": [
+    "hooks/hooks-cursor.json",
+    "hooks/hooks.json",
+    "hooks/run-hook.cmd",
+    "hooks/session-start"
+   ],
+   "mcp": [],
+   "chaves": {
+    "skills/brainstorming/SKILL.md": "todas",
+    "skills/diagnosing-superpowers/SKILL.md": "todas",
+    "skills/dispatching-parallel-agents/SKILL.md": "todas",
+    "skills/executing-plans/SKILL.md": "todas",
+    "skills/finishing-a-development-branch/SKILL.md": "todas",
+    "skills/receiving-code-review/SKILL.md": "todas",
+    "skills/requesting-code-review/SKILL.md": "todas",
+    "skills/subagent-driven-development/SKILL.md": "todas",
+    "skills/systematic-debugging/SKILL.md": "todas",
+    "skills/test-driven-development/SKILL.md": "todas",
+    "skills/using-git-worktrees/SKILL.md": "todas",
+    "skills/using-superpowers/SKILL.md": "todas",
+    "skills/verification-before-completion/SKILL.md": "todas",
+    "skills/writing-plans/SKILL.md": "todas",
+    "skills/writing-skills/SKILL.md": "todas"
+   },
+   "skills": 15,
+   "agentes": 0
+  },
+  "wshobson": {
+   "h": {
+    "plugins": "c1d5d1fffad7",
+    ".claude-plugin": "cc62150997bb"
+   },
+   "v": null,
+   "lic": "MIT f89abb55d9f0",
+   "prog": [
+    "plugins/backend-development/skills/api-design-principles/assets/rest-api-template.py",
+    "plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/assets/thermal-sample.sh",
+    "plugins/dgx-spark-ops/skills/spark-training-gotchas/assets/preflight.sh",
+    "plugins/kubernetes-operations/skills/helm-chart-scaffolding/scripts/validate-chart.sh",
+    "plugins/llm-application-dev/skills/prompt-engineering-patterns/scripts/optimize-prompt.py",
+    "plugins/plugin-eval/scripts/eval_all.py",
+    "plugins/plugin-eval/src/plugin_eval/__init__.py",
+    "plugins/plugin-eval/src/plugin_eval/calibration.py",
+    "plugins/plugin-eval/src/plugin_eval/cli.py",
+    "plugins/plugin-eval/src/plugin_eval/corpus.py",
+    "plugins/plugin-eval/src/plugin_eval/elo.py",
+    "plugins/plugin-eval/src/plugin_eval/engine.py",
+    "plugins/plugin-eval/src/plugin_eval/layers/__init__.py",
+    "plugins/plugin-eval/src/plugin_eval/layers/_sdk.py",
+    "plugins/plugin-eval/src/plugin_eval/layers/harness_portability.py",
+    "plugins/plugin-eval/src/plugin_eval/layers/judge.py",
+    "plugins/plugin-eval/src/plugin_eval/layers/monte_carlo.py",
+    "plugins/plugin-eval/src/plugin_eval/layers/static.py",
+    "plugins/plugin-eval/src/plugin_eval/models.py",
+    "plugins/plugin-eval/src/plugin_eval/parser.py",
+    "plugins/plugin-eval/src/plugin_eval/reporter.py",
+    "plugins/plugin-eval/src/plugin_eval/snapshot.py",
+    "plugins/plugin-eval/src/plugin_eval/stats.py",
+    "plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis/scripts/inspect.py",
+    "plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis/scripts/unpack.py",
+    "plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis/scripts/validate_package.py",
+    "plugins/protect-mcp/hooks/evaluate.sh",
+    "plugins/protect-mcp/hooks/sign.sh",
+    "plugins/review-agent-governance/hooks/approval-lib.sh",
+    "plugins/review-agent-governance/hooks/approve.sh",
+    "plugins/review-agent-governance/hooks/evaluate.sh",
+    "plugins/review-agent-governance/hooks/sign.sh",
+    "plugins/review-agent-governance/hooks/strip-review-rules.cjs"
+   ],
+   "gancho": [
+    "plugins/protect-mcp/hooks/evaluate.sh",
+    "plugins/protect-mcp/hooks/hooks.json",
+    "plugins/protect-mcp/hooks/sign.sh",
+    "plugins/review-agent-governance/hooks/approval-lib.sh",
+    "plugins/review-agent-governance/hooks/approve.sh",
+    "plugins/review-agent-governance/hooks/evaluate.sh",
+    "plugins/review-agent-governance/hooks/hooks.json",
+    "plugins/review-agent-governance/hooks/sign.sh",
+    "plugins/review-agent-governance/hooks/strip-review-rules.cjs"
+   ],
+   "mcp": [],
+   "chaves": {},
+   "skills": 186,
+   "agentes": 199
+  }
+ },
+ "catalogos": {
+  "oficial": [
+   "42crunch-api-security-testing",
+   "activecampaign",
+   "adobe-for-creativity",
+   "agent-sdk-dev",
+   "agentforce-adlc",
+   "ai-plugins",
+   "aikido",
+   "airtable",
+   "airwallex-agentos",
+   "aiven",
+   "alloydb",
+   "alloydb-omni",
+   "altimate-code",
+   "amazon-location-service",
+   "amazon-selling-partner",
+   "amd-skills",
+   "amplitude",
+   "apollo",
+   "apollo-skills",
+   "appwrite",
+   "asana",
+   "astronomer-data-agents",
+   "atlan",
+   "atlassian",
+   "atlassian-twg-cli",
+   "atomic-agents",
+   "auth0",
+   "aws-agents",
+   "aws-agents-for-devsecops",
+   "aws-amplify",
+   "aws-core",
+   "aws-data-analytics",
+   "aws-serverless",
+   "aws-startup-advisor",
+   "aws-transform",
+   "azure",
+   "azure-cosmos-db-assistant",
+   "azure-sql-developer",
+   "base44",
+   "bigdata-com",
+   "bigquery-data-analytics",
+   "blackrock-advisor-center-plugin",
+   "boltz",
+   "box",
+   "brightdata-plugin",
+   "browser-use",
+   "build-with-wordpress",
+   "buildkite",
+   "canva",
+   "carbone-skill",
+   "carta-cap-table",
+   "carta-crm",
+   "carta-investors",
+   "catalyst-by-zoho",
+   "cds-mcp",
+   "champion-kit",
+   "chrome-devtools-mcp",
+   "chronograph-gp",
+   "chronograph-lp",
+   "circle-skills",
+   "circleback",
+   "ckeditor",
+   "clangd-lsp",
+   "claude-code-setup",
+   "claude-md-management",
+   "claude-security",
+   "clay",
+   "clickhouse",
+   "clickhouse-best-practices",
+   "cloud-sql-mysql",
+   "cloud-sql-postgresql",
+   "cloud-sql-sqlserver",
+   "cloudflare",
+   "cloudinary",
+   "cockroachdb",
+   "code-modernization",
+   "code-review",
+   "code-simplifier",
+   "coderabbit",
+   "codspeed",
+   "commit-commands",
+   "confidence",
+   "context7",
+   "crowdsec",
+   "crowdstrike-falcon-foundry",
+   "crowdstrike-falcon-fusion",
+   "csharp-lsp",
+   "cwc-makers",
+   "dash0",
+   "data",
+   "data-agent-kit",
+   "data-engineering",
+   "databases-on-aws",
+   "databricks",
+   "datadog",
+   "datahub-skills",
+   "dataproc",
+   "datarobot-agent-skills",
+   "dataverse",
+   "deepeval",
+   "deploy-on-aws",
+   "desktop-commander",
+   "discord",
+   "dominodatalab",
+   "dropbox",
+   "duckdb-skills",
+   "duende-skills",
+   "dynatrace",
+   "exa",
+   "explanatory-output-style",
+   "expo",
+   "fakechat",
+   "fastly-agent-toolkit",
+   "feature-dev",
+   "fiftyone",
+   "figma",
+   "firebase",
+   "firecrawl",
+   "firestore-native",
+   "forge-skills",
+   "frontend-design",
+   "fullstory",
+   "gc-ai",
+   "github",
+   "gitkraken",
+   "gitlab",
+   "google-cloud-storage",
+   "gopls-lsp",
+   "govtribe",
+   "grafana-assistant",
+   "grafana-cloud-mcp",
+   "grafana-mcp",
+   "greptile",
+   "growthbook",
+   "honeycomb",
+   "hookify",
+   "hostinger",
+   "hubspot-sales",
+   "huggingface-skills",
+   "hunter",
+   "hyperframes",
+   "idmp-plugin",
+   "imessage",
+   "incident-io",
+   "informatica-for-claude-platform",
+   "intercom",
+   "intuit-quickbooks",
+   "jdtls-lsp",
+   "jfrog",
+   "knowledge-catalog",
+   "kotlin-lsp",
+   "langfuse",
+   "langfuse-observability",
+   "laravel-boost",
+   "leadfeeder",
+   "learn-with-coursera",
+   "learning-output-style",
+   "legalzoom",
+   "linear",
+   "linq-alpha",
+   "liquid-lsp",
+   "liquid-skills",
+   "logfire",
+   "logrocket",
+   "looker",
+   "lovable",
+   "lua-lsp",
+   "lumen",
+   "lusha",
+   "mapbox",
+   "math-olympiad",
+   "math-proof",
+   "mattpocock-skills",
+   "mcp-apps",
+   "mcp-server-dev",
+   "mcp-tunnels",
+   "mercadopago",
+   "mergify",
+   "microsoft-docs",
+   "migration-to-aws",
+   "mintlify",
+   "miro",
+   "mlflow",
+   "modern-web-guidance",
+   "monday-crm",
+   "mongodb",
+   "mongodb-atlas",
+   "neon",
+   "netlify-skills",
+   "netsuite-ai-companion",
+   "netsuite-finance-analyst",
+   "netsuite-suitecloud",
+   "newrelic",
+   "nightvision",
+   "nimble",
+   "noibu",
+   "notion",
+   "nvidia-skills",
+   "oracle-ai-data-platform-workbench-databricks-migrator",
+   "oracle-ai-data-platform-workbench-engineer-agent",
+   "oracle-ai-data-platform-workbench-spark-connectors",
+   "oracledb",
+   "outputai",
+   "pagerduty",
+   "paypal",
+   "pendo-analytics",
+   "pendo-guides",
+   "pendo-orchestrate",
+   "php-lsp",
+   "pigment",
+   "pinecone",
+   "pixeltable",
+   "planetscale",
+   "playground",
+   "playwright",
+   "plugin-dev",
+   "posthog",
+   "postiz",
+   "postman",
+   "pr-review-toolkit",
+   "preset-cli-skills",
+   "prisma",
+   "project-artifact",
+   "pydantic-ai",
+   "pyright-lsp",
+   "qdrant-skills",
+   "qodo",
+   "qodo-standards",
+   "qt-development-skills",
+   "quarkus-agent",
+   "railway",
+   "ralph-loop",
+   "rc",
+   "receipts",
+   "redis-development",
+   "remember",
+   "render",
+   "resend",
+   "revenuecat",
+   "rill",
+   "rootly",
+   "ruby-lsp",
+   "runway-api",
+   "rust-analyzer-lsp",
+   "sagemaker-ai",
+   "salesforce-development",
+   "sanity",
+   "sap-cds-mcp",
+   "sap-hana-cli",
+   "sap-mdk-server",
+   "sap-ux-fiori-tools",
+   "save-to-spotify",
+   "scandit-sdk",
+   "security-guidance",
+   "semgrep",
+   "sentry",
+   "sentry-cli",
+   "serena",
+   "servicenow-sdk",
+   "session-report",
+   "setup-agent-analytics",
+   "setup-mcp-agent-analytics",
+   "shippo",
+   "shopify-ai-toolkit",
+   "skill-creator",
+   "slack",
+   "snowflake-cortex-code",
+   "sonarqube",
+   "sonatype-guide",
+   "sourcegraph",
+   "spanner",
+   "spotify-ads-api",
+   "stackhawk-api",
+   "stackhawk-hawkscan",
+   "streaming-skills-plugin",
+   "stripe",
+   "sumup",
+   "supabase",
+   "superdesign",
+   "superpowers",
+   "swift-lsp",
+   "synthflow",
+   "tavily",
+   "teamcity-cli",
+   "telegram",
+   "terraform",
+   "theme-examples",
+   "togetherai-skills",
+   "twilio-developer-kit",
+   "typescript-lsp",
+   "ui-theme-designer",
+   "ui5",
+   "ui5-modernization",
+   "ui5-typescript-conversion",
+   "unity",
+   "unreal-engine-skills-for-claude-code",
+   "valtown",
+   "vanguard-advisor-tools",
+   "vanta",
+   "vanta-mcp-plugin",
+   "vercel",
+   "vibe-prospecting",
+   "vsql-extension-builder",
+   "windsor-ai",
+   "wingspan",
+   "wix",
+   "workos",
+   "xcode",
+   "youdotcom-agent-skills",
+   "zapier",
+   "zilliz",
+   "zocks-advisor",
+   "zoom-plugin",
+   "zoominfo",
+   "zscaler",
+   "zyte-web-data"
+  ],
+  "escritorio": [
+   "activecampaign",
+   "adobe-for-creativity",
+   "adspirer-ads-agent",
+   "ai-firstify",
+   "airtable",
+   "airwallex-agentos",
+   "amazon-selling-partner",
+   "apollo",
+   "atlan",
+   "auth0",
+   "b12-claude-plugin",
+   "base44",
+   "bigdata-com",
+   "bio-research",
+   "blackrock-advisor-center-plugin",
+   "box",
+   "brand-voice",
+   "brightdata-plugin",
+   "browser-use",
+   "buildkite",
+   "canva",
+   "carbone-skill",
+   "carta-cap-table",
+   "carta-crm",
+   "carta-investors",
+   "chronograph-gp",
+   "chronograph-lp",
+   "claude-for-financial-advisors",
+   "clickhouse",
+   "cloudinary",
+   "cockroachdb",
+   "common-room",
+   "cowork-plugin-management",
+   "customer-support",
+   "daloopa",
+   "data",
+   "datadog",
+   "datarobot-agent-skills",
+   "design",
+   "desktop-commander",
+   "dropbox",
+   "engineering",
+   "enterprise-search",
+   "exa",
+   "fastly-agent-toolkit",
+   "figma",
+   "finance",
+   "gc-ai",
+   "gitkraken",
+   "govtribe",
+   "grafana-assistant",
+   "grafana-cloud-mcp",
+   "grasp",
+   "growthbook",
+   "honeycomb",
+   "hostinger",
+   "hubspot-sales",
+   "human-resources",
+   "incident-io",
+   "informatica-for-claude-platform",
+   "intercom",
+   "intuit-quickbooks",
+   "langfuse",
+   "leadfeeder",
+   "learn-with-coursera",
+   "legal",
+   "lseg",
+   "lusha",
+   "marketing",
+   "maven-bio",
+   "mintlify",
+   "miro",
+   "modern-web-guidance",
+   "monday-com",
+   "monday-crm",
+   "netsuite-ai-companion",
+   "netsuite-finance-analyst",
+   "nimble",
+   "noibu",
+   "operations",
+   "pdf-viewer",
+   "pendo-analytics",
+   "pendo-guides",
+   "pendo-orchestrate",
+   "pixeltable",
+   "planetscale",
+   "postiz",
+   "prisma",
+   "product-management",
+   "product-tracking-skills",
+   "productivity",
+   "qdrant-skills",
+   "qodo",
+   "qodo-standards",
+   "qt-development-skills",
+   "render",
+   "sales",
+   "sanity-plugin",
+   "searchfit-seo",
+   "security-guidance",
+   "servicenow-sdk",
+   "signoz",
+   "slack-by-salesforce",
+   "small-business",
+   "sp-global",
+   "stackhawk-api",
+   "stackhawk-hawkscan",
+   "synthflow",
+   "tavily",
+   "tinyfish",
+   "twilio-developer-kit",
+   "unity",
+   "unstructured-foundation",
+   "valtown",
+   "vanguard-advisor-tools",
+   "vanta-mcp-plugin",
+   "vibe-prospecting",
+   "wingspan",
+   "wix",
+   "zapier",
+   "zocks-advisor",
+   "zoom-plugin",
+   "zoominfo"
+  ]
+ }
+}

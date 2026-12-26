@@ -6,6 +6,7 @@
 ["QuimiLar", "Quimilar"],
 ["\\b[Ss]andbox\\b", "sêndi bóks"],
 ["\\bquiz\\b", "cuís"],
+["\\bproposta A\\b", "proposta á"],
 ["\\bclear\\b", "clíar"],
 ["\\bcompact\\b", "compécti"],
 ["\\bcontext\\b", "contécsti"],

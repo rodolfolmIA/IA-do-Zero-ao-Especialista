@@ -1,7 +1,7 @@
 // BANCADA: a tela das ferramentas que o aluno usa com o próprio caso.
 // As regras ficam em regras.js (modelo e esforço) e em regras-mais.js (as outras). Aqui só se lê o que foi escrito e se desenha a resposta.
 // O que a pessoa escreve fica na memória da página, para não se perder entre a aula e a bancada. Não é enviado nem guardado.
-window.BANCADA=({C,$,$$,E,X,copia,app,ico})=>{
+window.BANCADA=({C,$,$$,E,X,copia,app,ico,K})=>{
 const R=window.REGRAS,RM=window.REGRASMAIS,num=X._t.le,clona=x=>JSON.parse(JSON.stringify(x));
 const LOCAL='O que você escreve fica só nesta tela: não é enviado nem guardado.';
 const MOD={id:'modelos',aula:'modelos',n:'Qual modelo e qual esforço?',f:'Escreva o que você quer pedir. A ferramenta indica o modelo e o esforço, diz por quê e entrega o pedido pronto.',
@@ -10,10 +10,12 @@ const FS=[MOD,...RM.FERRAS],acha=id=>FS.find(f=>f.id===id),aula=id=>C.aulas.find
 // aula que usa a ferramenta de outra, com o que já vem marcado
 const MARCADO={microsoft:{b:0},google:{b:1}};
 // aulas sem ferramenta própria: qual das outras ajuda a levar o assunto para um caso seu
-const PERTO={conheca:['lugares','modelos'],fluencia:['conversar','boas-praticas'],artifacts:['lugares'],conectores:['lugares'],tarefas:['lugares'],duet:['duet-seguranca'],'duet-dia':['duet-seguranca'],'duet-ideias':['duet-seguranca'],
-  code:['modelos'],'code-avancado':['modelos'],'github-claude':['modelos'],'seguranca-codigo':['modelos'],'seguranca-empresa':['seguranca-diaria'],
+const PERTO={conheca:['lugares','modelos'],fluencia:['conversar','boas-praticas'],artifacts:['lugares'],conectores:['lugares'],tarefas:['agente','lugares'],duet:['duet-seguranca'],'duet-dia':['duet-seguranca'],'duet-ideias':['duet-seguranca'],
+  code:['modelos'],'code-avancado':['agente','modelos'],'github-claude':['modelos'],'seguranca-codigo':['modelos'],'seguranca-empresa':['seguranca-diaria'],
   'office-excel':['boas-praticas'],'office-textos':['conversar'],'office-outlook':['seguranca-diaria'],administrativo:['organizacao'],'duet-escritorio':['duet-seguranca'],financeiro:['boas-praticas'],faturamento:['boas-praticas'],estoque:['boas-praticas']};
 const daAula=a=>FS.find(f=>f.aula===a.id)||FS.find(f=>f.mais?.includes(a.id));
+// a aula de Skills tem duas: a fábrica e o kit. A primeira fica em #fer, as outras em #fer-<id>
+const dasAulas=a=>{const l=FS.filter(f=>f.aula===a.id),u=daAula(a);return l.length?l:u?[u]:[]};
 const MEM={};   // o que foi preenchido nesta visita, por ferramenta
 
 /* ---------- peças ---------- */
@@ -206,6 +208,7 @@ const monta=(q,F,N,pre)=>F===MOD?modelos(q,F,N):geral(q,F,N,pre);
 const GR=id=>window.FATOS.grupos.find(g=>g.id===id),p2=(t,p)=>`<h2 class="p-t" tabindex="-1">${E(t)}</h2>${p?`<p>${p}</p>`:''}`;
 const nivel=e=>`<span class="p-e"><i style="--e:${e+1}" aria-hidden="true"></i>${NV[e]}</span>`;
 const PECAS={
+'lista-skills':()=>K.bloco('skills'),'lista-agentes':()=>K.bloco('agentes'),equipe:()=>K.equipe(),
 perguntas:()=>p2('Quatro perguntas que decidem','O caminho, o tamanho e a repetição escolhem o modelo. O risco do erro escolhe o esforço. A ferramenta do laboratório faz estas mesmas perguntas.')
   +X.tab(['Pergunta','Pede o mais leve','No meio','Pede mais'],R.DECIDE),
 niveis:()=>{const g=GR('esforco');return p2(g.t,'O nome muda conforme o lugar: Baixo, no aplicativo, é <code>low</code> na API e no Claude Code.')
@@ -233,9 +236,11 @@ function ligaPecas(){const T=$('[data-p=tarefas]'),fer=()=>{const t=$('#fer h2')
 
 /* ---------- na aula ---------- */
 // dentro da etapa Laboratório: a ferramenta da aula, ou o caminho para a que ajuda
-const bloco=a=>{const F=daAula(a),p=PERTO[a.id];return F?`<div id="fer"><h2>Na sua bancada: ${E(F.n)}</h2><p style="margin-top:8px">${E(F.f)}</p><div class="b-q"></div><p class="b-tr1"><b>Exercite.</b> ${E(F.tr)}</p></div>`:p?`<div class="b-pt"><h3>Leve para um caso seu</h3><ul class="tl">${p.map(i=>{const f=acha(i);return`<li><a href="#bancada-${i}">${ico(aula(f.aula).icone)}${E(f.n)}</a></li>`}).join('')}</ul></div>`:''};
-const atalho=a=>{const F=daAula(a);return F?`<button type="button" id="irf">Usar a ferramenta desta aula</button>`:''};
-function liga(a){ligaPecas();const F=daAula(a);if(!F)return;monta($('#fer .b-q'),F,3,MARCADO[a.id]);$('#irf').onclick=()=>{const t=$('#fer h2');rola($('#fer'));t.tabIndex=-1;t.focus({preventScroll:true})}}
+const bloco=a=>{const l=dasAulas(a),p=PERTO[a.id];return l.length?l.map((F,i)=>`<div class="fer1" id="fer${i?'-'+F.id:''}"><h2>Na sua bancada: ${E(F.n)}</h2><p style="margin-top:8px">${E(F.f)}</p><div class="b-q"></div><p class="b-tr1"><b>Exercite.</b> ${E(F.tr)}</p></div>`).join(''):p?`<div class="b-pt"><h3>Leve para um caso seu</h3><ul class="tl">${p.map(i=>{const f=acha(i);return`<li><a href="#bancada-${i}">${ico(aula(f.aula).icone)}${E(f.n)}</a></li>`}).join('')}</ul></div>`:''};
+const atalho=a=>{const l=dasAulas(a);return l.length?`<button type="button" id="irf">${l.length>1?'Usar as ferramentas desta aula':'Usar a ferramenta desta aula'}</button>`:''};
+const vaiPara=d=>{const t=$('h2',d);rola(d);t.tabIndex=-1;t.focus({preventScroll:true})};
+function liga(a){ligaPecas();K.liga();const l=dasAulas(a),q=F=>$(F===l[0]?'#fer':'#fer-'+F.id);if(!l.length)return;l.forEach(F=>monta($('.b-q',q(F)),F,3,MARCADO[a.id]));$('#irf').onclick=()=>vaiPara($('#fer'));
+  $$('[data-ir]').forEach(b=>b.onclick=()=>{const F=l.find(f=>f.id===b.dataset.ir);F?vaiPara(q(F)):location.hash='#bancada-'+b.dataset.ir})}
 
 /* ---------- na entrada do curso ---------- */
 const casa=()=>`<div class="sup w"><section class="b-ca"><div><h2>O que você quer fazer hoje?</h2><p>Escreva a tarefa. Você recebe o modelo, o esforço e o pedido pronto.</p></div><form id="bca" novalidate><label class="leitor" for="bct">O que você quer fazer</label><textarea id="bct" rows="2" placeholder="Exemplo: comparar três propostas e recomendar uma"></textarea><div class="ops"><button class="pri">Indicar modelo e esforço</button><a class="bt" href="#bancada">Ver as ${FS.length} ferramentas</a></div></form></section></div>`;

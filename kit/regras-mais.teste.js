@@ -1,6 +1,6 @@
 // TESTES DAS OUTRAS FERRAMENTAS DA BANCADA. Rode: node kit/regras-mais.teste.js
 // Confere os exemplos, todas as combinações de resposta, a limpeza de dados, a conta da API e o arquivo da skill. Termina com erro se algo mudar sem querer.
-const M=require('../regras-mais.js'),F=require('../fatos.js');
+const M=require('../regras-mais.js'),F=require('../fatos.js');require('../equipe.js'); // a equipe põe mais duas: o kit e a fábrica de agente
 let ok=0;const erros=[];const conf=(c,m)=>{if(c)ok++;else erros.push(m)};
 const fer=id=>M.FERRAS.find(f=>f.id===id),faz=(id,v)=>fer(id).faz(v);
 const BLOCOS=['p','l','n','tab','cp','ed','ck','ti','cm','nm','lk'];
@@ -17,12 +17,12 @@ for(const f of M.FERRAS){conf(!ids.has(f.id),'id repetido '+f.id);ids.add(f.id);
   for(const c of f.cp){conf(['texto','linha','escolha','marca','numero','lista'].includes(c.tp),f.id+': campo '+c.k);conf(c.t,f.id+': campo sem título '+c.k)}
   for(const[n,v]of f.ex){for(const k in v)conf(f.cp.some(c=>c.k===k),`${f.id}/${n}: o exemplo usa o campo ${k}, que não existe`);const r=f.faz(v);forma(r,f.id+' / '+n);conf(!r.falta,f.id+' / '+n+': o exemplo não chega ao fim')}
   forma(f.faz({}),f.id+' vazio')}
-conf(M.FERRAS.length===11,'são 11 ferramentas, além da de modelos');
+conf(M.FERRAS.length===13,'são 13 ferramentas, além da de modelos');
 
 // ---------- todas as combinações de escolhas, com e sem texto
 const combina=(f,textos)=>{const ch=f.cp.filter(c=>c.tp==='escolha'),l=[{}];for(const c of ch){const n=[];for(const b of l)for(let i=-1;i<c.op.length;i++)n.push(i<0?b:{...b,[c.k]:i});l.length=0;l.push(...n)}const s=[];for(const b of l)for(const t of textos)s.push({...b,...t});return s};
 let nc=0;
-for(const[id,textos]of[['lugares',[{},{o:'Resolver isto.'}]],['projetos',[{},{i:'O jeito de escrever e-mail'}]],['duet-seguranca',[{},{o:'Boleto da luz'}]],['por-partes',[{p:'Um site para a loja'},{p:'Um site para a loja',l:[{n:'Tela'},{n:'Regras',d:1,g:1}]}]],
+for(const[id,textos]of[['kit',[{},{kj:'Cuidar de uma padaria'},{kj:'Conciliar o extrato e os recibos do condomínio'}]],['agente',[{},{o:'Resolver isto.'},{o:'conferir se cada nota bate com o pedido',m:'a pasta notas\na planilha',q:'antes de pagar',c:['web','mudar']},{o:'procurar notícias',c:['criar','rodar'],n:'copiar texto inteiro'}]],['lugares',[{},{o:'Resolver isto.'}]],['projetos',[{},{i:'O jeito de escrever e-mail'}]],['duet-seguranca',[{},{o:'Boleto da luz'}]],['por-partes',[{p:'Um site para a loja'},{p:'Um site para a loja',l:[{n:'Tela'},{n:'Regras',d:1,g:1}]}]],
   ['boas-praticas',[{t:['txt']},{t:['num','lei','prom']},{t:['num','data','nome','cit','lei','cod','prom','txt']}]],['apps',[{},{o:'Pedido de compra',x:['ent','apr']},{x:['loj','log','mui']},{x:['off','cam','cel']},{x:['max','pai']},{x:['ent','apr','cel','pai','log','mui']}]]]){const f=fer(id);for(const v of combina(f,textos)){nc++;forma(f.faz(v),id+' '+JSON.stringify(v))}}
 
 // ---------- onde eu faço isso: o texto já responde

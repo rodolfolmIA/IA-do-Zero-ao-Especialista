@@ -1,6 +1,7 @@
-// LABORATÓRIOS DE SEGURANÇA: as telas. Os textos e os dados de cada um ficam em seguranca.js.
+// LABORATÓRIOS DE SEGURANÇA E DE AGENTES: as telas. Os textos e os dados de cada um ficam em seguranca.js.
 // pagina = a página com uma ordem escondida; chaves = travas do projeto, com resultado na hora; diagnostico = teste dos cinco minutos;
 // ensaio = vazamento com relógio; roteiro = lista com minutos, guardada em P._r_<guarda> só neste navegador.
+// mesas = o que fica na conversa e o que vai para um agente, da aula Agentes: os textos ficam em agentes.js.
 // Quando a pessoa termina, o laboratório marca e.dataset.fim=1, e trilha.js conclui a etapa.
 window.LABS=({lab,$,$$,E,P,salva,mist,copia})=>{
 const chave=(id,t,on,sub)=>`<button type="button" class="s-sw" role="switch" aria-checked="${!!on}" data-k="${id}"><i></i><span>${E(t)}${sub?`<small>${E(sub)}</small>`:''}</span></button>`;
@@ -69,4 +70,22 @@ lab.roteiro=(L,e)=>{const ch='_r_'+L.guarda,on=()=>P[ch]||[],tot=L.itens.reduce(
   e.innerHTML=`<p>${E(L.intro)}</p><ul class="s-ro1">${L.itens.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}"${on().includes(i)?' checked':''}><span><b>${E(x[0])}</b>${E(x[1])}</span><em>${x[2]} min</em></label></li>`).join('')}</ul><p class="s-moral" role="status"></p>`;
   const d=()=>{const l=on(),f=tot-L.itens.reduce((a,x,i)=>a+(l.includes(i)?x[2]:0),0);$('.s-moral',e).textContent=f?`${l.length?'Faltam':'São'} ${f} ${f>1?'minutos':'minuto'}.`.replace('Faltam 1 ','Falta 1 '):'✓ '+L.fim;if(!f)e.dataset.fim=1};
   e.onchange=v=>{const i=+v.target.dataset.i;P[ch]=v.target.checked?[...on(),i]:on().filter(x=>x!==i);salva();d()};d()};
+/* ---------- duas mesas: o que fica na conversa e o que vai para um agente (aula Agentes) ---------- */
+// os números das pilhas saem de agentes.js; uma folha desenhada vale dez páginas
+lab.mesas=(L,e)=>{const n=L.itens.length,m=v=>`${v} ${v===1?'página':'páginas'}`,re=(x,s)=>(x.re||[]).reduce((t,i)=>t+(s[i]===0?0:L.itens[i].a),0),minha=(x,c,s)=>c?x.v:x.a+re(x,s),
+  soma=s=>{let aqui=0,la=0;L.itens.forEach((x,i)=>{if(s[i]==null)return;aqui+=minha(x,s[i],s);if(s[i])la+=x.l});return{aqui,la,tudo:aqui+la}},melhor=L.itens.map(x=>x.c),sozinho=L.itens.map(()=>0);let s;
+  const folhas=q=>'<i></i>'.repeat(Math.min(20,Math.ceil(q/10)));
+  e.innerHTML=`<p>${E(L.intro)}</p><div class="m-dois"><ol class="m-li">${L.itens.map((x,i)=>`<li data-i="${i}"><b id="m-t${i}">${E(x.t)}</b><div class="ops" role="group" aria-labelledby="m-t${i}"><button type="button" data-c="0" aria-pressed="false">Na conversa</button><button type="button" data-c="1" aria-pressed="false">Com um agente</button></div><p class="fb" role="status"></p></li>`).join('')}</ol>
+  <div class="m-ms"><div class="m-me m-eu"><div class="m-pi" aria-hidden="true"></div><p><b>Sua conversa</b> <span></span></p></div><div class="m-ag" aria-hidden="true"></div><p class="m-la"><b>Mesas dos agentes</b> <span></span></p></div></div><div class="m-fim" role="status"></div>`;
+  const li=$$('.m-li li',e),eu=$('.m-eu',e),ag=$('.m-ag',e),fim=$('.m-fim',e);
+  const pilhas=()=>{const t=soma(s);$('.m-pi',eu).innerHTML=folhas(t.aqui);eu.classList.toggle('x',t.aqui>L.cheia);$('span',eu).innerHTML=m(t.aqui)+(t.aqui>L.cheia?'<em>. Mesa cheia: fica difícil achar o que importa</em>':'');
+    ag.innerHTML=L.itens.map((x,i)=>s[i]?`<div class="m-me"><div class="m-pi">${folhas(x.l)}</div><small>${E(x.n)}</small></div>`:'').join('')||'<small class="m-vz">Nenhum agente chamado</small>';$('.m-la span',e).textContent=m(t.la)};
+  const fecha=()=>{if(s.some(x=>x==null)){fim.innerHTML='';return}
+    const t=soma(s),b=soma(melhor),z=soma(sozinho),ok=s.filter((x,i)=>x===melhor[i]).length;e.dataset.fim=1;
+    fim.innerHTML=`<div class="cx${ok===n?'':' rru'}"><h3>${ok===n?'✓ Boa divisão':`${ok} de ${n} no melhor lugar`}</h3><div class="tb"><table><thead><tr><th scope="col">Divisão</th><th scope="col">Páginas na conversa</th><th scope="col">Páginas lidas no total</th></tr></thead><tbody>${[['A sua',t],['Tudo na conversa',z],['A do curso',b]].map(([a,q])=>`<tr><th scope="row">${a}</th><td>${q.aqui}</td><td>${q.tudo}</td></tr>`).join('')}</tbody></table></div><p>${E(L.fim)}</p><div class="fim" style="margin-top:14px">${ok===n?'':'<button type="button" class="pri m-ve">Mostrar a divisão do curso</button>'}<button type="button" class="m-zr">Começar de novo</button></div></div>`;
+    const v=$('.m-ve',fim);if(v)v.onclick=()=>{melhor.forEach((c,i)=>poe(i,c));$('.m-zr',fim).focus({preventScroll:true})};$('.m-zr',fim).onclick=()=>{zera();$('button',li[0]).focus()}};
+  const poe=(i,c)=>{s[i]=c;const x=L.itens[i],bom=c===x.c,f=$('.fb',li[i]);$$('button',li[i]).forEach((b,j)=>{b.classList.toggle('sel',j===c);b.setAttribute('aria-pressed',j===c)});f.classList.toggle('x',!bom);
+    f.innerHTML=`<b>${bom?'✓':'▼'} ${m(minha(x,c,s))} na sua conversa${c?`, ${x.l} na mesa dele`:''}.</b> ${E(bom?x.ok:x.no)}`;pilhas();fecha()};
+  const zera=()=>{s=L.itens.map(()=>null);li.forEach(q=>{$('.fb',q).textContent='';$$('button',q).forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-pressed',false)})});pilhas();fecha()};
+  $('.m-li',e).onclick=v=>{const b=v.target.closest('[data-c]');if(!b)return;poe(+b.closest('li').dataset.i,+b.dataset.c);b.closest('li').scrollIntoView({block:'nearest'})};zera()};
 };
