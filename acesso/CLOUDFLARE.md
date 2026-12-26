@@ -27,7 +27,7 @@ A porta funciona com um **código por e-mail**: a pessoa escreve o e-mail, receb
 
 O botão do Cloudflare protege primeiro só os endereços de prévia. O endereço principal pede um passo a mais.
 
-1. No projeto, abra **Settings** e clique em **Enable access policy**. Na primeira vez, o Cloudflare pede um nome para a equipe e um plano: escolha o gratuito.
+1. No projeto, abra **Settings** e clique em **Enable access policy**. Na primeira vez, o Cloudflare pede um nome para a equipe e um plano: escolha o gratuito. Ele pede uma forma de pagamento mesmo assim, e o plano gratuito não cobra.
 2. Clique em **Manage**, ao lado da política criada.
 3. Em **Access, Applications**, escolha o projeto e clique em **Configure**.
 4. Em **Public hostname**, no campo **Subdomain**, apague o asterisco (`*`) e clique em **Save**. Se der erro, mude o nome em **Application name** e salve de novo.
@@ -37,6 +37,8 @@ O botão do Cloudflare protege primeiro só os endereços de prévia. O endereç
 Pulou o item 4 ou o 5? Então uma das duas portas ficou aberta.
 
 ## 3. Ligue o código por e-mail
+
+Nas contas novas, esse código não vem ligado: a entrada padrão pede uma conta do Cloudflare, que a sua turma não tem. Por isso, não pule este passo.
 
 1. Abra **Zero Trust, Integrations, Identity providers**.
 2. Clique em **Add new identity provider** e escolha **One-time PIN**.
@@ -111,6 +113,7 @@ São 20 mil arquivos por site, 25 MB por arquivo e 500 publicações por mês. O
 
 - [Proteger o endereço pages.dev](https://developers.cloudflare.com/pages/platform/known-issues/#enable-access-on-your-pagesdev-domain)
 - [Endereços de prévia](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
+- [Primeira configuração do Zero Trust](https://developers.cloudflare.com/cloudflare-one/setup/)
 - [Código por e-mail (One-time PIN)](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/)
 - [Políticas de acesso](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/policy-management/)
 - [Limites do Pages](https://developers.cloudflare.com/pages/platform/limits/)

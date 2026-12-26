@@ -48,6 +48,23 @@ const PJ=(v,m={})=>JSON.stringify({name:'p',version:v,...m});
   // fonte que some não derruba as outras, e a foto não é gravada pela metade
   x=await roda(f0,{itens:[...itens,it('some','gente/sumiu',['x'])]});ve('fonte que não abre: avisa e segue',/não abriu/.test(acha(x,'some').d.join())&&acha(x,'some').caiu===1&&!!x.agora.itens.olho&&!x.agora.itens.some);
   g.dia='2020-01-02T10:00:00Z';poe('gente/parada',{'a/SKILL.md':SK('a')});g.dia='';x=await roda({},{itens:[it('parada','gente/parada',['a'])]});ve('repositório parado há mais de seis meses aparece',/Sem nenhuma mudança há \d+ dias/.test(x.r.repos[0]?.[1].join()||''));
+  // projeto do GitHub: visita leve, com licença, primeira página e pastas citadas
+  poe('gente/programa',{'LICENSE':MIT+'\nCopyright (c) 2026 Gente','README.md':'# Programa\nFaz contas. The old API is deprecated.','loja/a.js':'1','conversa/b.js':'2'});
+  const pj=[{id:'programa',n:'Programa',t:'projeto',alc:['instala'],onde:['pronto'],traz:[['loja','uma loja'],['conversa','um chat']],ex:{lic:'MIT'},rad:{rep:'gente/programa',tem:1}}],rp=(a,o={})=>roda(a,{itens:pj,...o});
+  let p0=(await rp({})).agora;ve('projeto: guarda a licença, os avisos e as pastas',/^MIT /.test(p0.itens.programa.lics.LICENSE)&&p0.itens.programa.diz.join()==='que uma parte está para sair'&&p0.itens.programa.tem.loja&&p0.itens.programa.tem.conversa);
+  ve('projeto sem foto pede leitura',/radar\.json/.test(acha(await rp({}),'programa').d[0]));ve('projeto igual: silêncio',!txt(acha(await rp(p0),'programa')));
+  const mp=async a=>{poe('gente/programa',a);const r=await rp(p0);p0=r.agora;return acha(r,'programa')};
+  let c=await mp({'LICENSE':MIT+'\nCopyright (c) 2027 Gente','README.md':'# Programa\nFaz contas melhor. The old API is deprecated.'});ve('projeto: virada do ano e texto novo não assustam ninguém',!txt(c));
+  c=await mp({'README.md':'# Programa\nThis project is no longer actively maintained. The old API is deprecated.'});ve('projeto: a primeira página avisa que parou',c.d.join()==='A primeira página agora avisa que não tem mais quem cuide.');
+  c=await mp({'LICENSE':AP});ve('projeto: licença nova, com antes e depois',/A licença mudou em `LICENSE`: era MIT, agora é Apache 2\.0/.test(c.d.join()));
+  c=await mp({'LICENSE':AP+' com um parágrafo a mais'});ve('projeto: texto da licença mudou e o nome não',/O texto da licença mudou em `LICENSE`, que continua Apache 2\.0/.test(c.d.join()));
+  c=await mp({'LICENSE-PAGA.md':'Commercial terms'});ve('projeto: segundo arquivo de licença aparece',/Apareceu outro arquivo de licença, `LICENSE-PAGA\.md`: outra/.test(c.d.join()));
+  c=await mp({'LICENSE':null});ve('projeto: licença apagada',/O arquivo de licença `LICENSE` saiu/.test(c.d.join()));
+  c=await mp({'loja':null});ve('projeto: pasta citada na ficha sumiu',/não existe mais na fonte: `loja`/.test(c.d.join()));
+  g.dia='2020-01-02T10:00:00Z';poe('gente/velho',{'LICENSE':MIT});g.dia='';poe('gente/irmao',{'a':'1'});const pv=v=>[{...pj[0],id:'velho',traz:undefined,rad:{rep:'gente/velho',...(v?{vivo:v}:{})}}];
+  ve('projeto parado aparece',/Sem nenhuma mudança/.test((await roda({},{itens:pv()})).r.repos[0]?.[1].join()||''));ve('projeto parado com o irmão em dia não aparece',!(await roda({},{itens:pv('gente/irmao')})).r.repos.length);
+  // o nome da licença é o do título, e não o de quem ela cita
+  for(const[a,b]of[['GNU GENERAL PUBLIC LICENSE\nVersion 3\n13. Use with the GNU Affero General Public License.','GPL'],['GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3, GNU General Public License','AGPL'],['GNU LESSER GENERAL PUBLIC LICENSE\nVersion 2.1','LGPL'],['Mozilla Public License Version 2.0','MPL 2.0'],['ISC License\nPermission to use, copy, modify, and/or distribute','ISC'],['Redistribution and use in source and binary forms','BSD'],['Attribution 4.0 International','CC BY 4.0'],['# Sustainable Use License','Sustainable Use'],[MIT,'MIT'],[AP,'Apache 2.0'],['Todos os direitos reservados','outra']])ve('licença: '+b,R.licenca(a)===b);
   // o cabeçalho das chaves, nos jeitos em que ele aparece
   for(const[a,b]of[['---\ntools: ["Read", "Grep"]\n---','Grep, Read'],['---\r\ntools:\r\n  - Read\r\n  - Bash(git log *)\r\nmodel: x\r\n---','Bash(git log *), Read'],['---\nallowed-tools: Read\n---','Read'],['---\ndescription: fala de tools: tudo\n---','todas'],['sem nada','sem cabeçalho']])ve('chaves: '+JSON.stringify(a),R.chaves(a)===b);
 }catch(e){erros.push('parou: '+e.stack)}finally{fs.rmSync(T,{recursive:true,force:true})}

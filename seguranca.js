@@ -243,9 +243,9 @@ quadro:{t:"Parece protegido. É?",cab:["O que você vê","Que porta é essa","O 
 ["Entrada no servidor, como o Cloudflare Access","De verdade","A página e os arquivos, para quem está na lista"]]},
 quadro2:{t:"Três caminhos para um site com entrada",cab:["Caminho","Serve para","Trabalho"],lin:[
 ["Artifact só para pessoas convidadas","Mostrar algo a um grupo pequeno","Nenhum: botão Compartilhar"],
-["Cloudflare Pages com Access","Turma, equipe ou clientes, com código por e-mail","Uma tarde"],
+["Cloudflare com Access","Turma, equipe ou clientes, com código por e-mail","Uma tarde"],
 ["Login próprio, com banco de dados","Cada pessoa vê os dados dela, ou há venda","Um projeto, com revisão de quem entende de segurança"]],
-nota:"Limites de cada serviço em “Preços e limites”."},
+nota:"O passo a passo está na aula “Cloudflare do zero”. Os limites de cada serviço, em “Preços e limites”."},
 etapas:{t:"O teste dos cinco minutos",lin:[
 ["Estranho","Abra o site em uma janela anônima. Aparece algo além da entrada?","1 min"],
 ["Arquivo direto","Abra um arquivo pelo endereço completo, como /dados.json.","1 min"],

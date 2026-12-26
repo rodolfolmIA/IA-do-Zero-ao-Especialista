@@ -1,13 +1,14 @@
-// GITHUB, no assunto Sistemas e programação: 4 aulas, 36 pedidos prontos (C.bancos.github) e 4 documentos (C.docsExtras).
+// GITHUB, no assunto Sistemas e programação: 4 aulas, 36 pedidos prontos (C.bancos.github) e 5 documentos (C.docsExtras).
+// A lista de projetos e a tabela de licenças da aula "GitHub do zero" vêm de projetos.js, e o Raio X, de rede.js. Os dois carregam antes deste arquivo.
 // Fatos conferidos em 24/12/2026 em docs.github.com, code.claude.com e claude.com. Carregue depois de duet.js e antes de bonus.js.
 // Mantenha os "id" das aulas e a primeira opção de cada pergunta como a correta.
 {const C=window.CURSO;C.bancos=C.bancos||{};
 const PLANOS=["Planos do GitHub","https://docs.github.com/get-started/learning-about-github/githubs-plans"],ACT=["Claude Code no GitHub Actions","https://code.claude.com/docs/en/github-actions"],SHIP=["Claude Ship: revisar, corrigir e aprovar","https://code.claude.com/docs/en/claude-ship"];
 
 C.aulas.push(
-{id:"github",icone:"tubo",nome:"GitHub do zero",min:18,
-resumo:"Guardar versões, testar sem medo e juntar mudanças com revisão, mesmo sem programar.",
-objetivos:["Entender repositório, commit, branch e pull request","Publicar a primeira mudança só pelo navegador","Voltar atrás quando algo der errado"],
+{id:"github",icone:"tubo",nome:"GitHub do zero",min:24,
+resumo:"Guardar versões, testar sem medo, juntar mudanças com revisão e escolher projetos prontos, com o Claude ao lado.",
+objetivos:["Entender repositório, commit, branch e pull request","Publicar a primeira mudança só pelo navegador, e voltar atrás se der errado","Usar o Claude em cada passo, da primeira pergunta à revisão","Escolher um projeto pronto pela licença e pelos sinais de vida"],
 pontos:[
 ["Repositório","A pasta do projeto, com todas as versões guardadas. Pode ser público, para qualquer pessoa ver, ou privado, só para quem você convidar. A conta grátis cria quantos quiser dos dois tipos."],
 ["Commit","Um ponto salvo, com autor, data e uma frase que explica a mudança. É por ele que você descobre quem mudou o quê, e volta no tempo."],
@@ -16,7 +17,10 @@ pontos:[
 ["Merge","O ato de juntar. Depois dele, a mudança passa a valer na main. Se der errado, o botão Revert abre um PR que desfaz."],
 ["Git e GitHub são coisas diferentes","Git é o programa que guarda as versões. GitHub é o site que hospeda os projetos e soma revisão, tarefas, automação e publicação."],
 ["Quatro jeitos de usar","Pelo navegador, sem instalar nada. Pelo GitHub Desktop, com botões. Pelo celular, para ler e revisar. Pelo terminal, com git e gh. O Claude Code usa o terminal por você."],
-["Proteja a conta","Ligue a verificação em duas etapas no primeiro dia e guarde os códigos de recuperação. O GitHub a exige de quem contribui com código."]],
+["Proteja a conta","Ligue a verificação em duas etapas no primeiro dia e guarde os códigos de recuperação. O GitHub a exige de quem contribui com código."],
+["O Claude lê, explica e propõe","Na conversa, ele escreve a apresentação, o pedido e a mensagem do commit. Com o conector, lê os arquivos do repositório. No Claude Code, faz a mudança em uma branch. Quem junta é você."],
+["Público não quer dizer livre","Quem diz o que você pode fazer com um projeto é a licença, no arquivo LICENSE. Sem ela, dá para ler na página, e não para copiar."],
+["Estrela não é prova","Estrela mostra que o projeto é conhecido. Antes de usar, olhe a licença, a última mudança, quem cuida e o que a instalação pede."]],
 quadro:{t:"O que cada palavra quer dizer no escritório",cab:["No GitHub","No escritório seria…","Botão ou lugar"],lin:[
 ["README","A capa do projeto: o que é e como usar","Aparece na página inicial do repositório"],
 ["Commit","Salvar com uma explicação","Commit changes"],
@@ -33,6 +37,26 @@ etapas:{t:"Sua primeira mudança, sem instalar nada",lin:[
 ["Leia o que mudou","Na aba Files changed, o que saiu aparece em vermelho e o que entrou, em verde.","2 min"],
 ["Junte","Clique em Merge pull request e depois em Delete branch. O histórico fica.","1 min"],
 ["Desfaça, para treinar","No PR já juntado, clique em Revert. Ele cria outro PR, que volta ao que era.","2 min"]]},
+videos:[["github-com-claude","GitHub com o Claude: quem lê, quem muda e quem assina",2],["github-escolher","Escolher um projeto pronto em cinco olhadas",2]],
+blocos:{s1:["video-0",
+{t:"O Claude em cada passo do GitHub",cab:["Quando você quer…","Peça assim","Onde"],lin:[
+["Entender um projeto","Explique este repositório para quem não programa: para que serve, quem usa e que arquivo eu leio primeiro.","Conversa, com o repositório adicionado"],
+["Escrever a apresentação","Escreva o README deste projeto em português simples: o que é, quem cuida e como propor uma mudança.","Conversa"],
+["Registrar um pedido","Transforme esta reclamação em uma issue: o que acontece, o que deveria acontecer e quando está pronta.","Conversa"],
+["Explicar a mudança","Leia o antes e o depois e escreva a mensagem do commit, em uma frase, com o motivo.","Conversa ou Claude Code"],
+["Fazer a mudança","Crie uma branch, troque o prazo de 7 para 30 dias em todos os textos e abra um pull request. Não junte.","Claude Code"],
+["Revisar","Explique esta mudança em cinco linhas e diga o que eu devo perguntar antes de aprovar.","Conversa, com a aba Files changed colada"],
+["Resolver um conflito","Duas pessoas mudaram o mesmo trecho. Mostre as duas versões lado a lado e espere eu escolher.","Claude Code"],
+["Escolher um projeto pronto","Leia a apresentação e a licença deste projeto. Diga se serve para o meu caso e o que ele pede. Não instale nada.","Conversa, com o repositório adicionado"]],
+nota:"Na conversa, o Claude lê os arquivos, mas não vê commits, issues nem pull requests: cole essa parte. No Claude Code, ele faz a mudança em uma branch. As seis portas, com plano, comando e cuidado, estão na aula “Claude dentro do GitHub”. Os 36 pedidos prontos, na aula “O que fazer com GitHub e Claude”."},
+{t:"Ligue o GitHub ao Claude",lin:[
+["Conecte a conta","Na página do conector, toque em Conectar e entre com a sua conta do GitHub. Vale em todos os planos, inclusive no gratuito.","2 min",["Abrir a página do conector","https://claude.ai/customize/connectors/integration-github"]],
+["Libere um repositório só","Para ler um repositório privado, o Claude pede acesso no GitHub. Escolha o de treino, e não todos.","1 min"],
+["Traga para a conversa","No botão +, escolha a opção do GitHub. Procure o repositório ou cole o endereço.","1 min"],
+["Faça a primeira pergunta","“O que é este projeto, em cinco linhas? Diga de que arquivo saiu cada resposta.”","2 min"],
+["Confira na fonte","Abra o arquivo que ele citou e ache o trecho. Se não achar, peça o trecho exato.","3 min"],
+["Passe para quem muda","No Claude Code na nuvem, dos planos pagos, escolha o repositório e descreva a tarefa. Ele trabalha em uma branch e espera você.","Um pull request",["Abrir o Claude Code na nuvem","https://claude.ai/code"]]]}],
+s2:["licencas","video-1","lista-projetos"]},
 erro:["Escrever “ajustes” em todo commit","Daqui a três meses, “ajustes” não ajuda ninguém. Diga o que mudou e por quê: “Corrige o prazo de troca de 7 para 30 dias, conforme a política nova”."],
 caso:{s:"A Distribuidora Girassol, empresa fictícia do curso, guarda o manual de entregas em um arquivo de texto que cinco pessoas alteram. Ninguém sabe qual é a versão certa.",p:[
 ["Peça o desenho","Quero guardar no GitHub o manual de entregas da empresa. Hoje são três arquivos com nomes parecidos, e cinco pessoas editam. Ninguém da equipe programa.\n\nSugira as pastas, os nomes dos arquivos e uma regra simples de quem propõe e quem aprova. Explique cada palavra do GitHub na primeira vez que usar.","Sem “ninguém programa”, a resposta vem cheia de comandos."],
@@ -45,13 +69,13 @@ quiz:[
 ["Juntaram um PR com o preço errado. Qual é a saída mais limpa?",["Usar Revert, que desfaz e deixa registro","Apagar o repositório e subir tudo de novo","Editar o histórico para o erro sumir"],"O Revert cria um PR novo. O erro sai, e a história do que aconteceu fica."],
 ["Qual mensagem de commit ajuda mais?",["Corrige o prazo de troca para 30 dias","Ajustes finais, agora vai","Atualização do dia 24"],"A data e o autor o GitHub já guarda. Falta dizer o que mudou."],
 ["Seu repositório é público. Quem consegue ler os arquivos?",["Qualquer pessoa na internet","Só quem tem conta no GitHub","Só quem você convidou"],"Nem conta é preciso. Documento da empresa começa em repositório privado."]],
-pratica:"Crie um repositório privado chamado treino, suba um texto seu e faça uma mudança passando por branch, pull request e merge. Depois desfaça com Revert.",
-docs:["mapa-github"],
+pratica:"Crie um repositório privado chamado treino, suba um texto seu e faça uma mudança passando por branch, pull request e merge. Depois desfaça com Revert. No fim, traga o repositório para uma conversa e pergunte: “O que é este projeto, em cinco linhas?”",
+docs:["mapa-github","raio-x"],
 ex:{t:"Conte a história de uma mudança",s:"No manual da Distribuidora Girassol está escrito: “Entregas na capital em até 48 horas”. A partir de janeiro, o prazo passa a 24 horas para pedidos feitos até as 11h.",
 tarefa:["Dê um nome para a branch.","Escreva a mensagem do commit.","Escreva o texto do pull request, em até seis linhas, para quem vai aprovar."],
 criterios:["O nome da branch diz o assunto, sem espaço nem acento","O commit diz o que mudou, em uma frase","O PR explica o motivo e quando passa a valer","Aponta o que a pessoa deve conferir","Não conta mudança que não está ali"],
 gabarito:"Branch: prazo-entrega-capital\nCommit: “Muda o prazo da capital para 24 horas em pedidos até as 11h”\nPull request: “O que muda: na capital, pedidos feitos até as 11h passam a ter prazo de 24 horas. Depois das 11h, continuam as 48 horas.\nPor quê: a segunda rota de entrega começa em janeiro.\nVale a partir de: 4 de janeiro de 2027.\nPara conferir: o horário de corte está certo? O texto deixa claro o que acontece com o pedido das 11h05?”"},
-fonte:[["O que é o GitHub","https://docs.github.com/get-started/start-your-journey/what-is-github"],["O fluxo do GitHub","https://docs.github.com/get-started/using-github/github-flow"],["Sobre pull requests","https://docs.github.com/pull-requests/get-started/about-pull-requests"],PLANOS]},
+fonte:[["GitHub no Claude, documentação oficial","https://claude.com/docs/connectors/github"],["O que cada licença permite, guia do GitHub","https://choosealicense.com/licenses/"],["Quando não há licença","https://choosealicense.com/no-permission/"],["O que é o GitHub","https://docs.github.com/get-started/start-your-journey/what-is-github"],["O fluxo do GitHub","https://docs.github.com/get-started/using-github/github-flow"],["Sobre pull requests","https://docs.github.com/pull-requests/get-started/about-pull-requests"],PLANOS]},
 
 {id:"github-recursos",icone:"maleta",nome:"Todos os recursos do GitHub",min:20,
 resumo:"Tarefas, quadros, automação, site, computador na nuvem e segurança: o que é, para que serve e o que sai de graça.",
@@ -281,6 +305,21 @@ C.docsExtras=Object.assign(C.docsExtras||{},{
 ["t",["Recurso","Em uma linha"],[["Two-factor authentication","Segunda etapa na entrada da conta"],["Rulesets","Regras para mudar a main. Grátis só em repositório público"],["Dependabot","Avisa e corrige peças com falha conhecida"],["Secret scanning","Procura senhas no código. Grátis em repositório público"],["Push protection","Barra o envio quando encontra uma senha"],["Code scanning","Procura falhas no código. Grátis em repositório público"],["Security policy","Diz como avisar de uma falha em particular"]]],
 ["h","Primeiro dia"],
 ["c",["Liguei a verificação em duas etapas e guardei os códigos","Criei um repositório privado de treino","Fiz uma mudança por pull request","Desfiz com Revert","Ajustei as notificações para receber só o que me cita"]]]},
+
+"raio-x":{t:"Raio X do repositório: ficha de bolso, com as licenças",tipo:"documento",arq:"raio-x-do-repositorio.docx",aula:"github",r:"Para decidir se um projeto do GitHub entra no seu trabalho, antes de instalar.",b:[
+["p","Preencha com a página do projeto aberta. Não achou a resposta? Escreva “não achei”: isso também é resposta."],
+["h","1. O que você quer"],
+["t",["Pergunta","Sua resposta"],[["A tarefa, em uma frase",""],["É para estudar, usar no trabalho, vender ou oferecer pela internet?",""],["Que dado vai passar por ele?",""],["Como você faz hoje, e quanto tempo leva?",""]]],
+["h","2. Os sinais, e onde ficam"],
+["t",["O que olhar","Onde fica","Bom sinal","Pare e pense","O que achei"],[["Licença","Arquivo LICENSE, na lista de arquivos","Um nome da tabela da parte 3","Não existe, ou limita o uso comercial",""],["Última mudança","A data, acima da lista de arquivos","Nos últimos seis meses","Aviso de que parou, ou faixa de arquivado",""],["Quem cuida","O nome antes da barra, no endereço","Empresa, fundação ou um grupo","Uma pessoa só, que não responde",""],["Perguntas","Aba Issues","As recentes têm resposta","Muitas iguais, sem resposta",""],["Instalação","Parte “Install” da apresentação","Abre no navegador, ou tem instalador em Releases","Pede para desligar o antivírus, ou baixa e roda em uma linha só",""],["Falhas","Aba Security and quality","Diz como avisar de uma falha","Nada escrito",""]]],
+["h","3. O que cada licença deixa fazer"],
+["t",["Licença","Deixa você","Pede em troca","Atenção"],Object.values(window.PROJETOS.LIC)],
+["p","É um resumo para orientar, e não um parecer. Vai vender ou distribuir? Leia a licença inteira e procure quem entende de contrato."],
+["h","4. O teste"],
+["c",["Usei uma cópia dos arquivos e dado inventado","Baixei da página oficial","Fiz uma tarefa de verdade, do começo ao fim","Anotei o que ele criou no computador","Treinei a saída: desinstalei, e os meus arquivos ainda abrem"]],
+["h","5. A decisão"],
+["t",["Campo","Resposta"],[["Usar, testar mais ou não usar",""],["Motivo, em uma linha",""],["Quem assina",""],["Rever em",""]]],
+["m","Pedido para o Claude ler antes de você instalar",window.REDE.pedidoLer({u:1},{})]]},
 
 "modelos-github":{t:"Modelos prontos: issue, pull request, CODEOWNERS e REVIEW.md",tipo:"documento",arq:"modelos-github.docx",aula:"github-recursos",r:"Copie, troque os colchetes e salve no lugar indicado.",b:[
 ["p","Cada bloco diz o nome do arquivo. No GitHub, use Add file, Create new file, e digite o caminho inteiro: as barras criam as pastas."],

@@ -8,6 +8,7 @@ Mudou alguma coisa? O caminho é este
      palavra lida errado na narração                   pronuncia.json
      texto de aula, documento ou exercício             o arquivo da aula (lista no fim)
      skill, conjunto, agente ou time da lista do mês   ../vitrine.js. Veja "A lista do mês"
+     projeto do GitHub da lista do mês                 ../projetos.js. Veja "A lista do mês"
      tarefa, mapa ou regra de modelo e esforço         ../regras.js
      outra ferramenta da Bancada                       ../regras-mais.js
      números de uma planilha                           planilhas.py
@@ -18,15 +19,16 @@ Mudou alguma coisa? O caminho é este
 O selo dos vídeos
   Cada vídeo tem um selo em selos.json: a marca do que entrou nele (fala, voz, nomes, desenho e cena).
   Quando uma dessas coisas muda, o selo deixa de bater, e o conferidor diz qual vídeo e qual cena refazer.
-  O palco.html entra em todos: mudou uma linha dele, os 87 vídeos ficam para refazer.
+  O palco.html entra em todos: mudou uma linha dele, os 95 vídeos ficam para refazer.
   Não dá para gravar agora? node conferir.js --marcar "motivo" põe um aviso na página, embaixo de cada
   vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
   A imagem de prévia do link, previa.png, também tem selo.
   Documentos do Word e o certificado são montados na hora, com o texto atual. Não têm como ficar para trás.
 
-A lista do mês: skills, conjuntos, agentes e times
-  Tudo fica em ../vitrine.js. As aulas de Skills e de Agentes, a página "Skills e agentes do mês" e a ferramenta
-  "Monte o seu kit" leem dali.
+A lista do mês: skills, conjuntos, agentes, times e projetos do GitHub
+  Skills e agentes ficam em ../vitrine.js, com a data da revisão da lista inteira. Projetos do GitHub ficam em
+  ../projetos.js. As aulas "Skills", "Agentes" e "GitHub do zero", a página da lista e as ferramentas "Monte o seu
+  kit" e "Raio X do repositório" leem dali.
   São três papéis, uma vez por mês:
     o robô vigia       no dia 1, .github/workflows/radar.yml roda radar.js e abre um aviso em Issues, no GitHub
     o Claude propõe    no dia 2, lê o aviso e as fontes e mostra o que entra, sai ou muda, com o motivo
@@ -34,14 +36,19 @@ A lista do mês: skills, conjuntos, agentes e times
   O caminho, dentro de kit/:
     1. node radar.js            visita as fontes e mostra o que mudou desde a última foto
     2. Leia na fonte cada item que mudou e cada candidato. Prove o primeiro pedido antes de pôr alguém na lista.
-    3. ../vitrine.js            a ficha e os números dela (ex). Depois visto, mes e uma linha nova no começo de hist,
+    3. ../vitrine.js            a ficha e os números dela (ex). Projeto: ../projetos.js, com os mesmos campos e mais alguns,
+                                explicados no começo do arquivo. Depois visto, mes e uma linha nova no começo de hist,
                                 com quem entrou, saiu ou mudou. Quem sai por um motivo que ensina vai para fora
                                 Mudou alguém? Conte também em novidades, no fim de ../bonus.js: é a notícia da entrada
     4. node radar.js --grava    guarda a foto nova em radar.json
     5. node conferir.js         compara cada ficha com a foto e confere os links, o kit de cada projeto e a data
   Nada mudou? Troque só visto, mes e a linha de hist. Depois de 40 dias sem revisão, a página avisa quem estuda.
   O que vale na escolha
-    - Entra quem passa nos seis critérios, que estão em ../vitrine.js. Já existe um que faz o mesmo? Fica o melhor.
+    - Entra quem passa nos seis critérios: os de skills e agentes estão em ../vitrine.js, e os de projetos, em
+      ../projetos.js. Já existe um que faz o mesmo? Fica o melhor.
+    - Projeto: leia o arquivo de licença inteiro, e não só o nome que aparece no GitHub. Mudou a licença? A ficha só
+      volta a valer depois de lida de novo. Veja também se a apresentação avisa que o projeto parou.
+    - As estrelas (ex.est) vêm do aviso que o robô abre no GitHub. Não escreva esse número de memória.
     - Leia as instruções inteiras. Programa, conexão e gatilho automático precisam aparecer no alcance (alc).
     - Popularidade desempata, e não escolhe. Número só entra com a fonte aberta.
     - O catálogo do Claude Code pode entregar uma versão mais antiga que a do repositório. Vale a que a pessoa instala.
@@ -92,8 +99,8 @@ Arquivos do kit
   conferir.js     conferidor
   radar.js        visita as fontes da lista do mês e diz o que mudou
   radar.json      a foto das fontes no dia da última revisão. Gerada, não se edita
-  regras.teste.js, regras-mais.teste.js, vitrine.teste.js
-                  testes das ferramentas e da lista. O conferidor também roda os três
+  regras.teste.js, regras-mais.teste.js, vitrine.teste.js, rede.teste.js
+                  testes das ferramentas, da lista e do laboratório do prédio. O conferidor também roda os quatro
   radar.teste.js  teste do radar
   selos.json      selos. Gerado, não se edita
   base.js         o que os programas têm em comum
@@ -104,19 +111,21 @@ Onde fica cada aula
   curso.js       as 13 aulas principais, o guia e o desafio
   agentes.js     a aula "Agentes", o laboratório das duas mesas e os 2 documentos de skills e agentes
   duet.js        as 4 aulas do Claude Duet, os 48 pedidos e os 3 documentos delas
-  github.js      as 4 aulas de GitHub, os 36 pedidos e os 4 documentos delas
+  github.js      as 4 aulas de GitHub, os 36 pedidos e os 5 documentos delas
+  cloudflare.js  as 3 aulas de Cloudflare, os casos do prédio, os 36 pedidos e os 5 documentos delas
   seguranca.js   as 5 aulas de Segurança, os laboratórios e os 6 documentos delas
   escritorio.js  as 5 aulas de Office, administrativo e Duet no escritório, os 78 pedidos e os 5 documentos delas
   dicas.js       a aula "Uma parte por vez", os 2 documentos de dicas e a tabela de bolso de modelo e esforço
   bonus.js       as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
   docs.js        os documentos e códigos da biblioteca
   paginas.js     Preços e limites, projeto final, certificado, privacidade e sobre
-  labs.js        os laboratórios de Segurança
+  labs.js        os laboratórios de Segurança e o prédio da aula "Cloudflare do zero"
 
-Onde ficam as 14 ferramentas da Bancada
+Onde ficam as 16 ferramentas da Bancada
   regras.js       modelo e esforço: as 38 tarefas, o mapa, as perguntas e o que fazer quando não fica bom
   regras-mais.js  outras 11: perguntas, contas e textos de cada uma
   equipe.js       "Monte o seu kit", "Fábrica de agente" e os seis agentes da equipe da casa
+  rede.js         "Raio X do repositório" e "Que peças da Cloudflare usar?"
   bancada.js      a tela de todas, dentro das aulas e na página Bancada
   lista.js        a tela da lista do mês, dentro das aulas e na página dela
   A ferramenta errou com o pedido de alguém? Some a frase em regras.teste.js, corrija a regra e rode o teste.
@@ -141,3 +150,5 @@ Regras
   - Não troque o identificador de uma aula, nem o título de um pedido pronto: o progresso das pessoas depende deles.
   - A planilha treino-excel tem cinco erros de propósito. Mudou um valor? Confira a aba Gabarito, a aula office-excel
     e o vídeo office-excel-exemplo.
+  - O conector do estoque aparece na aula "O que fazer com Cloudflare e Claude" e no arquivo conector-estoque, com o
+    mesmo código. Mudou um? Mude o outro: rede.teste.js compara os dois. Depois, prove de novo em um simulador.

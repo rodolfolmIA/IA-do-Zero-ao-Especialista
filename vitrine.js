@@ -1,5 +1,6 @@
-// A LISTA DO MÊS: as melhores skills, conjuntos, agentes e times, com motivo, cuidado e data. É a única fonte da lista: a aula de Skills,
-// a aula de Agentes, a página #lista e a ferramenta "Monte o seu kit" leem daqui.
+// A LISTA DO MÊS: as melhores skills, conjuntos, agentes, times e projetos do GitHub, com motivo, cuidado e data. É a única fonte da lista:
+// as aulas de Skills, de Agentes e de GitHub, a página #lista e as ferramentas "Monte o seu kit" e "Raio X do repositório" leem daqui.
+// Os projetos do GitHub moram em projetos.js, com os campos explicados lá. Este arquivo junta os dois: carregue projetos.js antes.
 // Quem muda: a revisão mensal, e só depois do "sim" de quem é dono do curso. O caminho está em kit/LEIA.txt, "A lista do mês".
 // kit/radar.js vigia as fontes (campo rad) e avisa o que mudou. kit/vitrine.teste.js confere tudo antes de publicar.
 //
@@ -13,6 +14,7 @@
 //   traz: o que há dentro. qt: quantas skills ou agentes. ex: números do dia (v versão que a pessoa instala, ins instalações, est estrelas, lic licença)
 //   rad: o que o radar vigia (rep = repositório, cam = pastas ou arquivos, sabe = alcance que só parte do pacote tem e que o cuidado já explica)
 (raiz=>{
+const P=typeof module==='object'?require('./projetos.js'):raiz.PROJETOS; // os projetos do GitHub, com a régua e as licenças deles
 const ALC={ // alcance: nome curto, o que quer dizer e o peso (0 leve, 3 pesado)
   orienta:['Só orienta','São instruções em texto. Não traz programa.',0],
   le:['Só lê','Procura e lê. Não muda nada.',0],
@@ -24,8 +26,10 @@ const ALC={ // alcance: nome curto, o que quer dizer e o peso (0 leve, 3 pesado)
 const PROJ=[ // tipos de projeto, na ordem dos botões
   ['texto','Textos e comunicação'],['numero','Planilhas, finanças e dados'],['venda','Vendas e atendimento'],['gestao','Rotina, pessoas e processos'],
   ['estudo','Estudo e pesquisa'],['visual','Páginas, slides e visual'],['sistema','Sistemas e programação'],['criar','Ensinar o meu jeito ao Claude']];
-const TIPO={skill:'Skill',conjunto:'Conjunto de skills',agente:'Agente',time:'Time de agentes'};
-const SELO={anthropic:'a própria criadora do Claude',marca:'empresa',comunidade:'comunidade',curso:'feita para este curso'};
+const TIPO={skill:'Skill',conjunto:'Conjunto de skills',agente:'Agente',time:'Time de agentes',projeto:'Projeto'};
+const PARTE={skill:'skills',conjunto:'skills',agente:'agentes',time:'agentes',projeto:'projetos'}; // em que parte da lista cada tipo fica
+Object.assign(ALC,P.ALC);
+const SELO={anthropic:'a própria criadora do Claude',marca:'empresa',comunidade:'comunidade',curso:'feita para este curso',grupo:'fundação ou associação'};
 const PAPEL={faz:'Faz',confere:'Confere',guarda:'Guarda o seu jeito'};
 const OFICIAL='anthropics/claude-plugins-official',TRAB='anthropics/knowledge-work-plugins',EXEMPLOS='anthropics/skills';
 const of=(p,cam)=>({rep:OFICIAL,cam:[cam||'plugins/'+p]}),tr=p=>({rep:TRAB,cam:[p]}),exe=p=>({rep:EXEMPLOS,cam:['skills/'+p]});
@@ -36,7 +40,7 @@ const V={
 visto:'26/12/2026',      // última revisão da lista inteira
 validade:40,             // dias até a página avisar que a lista passou da hora
 mes:'dezembro de 2026',
-comece:{skills:['office','skill-creator','doc-coauthoring','discernment-nudge','frontend-design','small-business'],agentes:['equipe-da-casa','embutidos','code-review','meeting-notes-synthesizer']},
+comece:{skills:['office','skill-creator','doc-coauthoring','discernment-nudge','frontend-design','small-business'],agentes:['equipe-da-casa','embutidos','code-review','meeting-notes-synthesizer'],projetos:P.comece},
 
 itens:[
 /* ================= skills ================= */
@@ -481,7 +485,9 @@ fora:[
  ['Content Quality Editor, da VoltAgent','Manda instalar um programa de terceiros e promete texto que não pareça feito com IA. Riscamos pelos dois motivos.',''],
  ['Listas “awesome”','São índices para procurar, e não algo para instalar inteiro.','']],
 // histórico: a revisão mais nova primeiro
-hist:[{em:'26/12/2026',t:'Primeira edição',entrou:[],saiu:[],mudou:[],nota:'A lista nasceu com 13 skills, 13 conjuntos, 7 agentes e 9 times.'}],
+hist:[
+ {em:'26/12/2026',t:'Entram os projetos do GitHub',entrou:[],saiu:[],mudou:[],nota:`A lista ganhou ${P.itens.length} projetos abertos, para usar pronto, montar com o Claude ou estudar. Skills e agentes continuam os mesmos.`},
+ {em:'26/12/2026',t:'Primeira edição',entrou:[],saiu:[],mudou:[],nota:'A lista nasceu com 13 skills, 13 conjuntos, 7 agentes e 9 times.'}],
 fonte:[
  ['Catálogo oficial de plugins','https://claude.com/plugins'],
  ['Skills de exemplo da Anthropic, no GitHub','https://github.com/anthropics/skills'],
@@ -490,15 +496,21 @@ fonte:[
  ['Segurança dos plugins, na documentação','https://code.claude.com/docs/en/plugins/security']]
 };
 
+V.itens.push(...P.itens);
+
 /* ================= contas e regras, sem tela ================= */
 const acha=id=>V.itens.find(x=>x.id===id);
-const doTipo=k=>V.itens.filter(x=>k==='skills'?x.t==='skill'||x.t==='conjunto':x.t==='agente'||x.t==='time');
+// as três partes da lista: skills, agentes e projetos
+const parte=x=>PARTE[x.t],doTipo=k=>V.itens.filter(x=>parte(x)===k);
+// cada parte tem a sua régua: critérios, limite, o que ficou de fora, fontes e o pedido de revisão
+const regua=k=>k==='projetos'?P:V;
+const licenca=x=>P.LIC[x.lc];
 const alcance=x=>(x.alc.length?x.alc:['orienta']).map(k=>({k,n:ALC[k][0],d:ALC[k][1],p:ALC[k][2]}));
 const peso=x=>Math.max(...alcance(x).map(a=>a.p));
 const mil=n=>n>=1e6?`${(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})} ${n>=2e6?'milhões':'milhão'}`:n>=1e4?`${Math.round(n/1e3)} mil`:n.toLocaleString('pt-BR');
-const numeros=x=>{const e=x.ex||{};return[e.ins&&`${mil(e.ins)}${e.ins>=1e6?' de':''} instalações no catálogo oficial`,e.est&&`${mil(e.est)} estrelas no GitHub`,e.v&&`versão ${e.v}`,e.lic&&(/^(Apache|MIT)/.test(e.lic)?`licença ${e.lic}`:e.lic)].filter(Boolean)};
+const numeros=x=>{const e=x.ex||{};return[e.ins&&`${mil(e.ins)}${e.ins>=1e6?' de':''} instalações no catálogo oficial`,e.est&&`${mil(e.est)} estrelas no GitHub`,e.v&&`versão ${e.v}`,e.lic&&x.t!=='projeto'&&(/^(Apache|MIT)/.test(e.lic)?`licença ${e.lic}`:e.lic)].filter(Boolean)};
 const repo=r=>`https://github.com/${r}`;
-const codigo=x=>x.rad?`${repo(x.rad.rep)}/${/\.\w+$/.test(x.rad.cam[0])?'blob':'tree'}/HEAD/${x.rad.cam.length>1&&!/^skills\/(docx|productivity)/.test(x.rad.cam[0])?'':x.rad.cam[0]}`.replace(/\/tree\/HEAD\/$/,''):null;
+const codigo=x=>x.t==='projeto'?repo(x.rad.rep):x.rad?`${repo(x.rad.rep)}/${/\.\w+$/.test(x.rad.cam[0])?'blob':'tree'}/HEAD/${x.rad.cam.length>1&&!/^skills\/(docx|productivity)/.test(x.rad.cam[0])?'':x.rad.cam[0]}`.replace(/\/tree\/HEAD\/$/,''):null;
 // como instalar: passos no aplicativo e comandos no Claude Code
 const PACOTE={'example-skills':'Este pacote traz 12 skills de uma vez. Para tirar, desliga-se o pacote inteiro.','document-skills':''};
 const instala=x=>{const i=x.inst,o={vem:i.vem||'',casa:!!i.casa,app:[],cod:[],obs:i.obs||PACOTE[i.pac]||'',ver:i.cat?`https://claude.com/plugins/${i.cat}`:i.ver||i.arq||codigo(x),verT:i.cat?'Ver no catálogo oficial':i.vem&&!i.rep?'Ler na documentação':'Ler antes de instalar'};
@@ -517,6 +529,6 @@ const filtra=(k,{proj,onde}={})=>doTipo(k).filter(x=>(!proj||x.proj.includes(pro
 // revisão do próprio kit, para a pessoa repetir todo mês
 const REVER='Quero rever as skills e os agentes que eu uso. A minha lista: [escreva os nomes].\nPara cada um, me faça duas perguntas, uma por vez: quando usei pela última vez, e se corrijo menos por causa dele.\nNo fim, monte uma tabela com três destinos: fica, ajusto ou tiro. Diga o motivo em uma frase.\nNão instale, não apague e não mude nada.';
 
-const VITRINE=Object.assign(V,{ALC,PROJ,TIPO,SELO,PAPEL,LOJA,REVER,acha,doTipo,alcance,peso,mil,numeros,codigo,instala,idade,vencida,filtra});
+const VITRINE=Object.assign(V,{ALC,PROJ,TIPO,SELO,PAPEL,LOJA,REVER,P,acha,parte,doTipo,regua,licenca,alcance,peso,mil,numeros,codigo,instala,idade,vencida,filtra});
 raiz.VITRINE=VITRINE;if(typeof module==='object')module.exports=VITRINE;
 })(typeof window==='object'?window:globalThis);

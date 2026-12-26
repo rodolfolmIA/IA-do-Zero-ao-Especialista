@@ -72,7 +72,11 @@
 ["\\bTeam\\b", "tími"],
 ["\\bPro\\b", "prou"],
 ["\\bLink\\b", "línki"],
-["[Nn]ewsletters?", "niuslétter"]
+["[Nn]ewsletters?", "niuslétter"],
+["Cloudflare", "cláudi flér"],
+["\\bWorker\\b", "uôrker"],
+["\\bRollback\\b", "roubéqui"],
+["\\bClaim\\b", "clêimi"]
 ],
 "som-leia": "Corrige o som de uma palavra: [palavra como está no roteiro depois da troca acima, fonema que o programa gera, fonema certo]. Para ver os fonemas: python voz.py fonemas \"frase\".",
 "som": [

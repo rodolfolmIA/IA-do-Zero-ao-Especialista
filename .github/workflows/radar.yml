@@ -1,4 +1,4 @@
-# Todo mês, visita a fonte de cada skill e de cada agente da lista do curso e conta, em um aviso (Issue), o que mudou.
+# Todo mês, visita a fonte de cada skill, agente e projeto da lista do curso e conta, em um aviso (Issue), o que mudou.
 # Só lê e avisa: a lista nova entra depois do "sim" de quem responde pelo curso. O caminho está em kit/LEIA.txt, "A lista do mês".
 name: Radar da lista do mês
 on:

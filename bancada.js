@@ -11,7 +11,7 @@ const FS=[MOD,...RM.FERRAS],acha=id=>FS.find(f=>f.id===id),aula=id=>C.aulas.find
 const MARCADO={microsoft:{b:0},google:{b:1}};
 // aulas sem ferramenta própria: qual das outras ajuda a levar o assunto para um caso seu
 const PERTO={conheca:['lugares','modelos'],fluencia:['conversar','boas-praticas'],artifacts:['lugares'],conectores:['lugares'],tarefas:['agente','lugares'],duet:['duet-seguranca'],'duet-dia':['duet-seguranca'],'duet-ideias':['duet-seguranca'],
-  code:['modelos'],'code-avancado':['agente','modelos'],'github-claude':['modelos'],'seguranca-codigo':['modelos'],'seguranca-empresa':['seguranca-diaria'],
+  code:['modelos'],'code-avancado':['agente','modelos'],'github-recursos':['raiox'],'github-claude':['raiox','modelos'],'github-ideias':['raiox'],'cloudflare-claude':['cloudflare','modelos'],'cloudflare-ideias':['cloudflare'],'publicar-seguro':['cloudflare'],'seguranca-codigo':['modelos'],'seguranca-empresa':['seguranca-diaria'],
   'office-excel':['boas-praticas'],'office-textos':['conversar'],'office-outlook':['seguranca-diaria'],administrativo:['organizacao'],'duet-escritorio':['duet-seguranca'],financeiro:['boas-praticas'],faturamento:['boas-praticas'],estoque:['boas-praticas']};
 const daAula=a=>FS.find(f=>f.aula===a.id)||FS.find(f=>f.mais?.includes(a.id));
 // a aula de Skills tem duas: a fábrica e o kit. A primeira fica em #fer, as outras em #fer-<id>
@@ -208,7 +208,7 @@ const monta=(q,F,N,pre)=>F===MOD?modelos(q,F,N):geral(q,F,N,pre);
 const GR=id=>window.FATOS.grupos.find(g=>g.id===id),p2=(t,p)=>`<h2 class="p-t" tabindex="-1">${E(t)}</h2>${p?`<p>${p}</p>`:''}`;
 const nivel=e=>`<span class="p-e"><i style="--e:${e+1}" aria-hidden="true"></i>${NV[e]}</span>`;
 const PECAS={
-'lista-skills':()=>K.bloco('skills'),'lista-agentes':()=>K.bloco('agentes'),equipe:()=>K.equipe(),
+'lista-skills':()=>K.bloco('skills'),'lista-agentes':()=>K.bloco('agentes'),'lista-projetos':()=>K.bloco('projetos'),licencas:()=>K.licencas(),equipe:()=>K.equipe(),
 perguntas:()=>p2('Quatro perguntas que decidem','O caminho, o tamanho e a repetição escolhem o modelo. O risco do erro escolhe o esforço. A ferramenta do laboratório faz estas mesmas perguntas.')
   +X.tab(['Pergunta','Pede o mais leve','No meio','Pede mais'],R.DECIDE),
 niveis:()=>{const g=GR('esforco');return p2(g.t,'O nome muda conforme o lugar: Baixo, no aplicativo, é <code>low</code> na API e no Claude Code.')

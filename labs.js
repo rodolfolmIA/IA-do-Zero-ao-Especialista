@@ -1,7 +1,8 @@
-// LABORATÓRIOS DE SEGURANÇA E DE AGENTES: as telas. Os textos e os dados de cada um ficam em seguranca.js.
+// LABORATÓRIOS DE SEGURANÇA, DE AGENTES E DA CLOUDFLARE: as telas. Os textos e os dados dos de segurança ficam em seguranca.js.
 // pagina = a página com uma ordem escondida; chaves = travas do projeto, com resultado na hora; diagnostico = teste dos cinco minutos;
 // ensaio = vazamento com relógio; roteiro = lista com minutos, guardada em P._r_<guarda> só neste navegador.
 // mesas = o que fica na conversa e o que vai para um agente, da aula Agentes: os textos ficam em agentes.js.
+// predio = as peças da Cloudflare como salas de um prédio, da aula Cloudflare do zero: os casos ficam em cloudflare.js, os nomes e a conta de cada visita em rede.js.
 // Quando a pessoa termina, o laboratório marca e.dataset.fim=1, e trilha.js conclui a etapa.
 window.LABS=({lab,$,$$,E,P,salva,mist,copia})=>{
 const chave=(id,t,on,sub)=>`<button type="button" class="s-sw" role="switch" aria-checked="${!!on}" data-k="${id}"><i></i><span>${E(t)}${sub?`<small>${E(sub)}</small>`:''}</span></button>`;
@@ -88,4 +89,24 @@ lab.mesas=(L,e)=>{const n=L.itens.length,m=v=>`${v} ${v===1?'página':'páginas'
     f.innerHTML=`<b>${bom?'✓':'▼'} ${m(minha(x,c,s))} na sua conversa${c?`, ${x.l} na mesa dele`:''}.</b> ${E(bom?x.ok:x.no)}`;pilhas();fecha()};
   const zera=()=>{s=L.itens.map(()=>null);li.forEach(q=>{$('.fb',q).textContent='';$$('button',q).forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-pressed',false)})});pilhas();fecha()};
   $('.m-li',e).onclick=v=>{const b=v.target.closest('[data-c]');if(!b)return;poe(+b.closest('li').dataset.i,+b.dataset.c);b.closest('li').scrollIntoView({block:'nearest'})};zera()};
+/* ---------- o prédio por um dia: cada sala é uma peça da Cloudflare (aula Cloudflare do zero) ---------- */
+lab.predio=(L,e)=>{const Z=window.REDE,feitos=new Set;let c=0,s=[],t=0;
+  const sala=k=>`<button type="button" class="d-sa" role="switch" aria-checked="false" data-k="${k}"><b>${E(Z.PECAS[k][1])}</b><small>${E(Z.PECAS[k][0])}</small></button>`,MARCA={'1':['✓','Deu certo'],'-1':['▼','Deu problema'],'0':['○','Nada aconteceu']},n=(q,um,mais)=>`${q} ${q===1?um:mais}`;
+  e.innerHTML=`<p>${E(L.intro)}</p><div class="ops d-cs" role="group" aria-label="Escolha o caso">${L.casos.map((x,i)=>`<button type="button" data-c="${i}">${E(x.n)}</button>`).join('')}</div><p class="d-ca"></p>
+  <div class="d-dois"><div class="d-di"><h3 tabindex="-1"></h3><ol class="d-vs"></ol><div class="d-fim"></div></div>
+  <div class="d-pr"><p class="d-pl"></p><div class="d-fa"><div class="d-sl">${L.salas.map(sala).join('')}</div><div class="d-te">${sala(L.terreo)}<button type="button" class="pri d-po">Abrir as portas</button></div></div></div></div>`;
+  const h=$('.d-di h3',e),ol=$('.d-vs',e),fim=$('.d-fim',e),po=$('.d-po',e),sw=$$('.d-sa',e);
+  const pinta=()=>sw.forEach(b=>b.setAttribute('aria-checked',s.includes(b.dataset.k))),abas=()=>$$('.d-cs button',e).forEach((b,i)=>{b.classList.toggle('sel',i===c);b.setAttribute('aria-pressed',i===c);b.textContent=(feitos.has(i)?'✓ ':'')+L.casos[i].n});
+  const visitas=r=>ol.innerHTML=L.casos[c].v.map((x,i)=>{const m=r&&MARCA[r[i][0]];return`<li class="${r?['x','n','ok'][r[i][0]+1]:''}" style="--i:${i}">${m?`<b class="d-m" role="img" aria-label="${m[1]}">${m[0]}</b>`:`<b class="d-m">${i+1}</b>`}<div><p><b>${E(x.q)}</b> ${E(x.f)}</p>${r?`<p class="d-r">${E(r[i][1])}</p>`:''}</div></li>`}).join('');
+  const caso=i=>{c=i;s=[];t=0;const x=L.casos[c];$('.d-ca',e).textContent=x.s;$('.d-pl',e).textContent=x.e;h.textContent='As visitas de hoje';fim.innerHTML='';po.textContent='Abrir as portas';ol.classList.remove('velho');visitas();pinta();abas()};
+  const abre=()=>{const x=L.casos[c],d=Z.diaNoPredio(L,c,s),falta=L.casos.findIndex((_,i)=>i>c&&!feitos.has(i)),outro=()=>falta>=0?falta:L.casos.findIndex((_,i)=>!feitos.has(i));t++;visitas(d.v);ol.classList.remove('velho');po.textContent='Abrir de novo';
+    if(d.pronto){feitos.add(c);e.dataset.fim=1;abas();const px=outro();h.textContent=d.sobra.length?`✓ Deu tudo certo, com ${n(d.sobra.length,'sala acesa','salas acesas')} à toa`:`✓ Dia perfeito, com ${n(s.length,'peça','peças')}`;
+      fim.innerHTML=(d.sobra.length?`<ul class="b-l">${d.sobra.map(([k,y])=>`<li><b>${E(Z.PECAS[k][0])}.</b> ${E(y)}</li>`).join('')}</ul><p>${E(L.fim)}</p>`:`<p>${E(x.ok)}</p>`)+(feitos.size>1?`<p class="s-moral">${E(L.moral)}</p>`:'')+(px>=0?`<div class="fim"><button type="button" class="pri d-px" data-c="${px}">Próximo caso: ${E(L.casos[px].n)}</button></div>`:'<p class="s-moral">✓ Os quatro prédios abriram.</p>')}
+    else{h.textContent=`${n(d.certas,'visita','visitas')} de ${d.v.length} ${d.certas===1?'deu':'deram'} certo`.replace(/^0 visitas/,'Nenhuma visita').replace('deram certo',d.certas?'deram certo':'deu certo');fim.innerHTML=`<p>Leia o que aconteceu, mude as salas e abra de novo.</p>${t>1?'<div class="fim"><button type="button" class="d-ve">Mostrar a montagem do curso</button></div>':''}`}
+    h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'})};
+  e.onclick=v=>{const b=v.target.closest('button');if(!b)return;const k=b.dataset.k;
+    if(k){s=s.includes(k)?s.filter(x=>x!==k):[...s,k];pinta();if(t&&!ol.classList.contains('velho')){ol.classList.add('velho');h.textContent='As salas mudaram. Abra de novo.';fim.innerHTML=''}}
+    else if(b===po)abre();else if(b.classList.contains('d-ve')){s=[...L.casos[c].certo];pinta();abre()}
+    else if(b.dataset.c!=null){const ir=b.classList.contains('d-px');caso(+b.dataset.c);if(ir){h.focus({preventScroll:true});$('.d-cs',e).scrollIntoView({block:'nearest'})}}};
+  caso(0)};
 };
