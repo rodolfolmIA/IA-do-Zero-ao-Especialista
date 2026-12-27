@@ -72,6 +72,12 @@ for(const l of Object.values(F.fontes))for(const[t,u]of l)ok(t&&/^https:\/\/(sup
   AP.pagina('aplicativo');tem(app.innerHTML,'página #aplicativo');for(const r of F.recursos){ok(app.innerHTML.includes(`id="aplicativo-${r.id}"`),`página #aplicativo: falta ${r.id}`);for(const x of r.l)ok(app.innerHTML.includes(x),`página #aplicativo: falta “${x}”`)}
   const ix=b.le('index.html');for(const[t,o]of[['AP.cartaz()','o cartaz'],['AP.gancho()','o ícone'],['AP.faixa(a)','a faixa das aulas'],['AP.atalho(a)','o atalho na barra'],['AP.pagina(h)','a página #aplicativo']])ok(ix.includes(t),`index.html: não usa ${o}`);
   // as imagens que o cartaz mostra existem
-  for(const m of new Set((AP.cartaz()+app.innerHTML).match(/orcamento\/[\w/]+\.(webp|svg)/g)))ok(fs.existsSync(path.join(b.raiz,m)),`falta a imagem ${m}`)}
+  for(const m of new Set((AP.cartaz()+app.innerHTML).match(/orcamento\/[\w/]+\.(webp|svg)/g)))ok(fs.existsSync(path.join(b.raiz,m)),`falta a imagem ${m}`)
+  // fora das aulas: a ferramenta e o documento que levam ao aplicativo avisam no mesmo quadro ou parágrafo
+  const LEVA=/IA-do-Zero-ao-Especialista\/orcamento/,vi={ferramenta:0,documento:0},junto=(x,q,o)=>{const s=JSON.stringify(x);if(LEVA.test(s)){vi[q]++;ok(s.includes(a1)&&s.includes(a2),`${o}: leva ao aplicativo sem o aviso de que os dados não são monitorados e a LGPD é respeitada`)}};
+  const vazio=f=>Object.fromEntries(f.cp.map(c=>[c.k,c.tp==='marca'?[]:c.tp==='lista'?[{}]:undefined]));
+  for(const f of require('../regras-mais.js').FERRAS)for(const[nome,v]of f.ex){const r=f.faz({...vazio(f),...structuredClone(v)});for(const q of r.bl||[])junto(q,'ferramenta',`ferramenta “${f.n}”, exemplo “${nome}”`)}
+  for(const[k,d]of Object.entries(C.docsExtras))for(const q of d.b||[])junto(q,'documento',`documento ${k}`);
+  for(const q in vi)ok(vi[q]>0,`nenhum ${q} leva mais ao aplicativo: confira se foi de propósito`)}
 module.exports={n,ruim};
 if(require.main===module){ruim.forEach(x=>console.log('ERRADO: '+x));console.log(`Ficha do aplicativo: ${n-ruim.length} conferências certas, ${ruim.length} erradas.`);process.exit(ruim.length?1:0)}

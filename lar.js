@@ -2,7 +2,7 @@
 // As contas das dívidas são as do aplicativo: orcamento/contas.js. Aqui não há regra nova de juro nem de fila.
 // Os sinais de perigo e o que fazer em cada um moram aqui, em SINAIS. Mudou alguma regra? Rode node kit/casa.teste.js.
 (raiz=>{
-const no=typeof module==='object',R=no?require('./regras.js'):raiz.REGRAS,M=no?require('./regras-mais.js'):raiz.REGRASMAIS,C=no?require('./orcamento/contas.js'):raiz.CONTAS;
+const no=typeof module==='object',R=no?require('./regras.js'):raiz.REGRAS,M=no?require('./regras-mais.js'):raiz.REGRASMAIS,C=no?require('./orcamento/contas.js'):raiz.CONTAS,FI=no?require('./orcamento/ficha.js'):raiz.FICHA;
 const APP='https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/orcamento/',{mai,mi}=M.aj,rs=c=>C.reais(c),mes=n=>`${n} ${n===1?'mês':'meses'}`,pc=j=>String(Math.round(j*100)/100).replace('.',',')+'%';
 
 /* ================= 1. plano para sair das dívidas ================= */
@@ -39,7 +39,9 @@ function dividas(v){
   if(cara.juros>=1){const h=um(cara.juros),m=um(cara.juros/2);pr('O que vale negociar primeiro',{p:`${mai(cara.nome)}, com ${pc(cara.juros)} ao mês (${pc(C.aoAno(cara.juros))} ao ano). Com a mesma parcela e metade do juro, acabaria em ${mes(m.meses)}, com ${rs(m.juros)} de juros. ${h.fechou?`Hoje são ${mes(h.meses)} e ${rs(h.juros)}.`:'Hoje, não acaba.'}`})}
   if(a.includes('proposta'))pr('A proposta que chegou',{n:['Peça por escrito: total a pagar, número de parcelas, juro ao mês e CET.','Multiplique a parcela pelo número de parcelas. Compare com o total de hoje, e não com a parcela de hoje.','Só pague depois de ter o acordo na mão, em boleto no nome de quem cobra.']});
   pr('Peça ao Claude',{cp:`Quero um plano para sair das dívidas. Calcule com código e mostre a conta.\n\n${D.map(x=>`- ${x.nome}: faltam ${rs(x.saldo)}, juro de ${x.semTaxa?'[taxa ao mês]':pc(x.juros)+' ao mês'}, parcela de ${rs(x.parcela)}`).join('\n')}\n\nSobra por mês para pagar a mais: ${rs(extra)}.${a.includes('falta')?'\nHoje falta dinheiro para o básico da casa.':''}\n\n1. Diga em que mês cada uma acaba, pagando primeiro a de maior juro e, depois, a de menor valor.\n2. Compare os juros dos dois caminhos com o de pagar só as parcelas.\n3. Escreva o que eu digo ao credor da mais cara, em até cinco frases, sem prometer o que não cabe no mês.\n\nNão invente taxa, desconto nem lei. O que faltar, pergunte.`});
-  bl.push({t:'Continue daqui',lk:[['A mesma conta, mês a mês, em planilha','#doc-dividas-da-familia'],['Roteiro para negociar','#doc-roteiro-de-negociacao'],['Levar para o aplicativo da família',APP+'#dividas']]});
+  bl.push({t:'Continue daqui',lk:[['A mesma conta, mês a mês, em planilha','#doc-dividas-da-familia'],['Roteiro para negociar','#doc-roteiro-de-negociacao']]},
+    // o aviso vem da ficha: onde o aplicativo aparece, ele aparece junto
+    {t:'No aplicativo da família',p:`Anote as dívidas nele e acompanhe a fila no celular ou no computador. Os números desta página não vão junto. ${FI.aviso.join(' ')}`,lk:[['Abrir as dívidas no aplicativo',APP+'#dividas']]});
   return{cor,rot,tit,sub,bl,ps:[['Riscar','Escreva a meta em uma frase: qual dívida some primeiro, e em que mês.'],['Separar','Junte a última fatura e o contrato de cada uma. Saldo e juro saem do papel, e não da memória.'],['Provar','Refaça a conta de uma dívida na planilha. O mês em que ela acaba tem de ser o mesmo.'],['Medir','No dia de pagar, compare o saldo que o banco mostra com o da fila.'],['Assinar','Guarde acordo e comprovante juntos. Antes de pagar, confira o nome de quem recebe.']]}}
 const FD={id:'dividas',aula:'dividas',n:'Plano para sair das dívidas',f:'Escreva cada dívida, com o juro e a parcela. A ferramenta monta a fila, diz em que mês cada uma acaba e compara os caminhos.',
   tr:'Comece pelo exemplo da Família Moreira. Troque a sobra de 150 para 50 e veja quantos meses isso custa. Depois, faça com as dívidas da sua casa.',bt:'Montar o plano',

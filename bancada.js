@@ -42,7 +42,7 @@ const PC=[
   ['nm',b=>`<div class="ops">${b.nm.map(x=>`<button type="button" data-nm="${E(x)}">Esconder ${E(x)}</button>`).join('')}</div>`],
   ['cp',b=>b.arq?`<div class="b-cod" tabindex="0">${E(b.cp)}</div><div class="ops">${COP}<button type="button" class="bx" data-arq hidden>Baixar ${E(b.arq[0])}</button>${b.zip?`<button type="button" class="bx" data-zip hidden>Baixar em ZIP, para enviar ao Claude</button>`:''}</div><p class="av" role="status"></p>`:`<div class="b-cx"><div class="cxt">${E(b.cp)}</div><div class="ops">${COP}</div></div>`],
   ['ed',(b,S)=>editavel(S.ed[b.t]?.de===b.ed?S.ed[b.t].tx:b.ed,b.t)],
-  ['lk',b=>`<ul class="tl">${b.lk.filter((x,i,l)=>x[1]!==location.hash||l.length<2).map(([t,u])=>`<li><a href="${E(u)}">${E(t)}</a></li>`).join('')}</ul>`]];
+  ['lk',b=>`<ul class="tl">${b.lk.filter((x,i,l)=>x[1]!==location.hash||l.length<2).map(([t,u])=>`<li><a href="${E(u)}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${E(t)}</a></li>`).join('')}</ul>`]];
 // blocos curtos vão de dois em dois; tabela, texto para copiar e o que sobra sozinho ocupam a linha inteira
 const larga=b=>!!(b.lar||b.tab||b.ed!=null||b.cp!=null||b.cm||b.nm||!b.t);
 function blocos(bl,S,N){let par=0;return`<div class="b-bl">${bl.map((b,i)=>{const px=bl[i+1];let l=larga(b);if(l)par=0;else{par++;l=par%2===1&&(!px||larga(px))}
@@ -61,7 +61,7 @@ function ligaBlocos(re,bl,S){$$('[data-b]',re).forEach(d=>{const b=bl[+d.dataset
     if(b.arq)$('[data-arq]',d).onclick=()=>baixa(...b.arq);if(b.zip)$('[data-zip]',d).onclick=()=>baixa(b.zip[0],zipa(b.zip[1]))}});
   $$('.bx',re).forEach(b=>b.hidden=!X.podeBaixar())}
 // o resultado inteiro em texto corrido
-const corrido=(F,S,r)=>[F.n,`${r.rot}: ${r.tit}. ${r.sub||''}`.trim(),...r.bl.map(b=>[b.t,b.p,b.l?.map(x=>'- '+x).join('\n'),b.n?.map((x,i)=>i+1+'. '+x).join('\n'),b.tab?.[1].map(l=>'- '+l.map((c,i)=>`${b.tab[0][i]}: ${c}`).join('; ')).join('\n'),b.ti?.map(x=>(x[0]?'✓ ':'○ ')+x[1]).join('\n'),b.ck?.map(x=>'[ ] '+x).join('\n'),b.cp,b.ed!=null?(S.ed[b.t]?.de===b.ed?S.ed[b.t].tx:b.ed):'',b.junta?.(S.cm)].filter(Boolean).join('\n')).filter((x,i)=>!r.bl[i].lk||r.bl[i].t),r.ps&&'Os cinco passos da bancada\n'+r.ps.map((p,i)=>`${i+1}. ${p[0]}: ${p[1]}`).join('\n')].filter(Boolean).join('\n\n');
+const corrido=(F,S,r)=>[F.n,`${r.rot}: ${r.tit}. ${r.sub||''}`.trim(),...r.bl.map(b=>[b.t,b.p,b.lk?.filter(x=>/^https?:/.test(x[1])).map(x=>x.join(': ')).join('\n'),b.l?.map(x=>'- '+x).join('\n'),b.n?.map((x,i)=>i+1+'. '+x).join('\n'),b.tab?.[1].map(l=>'- '+l.map((c,i)=>`${b.tab[0][i]}: ${c}`).join('; ')).join('\n'),b.ti?.map(x=>(x[0]?'✓ ':'○ ')+x[1]).join('\n'),b.ck?.map(x=>'[ ] '+x).join('\n'),b.cp,b.ed!=null?(S.ed[b.t]?.de===b.ed?S.ed[b.t].tx:b.ed):'',b.junta?.(S.cm)].filter(Boolean).join('\n')).filter((x,i)=>!r.bl[i].lk||x!==r.bl[i].t),r.ps&&'Os cinco passos da bancada\n'+r.ps.map((p,i)=>`${i+1}. ${p[0]}: ${p[1]}`).join('\n')].filter(Boolean).join('\n\n');
 
 /* ---------- arquivo .zip sem compressão, para a skill ---------- */
 const TCRC=Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^c>>>1:c>>>1;return c>>>0});
