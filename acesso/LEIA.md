@@ -101,8 +101,8 @@ Decida pelo painel ou pelo e-mail. Trocar a palavra na aba **Convites** não lib
 | Liberar uma turma de uma vez | No painel, abra **Liberar direto, sem convite**, escreva os e-mails, um por linha, e clique em **Liberar acesso**. Aqui não há aceite nem aprovação, e o curso não envia e-mail: clique em **Copiar aviso com o link** e mande você. |
 | Mudar os convites dos alunos | No painel, em **Configurações**, escolha quantos cada aluno pode enviar por mês. |
 | Ver o progresso | No painel, cada pessoa tem uma barra, a última aula e o último acesso. **Ver trilha** abre aula por aula. Aula que a pessoa marcou como assistida conta como concluída, também para o certificado. O painel mostra quantas ficaram sem o quiz. No fim da trilha aparecem o desafio, o projeto, que é opcional, e o dia em que a pessoa emitiu o certificado. |
-| Pausar ou liberar de novo | Em **Ver trilha**, no fim da lista. Vale no próximo contato da pessoa com o serviço. |
-| Apagar os dados de alguém | Em **Ver trilha**, **Remover e apagar progresso**. O convite da pessoa também é apagado. |
+| Pausar ou liberar de novo | Em **Ver trilha**, no fim da lista. O progresso continua guardado. Vale no próximo contato da pessoa com o serviço. |
+| Excluir o acesso de alguém | No painel, em **Pessoas**, clique em **Excluir acesso** ao lado do nome e confirme. O e-mail sai da lista, e o progresso e o convite são apagados. Não dá para desfazer, mas você pode convidar a pessoa de novo. |
 | Cadastrar pela planilha | Na aba **Acessos**, basta o e-mail na primeira coluna. |
 | Pedir para todos entrarem de novo | Na planilha, menu **IA do Zero ao Especialista, Desconectar todo mundo**. |
 
