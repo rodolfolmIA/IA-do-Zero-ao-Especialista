@@ -38,7 +38,7 @@ Volte à planilha. Devem existir as abas **Acessos**, **Progresso**, **Configura
 4. Em **Quem pode acessar**, escolha **Qualquer pessoa**. Não escolha “Qualquer pessoa com Conta do Google”: a entrada deixaria de funcionar.
 5. Clique em **Implantar** e copie o endereço do **App da Web**, que termina em `/exec`.
 
-Para conferir, abra esse endereço no navegador. Deve aparecer: *IA do Zero ao Especialista: o serviço de acesso está no ar. Versão 2.* Se ele disser que a planilha ainda não está pronta, volte ao passo 3.
+Para conferir, abra esse endereço no navegador. Deve aparecer: *IA do Zero ao Especialista: o serviço de acesso está no ar. Versão 3.* Se ele disser que a planilha ainda não está pronta, volte ao passo 3.
 
 ### 5. Ligue o curso ao serviço
 
@@ -65,7 +65,7 @@ Faça isto quando o painel disser que falta trocar o código, ou quando este gui
 
 Não use “Nova implantação”: ela cria outro endereço, e o curso continuaria falando com o antigo.
 
-Para conferir, abra o endereço que termina em `/exec`. Deve aparecer *no ar. Versão 2.* A aba **Convites** aparece sozinha, no primeiro convite. As permissões são as mesmas de antes. Se o Google pedir de novo, aceite.
+Para conferir, abra o endereço que termina em `/exec`. Deve aparecer *no ar. Versão 3.* A aba **Convites** aparece sozinha, no primeiro convite. As permissões são as mesmas de antes. Se o Google pedir de novo, aceite.
 
 ## Convites
 
@@ -98,6 +98,7 @@ Decida pelo painel ou pelo e-mail. Trocar a palavra na aba **Convites** não lib
 | Convidar alguém | No painel, em **Convidar uma pessoa**, escreva o nome e o e-mail. O curso envia o convite. |
 | Aprovar uma entrada | No e-mail de aviso, clique em **Abrir o pedido**. Ou, no painel, em **Esperando a sua aprovação**. O menu mostra quantos pedidos esperam: **Painel (2)**. |
 | Mandar o convite por WhatsApp | No painel, em **Convites sem resposta**, clique em **Copiar convite**. O link vale só para aquela pessoa. |
+| Mandar o código de entrada por WhatsApp | No painel, em **Pessoas**, clique em **Código por WhatsApp** ao lado do nome e em **Abrir o WhatsApp**. A mensagem vem pronta: escolha o contato e envie. A pessoa informa o e-mail, toca em **Já tenho um código** e digita os números. Vale por 24 horas e uma vez só. Um código novo cancela o anterior. |
 | Liberar uma turma de uma vez | No painel, abra **Liberar direto, sem convite**, escreva os e-mails, um por linha, e clique em **Liberar acesso**. Aqui não há aceite nem aprovação, e o curso não envia e-mail: clique em **Copiar aviso com o link** e mande você. |
 | Mudar os convites dos alunos | No painel, em **Configurações**, escolha quantos cada aluno pode enviar por mês. |
 | Ver o progresso | No painel, cada pessoa tem uma barra, a última aula e o último acesso. **Ver trilha** abre aula por aula. Aula que a pessoa marcou como assistida conta como concluída, também para o certificado. O painel mostra quantas ficaram sem o quiz. No fim da trilha aparecem o desafio, o projeto, que é opcional, e o dia em que a pessoa emitiu o certificado. |
@@ -111,6 +112,7 @@ A pessoa continua conectada por 90 dias no mesmo navegador. O painel pede códig
 ## O que esta entrada protege
 
 - **Com código por e-mail (como vem):** a pessoa prova que o e-mail é dela com um código de 6 números. Uma conta Gmail comum envia até 100 e-mails por dia. Para uma turma maior no mesmo dia, libere aos poucos.
+- **Código por WhatsApp:** quem confere a identidade é você, ao escolher o contato. Quem recebe o código entra no lugar daquela pessoa. O curso não pede nem guarda telefone. O código do administrador só vai por e-mail.
 - **Sem código:** basta digitar um e-mail da lista. Quem souber o e-mail de um colega entra como ele e vê o progresso dele. Você liga e desliga em **Configurações**, no painel.
 - **Convite não é entrada.** O link do convite só serve para aceitar ou recusar. Quem recebe um link encaminhado não entra no lugar da pessoa: o código vai para o e-mail convidado.
 - **O e-mail de aviso aprova.** Quem abre o botão **Abrir o pedido** pode aprovar aquele pedido, sem entrar no painel. Não encaminhe esse e-mail.
@@ -134,8 +136,8 @@ Convite sem resposta, cancelado ou não aprovado some da planilha depois de 90 d
 | “Existe um convite para este e-mail, mas falta aceitar” | A pessoa tentou entrar antes de aceitar. Ela precisa abrir o e-mail do convite. Se ela não achar, use **Copiar convite**. |
 | A pessoa recusou e mudou de ideia | Use **Liberar direto, sem convite**. |
 | O curso abre sem pedir e-mail | O `config.js` está vazio ou o site ainda não se atualizou. Espere alguns minutos e recarregue. |
-| O código não chega | Olhe no spam. O limite é de 5 códigos por hora para cada e-mail. |
-| “O limite de e-mails de hoje acabou” | A conta do Google chegou ao limite do dia. Espere até amanhã ou desligue o código por um tempo, no painel. |
+| O código não chega | Olhe no spam. Se precisar, quem administra manda um pelo WhatsApp. O limite é de 5 códigos por hora para cada e-mail. |
+| “O limite de e-mails de hoje acabou” | A conta do Google chegou ao limite do dia. Mande o código pelo WhatsApp, espere até amanhã ou desligue o código por um tempo, no painel. |
 | Mudei o código e nada aconteceu | Faltou publicar: **Implantar, Gerenciar implantações**, lápis, **Versão: Nova versão**, **Implantar**. Assim o endereço continua o mesmo. |
 
 A entrada por e-mail já roda no site do curso. Os convites foram testados em simulação, com o mesmo código rodando em um Google simulado. Antes de convidar a turma, mande um convite para um segundo e-mail seu, aceite e aprove.

@@ -9,7 +9,7 @@
  * Não escreva senhas aqui. As chaves são criadas sozinhas e ficam nas propriedades do script.
  */
 
-const VERSAO = 2; // aparece quando alguém abre o endereço /exec. O painel avisa quando o código da planilha é mais antigo que a página
+const VERSAO = 3; // aparece quando alguém abre o endereço /exec. O painel avisa quando o código da planilha é mais antigo que a página
 const SITE = 'https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/'; // para onde os convites levam. O conferidor compara com marca.js
 const ABAS = {
   acessos: { nome: 'Acessos', cab: ['E-mail', 'Nome', 'Situação', 'Papel', 'Liberado em'] },
@@ -21,6 +21,7 @@ const CURSO = 'IA do Zero ao Especialista';
 const OP_CODIGO = 'Pedir código por e-mail', OP_CONVITES = 'Convites por mês de cada aluno';
 const DIAS_ALUNO = 90, DIAS_ADM = 7;
 const CONVITES_MES = 2;  // convites por mês de cada aluno, enquanto a opção não estiver em Configurações
+const HORAS_ZAP = 24;    // prazo do código que quem administra manda pelo WhatsApp
 const DIAS_CONVITE = 30; // prazo para a pessoa convidada responder
 const DIAS_GUARDA = 90;  // depois disso, convite que não deu em nada some da planilha
 const RESERVA = 10;      // e-mails do dia que convite de aluno não gasta: ficam para os códigos de entrada
@@ -253,6 +254,19 @@ const ACOES = {
     });
   },
 
+  // código de entrada para quem administra mandar pelo WhatsApp. Não gasta e-mail e não guarda telefone
+  'adm.codigo': function (d) {
+    adm_(d.token);
+    const email = email_(d.email), p = email && achar_(email);
+    if (!p || p.adm) throw erro_('email'); // o código de quem administra abre o painel: esse só vai por e-mail
+    if (p.pausado) throw erro_('estaPausado');
+    return comTrava_(function () {
+      const cod = sorteio_(), ate = Date.now() + HORAS_ZAP * 36e5;
+      PropertiesService.getScriptProperties().setProperty(chaveZap_(email), JSON.stringify({ h: hmac_('codigo:' + email + ':' + cod), n: 0, x: ate }));
+      return { codigo: cod, ate: ate };
+    });
+  },
+
   'adm.tirar': function (d) {
     adm_(d.token);
     const email = email_(d.email);
@@ -266,6 +280,7 @@ const ACOES = {
         if (c.email === email) aba_('convites').deleteRow(c.linha);
         else if (c.por === email) aba_('convites').getRange(c.linha, 4).setValue('');
       });
+      PropertiesService.getScriptProperties().deleteProperty(chaveZap_(email));
       SpreadsheetApp.flush();
       return painel_();
     });
@@ -570,7 +585,7 @@ function limparAsVezes_() {
   const c = CacheService.getScriptCache();
   if (c.get('limpo')) return;
   c.put('limpo', '1', 21600);
-  tenta_(function () { comTrava_(limpar_); });
+  tenta_(function () { comTrava_(function () { limparZap_(); limpar_(); }); });
 }
 
 /* A chave dos convites é separada da chave das entradas: desconectar todo mundo não invalida os convites que já saíram. */
@@ -729,10 +744,7 @@ function enviarCodigo_(p) {
     if (n >= 5) throw erro_('espere');
     if (MailApp.getRemainingDailyQuota() < 1) throw erro_('cota');
     c.put(kq, String(n + 1), 3600);
-    const b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid());
-    let v = 0;
-    for (let i = 0; i < 6; i++) v = v * 256 + (b[i] & 255);
-    const cod = ('000000' + (v % 1000000)).slice(-6);
+    const cod = sorteio_();
     c.put('cod:' + hmac_(p.email), JSON.stringify({ h: hmac_('codigo:' + p.email + ':' + cod), n: 0 }), 600);
     return cod;
   });
@@ -741,16 +753,38 @@ function enviarCodigo_(p) {
     body: 'Olá' + (p.nome ? ', ' + p.nome : '') + '!\n\nSeu código para entrar no curso é ' + codigo + '.\nEle vale por 10 minutos.\n\nSe você não pediu, ignore esta mensagem e não passe o código a ninguém.'
   });
 }
+/** Vale o código do e-mail ou o do WhatsApp. Cada um aceita 5 erros, e entrar com um apaga os dois. */
 function conferirCodigo_(email, codigo) {
   comTrava_(function () {
     const c = CacheService.getScriptCache(), k = 'cod:' + hmac_(email), g = c.get(k), o = g ? JSON.parse(g) : null;
-    if (!o || o.n >= 5) throw erro_('codigo');
-    if (!/^\d{6}$/.test(codigo) || !igual_(o.h, hmac_('codigo:' + email + ':' + codigo))) {
-      o.n++;
-      c.put(k, JSON.stringify(o), 600);
+    const ps = PropertiesService.getScriptProperties(), kz = chaveZap_(email), gz = ps.getProperty(kz), z = gz ? JSON.parse(gz) : null;
+    const h = /^\d{6}$/.test(codigo) ? hmac_('codigo:' + email + ':' + codigo) : '';
+    const doEmail = !!o && o.n < 5 && igual_(o.h, h), doZap = !!z && z.n < 5 && z.x > Date.now() && igual_(z.h, h);
+    if (!doEmail && !doZap) {
+      if (o) { o.n++; c.put(k, JSON.stringify(o), 600); }
+      if (z) { z.n++; if (z.n < 5 && z.x > Date.now()) ps.setProperty(kz, JSON.stringify(z)); else ps.deleteProperty(kz); }
       throw erro_('codigo');
     }
     c.remove(k);
+    if (z) ps.deleteProperty(kz);
+  });
+}
+function chaveZap_(email) { return 'ZAP:' + hmac_(email); }
+/** Seis números ao acaso. */
+function sorteio_() {
+  const b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid());
+  let v = 0;
+  for (let i = 0; i < 6; i++) v = v * 256 + (b[i] & 255);
+  return ('000000' + (v % 1000000)).slice(-6);
+}
+/** Apaga os códigos do WhatsApp que venceram sem uso. */
+function limparZap_() {
+  const ps = PropertiesService.getScriptProperties(), t = ps.getProperties();
+  Object.keys(t).forEach(function (k) {
+    if (k.indexOf('ZAP:') !== 0) return;
+    let x = 0;
+    try { x = JSON.parse(t[k]).x; } catch (e) { x = 0; }
+    if (!(x > Date.now())) ps.deleteProperty(k);
   });
 }
 function segredo_() {
