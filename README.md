@@ -29,7 +29,8 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 - **Seis agentes prontos, em português,** que leem e apontam, sem a chave de mudar arquivo
 - **Um método próprio**, os cinco passos da bancada: riscar, separar, provar, medir e assinar
 - **Exercícios com gabarito**, quizzes, laboratórios interativos e um desafio final com 53 perguntas
-- **Projeto final** avaliado por régua e certificado de curso livre
+- **Certificado de curso livre** para quem conclui as aulas e acerta metade do desafio final. A 2ª via sai na mesma página, para baixar ou imprimir
+- **Projeto final** opcional, avaliado por régua. Se a pessoa concluir, a nota entra no certificado, seja qual for
 - **58 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
 - **Preços e limites** em uma página só, com data e fonte
 - **Convites com aprovação:** quem administra convida por nome e e-mail, cada aluno pode enviar 2 convites por mês, e a entrada só vale depois da aprovação

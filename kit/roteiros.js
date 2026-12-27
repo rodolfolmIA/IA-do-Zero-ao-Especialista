@@ -8,7 +8,7 @@ boasvindas: { a: "boasvindas", t: "Boas-vindas ao curso", v: "teoria", i: "chave
   { k: "abre", d: ["{curso}", "Aprenda fazendo, uma ferramenta por vez"], f: ["Olá! Eu sou a {teoria}, e dou as aulas de teoria.", "O {exemplo}, meu colega, mostra os exemplos na prática."] },
   { k: "passos", d: ["Como funciona cada aula", ["Teoria em um minuto", "Exemplo prático com pedidos prontos", "Laboratório para você decidir", "Quiz que explica cada resposta"]], f: ["Cada aula tem quatro partes.", "Uma teoria curta.", "Um exemplo prático, com pedidos prontos para copiar.", "Um laboratório, onde quem decide é você.", "E um quiz que explica cada resposta."] },
   { k: "frase", d: ["Errar aqui é de graça", "de graça"], f: ["Às vezes eu paro o vídeo e faço uma pergunta.", "Responda sem medo. Errar aqui é de graça, e é assim que a memória fixa."] },
-  { k: "fluxo", d: [["Aulas", "Desafio", "Projeto final", "Certificado"]], f: ["O caminho inteiro é este. As aulas, na ordem que você quiser.", "Um desafio, com perguntas de todos os assuntos.", "Um projeto seu, do começo ao fim.", "E o certificado deste curso, que é independente."] },
+  { k: "fluxo", d: [["Aulas", "Desafio", "Projeto opcional", "Certificado"]], f: ["O caminho inteiro é este. As aulas, na ordem que você quiser.", "Um desafio, com perguntas de todos os assuntos.", "Um projeto seu, opcional, do começo ao fim.", "E o certificado deste curso, que é independente."] },
   { k: "resumo", d: ["Assista", "Pratique", "Use hoje"], f: ["Assista, pratique e use no mesmo dia. Vamos começar?"] } ] },
 
 "conheca-teoria": { a: "conheca", t: "O que é o Claude", v: "teoria", i: "lanterna", c: [

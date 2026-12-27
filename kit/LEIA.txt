@@ -12,6 +12,7 @@ Mudou alguma coisa? O caminho é este
      tarefa, mapa ou regra de modelo e esforço         ../regras.js
      outra ferramenta da Bancada                       ../regras-mais.js
      o aplicativo Orçamento da Família                 ../orcamento/. Veja "O aplicativo da família"
+     regra do certificado                              ../paginas.js, em CORTE. Veja "O certificado"
      números de uma planilha                           planilhas.py
   2. Dentro de kit/, rode:  node conferir.js
      Ele lista cada vídeo, capa, planilha, imagem e texto que ficou para trás e dá o comando para refazer.
@@ -128,6 +129,16 @@ O aplicativo da família
   Nada sai do aparelho por conta própria. Antes de juntar qualquer recurso que envie um dado, mude a página de
   privacidade e peça o "sim" da pessoa na tela.
 
+O certificado
+  A regra: todas as aulas concluídas e CORTE% do desafio final. O projeto final é opcional e entra com qualquer nota.
+  Emitir guarda um registro com data, aulas, horas e resultados. A 2ª via sai dele, com a marca "2ª via" e o dia. Por isso
+  aula nova, ou regra nova, não tira o certificado de quem já emitiu.
+  Na conta, o registro viaja no meio das marcas de aula, com um nome que começa com "ct-". O serviço da planilha já guardava
+  marcas assim: não é preciso colar código novo. ../trilha.js explica o formato.
+  A conta guarda 80 marcas por pessoa. O teste avisa antes de o curso chegar perto disso.
+  Mudou a regra ou o registro? Rode node certificado.teste.js e conte em "novidades", em ../bonus.js.
+  O que ele não prova é o papel: imprima uma folha em cada navegador que puder.
+
 Arquivos do kit
   roteiros.js     fala e cenas dos vídeos. É o que se edita
   pronuncia.json  como nomes em inglês e siglas são lidos
@@ -148,7 +159,9 @@ Arquivos do kit
   marca.teste.js  prova que o selo das telas ignora o ruído do navegador e pega qualquer mudança de verdade
   orcamento.teste.js, casa.teste.js, ponte.teste.js
                   testes do dinheiro da família, dos números das 7 aulas de "Claude em casa" e da ponte com o Google.
-                  O conferidor roda os oito
+  certificado.teste.js
+                  regra do certificado, registro da emissão e 2ª via
+                  O conferidor roda os nove
   google-falso.js planilha, Gmail e Agenda de mentira, para o teste da ponte
   radar.teste.js  teste do radar
   selos.json      selos. Gerado, não se edita

@@ -100,7 +100,7 @@ Decida pelo painel ou pelo e-mail. Trocar a palavra na aba **Convites** não lib
 | Mandar o convite por WhatsApp | No painel, em **Convites sem resposta**, clique em **Copiar convite**. O link vale só para aquela pessoa. |
 | Liberar uma turma de uma vez | No painel, abra **Liberar direto, sem convite**, escreva os e-mails, um por linha, e clique em **Liberar acesso**. Aqui não há aceite nem aprovação, e o curso não envia e-mail: clique em **Copiar aviso com o link** e mande você. |
 | Mudar os convites dos alunos | No painel, em **Configurações**, escolha quantos cada aluno pode enviar por mês. |
-| Ver o progresso | No painel, cada pessoa tem uma barra, a última aula e o último acesso. **Ver trilha** abre aula por aula. Aula que a pessoa marcou como assistida conta como concluída, também para o certificado. O painel mostra quantas ficaram sem o quiz. |
+| Ver o progresso | No painel, cada pessoa tem uma barra, a última aula e o último acesso. **Ver trilha** abre aula por aula. Aula que a pessoa marcou como assistida conta como concluída, também para o certificado. O painel mostra quantas ficaram sem o quiz. No fim da trilha aparecem o desafio, o projeto, que é opcional, e o dia em que a pessoa emitiu o certificado. |
 | Pausar ou liberar de novo | Em **Ver trilha**, no fim da lista. Vale no próximo contato da pessoa com o serviço. |
 | Apagar os dados de alguém | Em **Ver trilha**, **Remover e apagar progresso**. O convite da pessoa também é apagado. |
 | Cadastrar pela planilha | Na aba **Acessos**, basta o e-mail na primeira coluna. |
@@ -119,7 +119,7 @@ A pessoa continua conectada por 90 dias no mesmo navegador. O painel pede códig
 
 ## Dados das pessoas
 
-A planilha guarda e-mail, nome (se você escreveu), etapas feitas, aulas marcadas como assistidas ou não, notas dos quizzes, do desafio e do projeto final, perguntas para rever e datas do primeiro e do último acesso. Dos convites, ela guarda nome, e-mail, quem convidou, a situação e as datas. O texto dos exercícios e do projeto não sai do navegador da pessoa. A tela de entrada e a página “Privacidade” do curso avisam isso. Compartilhe a planilha só com quem precisa e apague os dados de quem pedir.
+A planilha guarda e-mail, nome (se você escreveu), etapas feitas, aulas marcadas como assistidas ou não, notas dos quizzes, do desafio e do projeto final, o registro do certificado emitido (data, aulas, horas e resultados), perguntas para rever e datas do primeiro e do último acesso. Dos convites, ela guarda nome, e-mail, quem convidou, a situação e as datas. O texto dos exercícios e do projeto e o nome escrito no certificado não saem do navegador da pessoa. A tela de entrada e a página “Privacidade” do curso avisam isso. Compartilhe a planilha só com quem precisa e apague os dados de quem pedir.
 
 Convite sem resposta, cancelado ou não aprovado some da planilha depois de 90 dias. Quando alguém recusa, o e-mail é apagado na hora, e o nome, depois de 90 dias. Fica só um código que não mostra o e-mail, para o curso não convidar a pessoa de novo.
 

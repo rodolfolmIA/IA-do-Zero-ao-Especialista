@@ -34,6 +34,18 @@ const juntaAula=(x,y)=>{const vez=z=>z.v?z.v[1]*2+z.v[0]:0,[a,b]=vez(y)>vez(x)?[
   return v[0]?{n:maior(a.n,b.n,g[2]),s:une(a.s,b.s,g[3]),v}:{n:a.n,s:a.s,v:[0,v[1],maior(v[2],b.n,g[2]),une(v[3],b.n==null?[]:b.s,g[3])]}};
 const mesmaAula=(x,y)=>{const j=z=>JSON.stringify([z.n,[...z.s].sort(),z.v&&[...z.v.slice(0,3),[...z.v[3]].sort()]]);return j(x)===j(y)};
 
+/* ---------- o certificado emitido ---------- */
+// P._ct = {k: qual emissão é (1, 2...), em: 'aaaa-mm-dd', a: aulas, h: horas, s: assuntos, d: % do desafio, p: total do projeto ou null, por: quem avaliou}.
+// É dele que sai a 2ª via: igual à primeira, mesmo que o curso ganhe aulas ou que a pessoa troque de aparelho. O nome escrito no certificado não entra aqui.
+// Na conta, ele viaja entre as marcas de aula, com os dados no próprio nome: "ct-20261227-51-16-8-70-12c": [0, k, null, []].
+//   O serviço já guarda marcas assim, e marca com 0 não conta como aula. Por isso não foi preciso mudar acesso/Codigo.gs. O nome tem no máximo 30 letras.
+const CT=/^ct-(\d{4})(\d\d)(\d\d)-(\d{1,3})-(\d{1,3})-(\d{1,2})-(\d{1,3})(?:-(\d{1,2})([ecp]))?$/,QUEM={e:'eu',c:'claude',p:'pessoa'};
+const nomeCt=c=>`ct-${c.em.replace(/-/g,'')}-${c.a}-${c.h}-${c.s}-${c.d}${c.p==null?'':`-${c.p}${c.por[0]}`}`;
+// de dois registros, vale a emissão mais nova; se empatar, a data mais antiga, que é a da 1ª via
+const maisNovo=(x,y)=>!x?y:!y?x:y.k>x.k||y.k===x.k&&nomeCt(y)<nomeCt(x)?y:x;
+const leCt=v=>Object.entries(v||{}).map(([n,m])=>{const x=CT.exec(n);return x&&Array.isArray(m)&&m[1]>0?{k:m[1],em:`${x[1]}-${x[2]}-${x[3]}`,a:+x[4],h:+x[5],s:+x[6],d:+x[7],p:x[8]==null?null:+x[8],por:QUEM[x[9]]||'eu'}:null}).reduce(maisNovo,null);
+const dia=s=>new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+
 // próxima aula: a do perfil escolhido, se esta aula faz parte dele; senão, a ordem do curso
 const depois=a=>{const e=C.trilhas[P._t],i=e?e[2].indexOf(a.id):-1;if(i>=0&&e[2][i+1])return{a:acha(e[2][i+1]),como:'Próxima da sua trilha'};const n=C.aulas[C.aulas.indexOf(a)+1];return n?{a:n,como:n.assunto===a.assunto?'Próxima':'Próximo assunto, '+trilhaDe(n).nome}:null};
 
@@ -87,14 +99,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viva&&viva.bt.getAt
 document.addEventListener('click',e=>{if(viva&&viva.bt.isConnected&&!e.target.closest('.tri')&&e.target.isConnected)viva.abre(false)});
 
 /* ---------- tela "Meu progresso" ---------- */
-// fecho: o que falta para o certificado, vindo de paginas.js: [feito, o quê, situação, link, texto do link]
+// fecho: as partes do certificado, vindas de paginas.js: [feito, o quê, situação, link, texto do link, é opcional?]
+// aqui: o link que não precisa aparecer, porque já é esta página
+const partes=(q,aqui)=>q.map(x=>`<li class="${x[0]?'ok':''}"><b>${x[0]?'✓':'○'}</b><div><h3>${E(x[1])}${x[5]?' <em class="bn">Opcional</em>':''}</h3><p>${E(x[2])}</p></div>${x[0]||x[3]===aqui?'':`<a class="bt" href="${x[3]}">${E(x[4])}</a>`}</li>`).join('');
 // refaz: desenha a tela de novo depois de uma caixa mudar
 function progresso(conta,fecho=[],refaz){const r=resumo(),t=C.trilhas[P._t],sq=r.aulas-r.quiz;
   app.innerHTML=`<div class="cab w"><section><div style="display:block"><h1>Meu progresso</h1><p>${r.aulas} de ${r.total} aulas concluídas${sq?` (${sq} sem o quiz)`:''}, ${r.pct}% do curso.${conta?'':' O progresso existe só neste navegador.'}</p><div style="max-width:720px;margin-top:16px">${fitaGeral()}</div></div></section></div>
   ${conta?`<div class="sup w"><section>${conta}</section></div>`:''}
   <div class="w"><section><p class="vsd">Já assistiu a uma aula? Marque a caixa ao lado dela. Para voltar atrás, desmarque.</p>${t?`<h2>Sua trilha: ${E(t[0])}</h2><p style="margin-top:8px">${quantas({aulas:t[2].map(acha)})}</p>${mapa(t[2].map(acha),{caixa:true})}<div style="height:44px"></div>`:''}${AS.map((x,i)=>`<h2${i?' style="margin-top:44px"':''}>${E(x.nome)}</h2><p style="margin-top:8px">${quantas(x)}.${i?'':' Cada pedaço da fita é uma etapa da aula, da teoria à prática.'}</p>${mapa(x.aulas,{caixa:true})}`).join('')}
-  <h2 style="margin-top:44px">Para fechar</h2><ul class="cer" style="margin-top:14px">${fecho.map(x=>`<li class="${x[0]?'ok':''}"><b>${x[0]?'✓':'○'}</b><div><h3>${E(x[1])}</h3><p>${E(x[2])}</p></div>${x[0]||x[3]==='#progresso'?'':`<a class="bt" href="${x[3]}">${E(x[4])}</a>`}</li>`).join('')}</ul><div class="fim"><a class="bt${fecho.every(x=>x[0])?' pri':''}" href="#certificado">Ver o certificado</a></div></section></div>`;
+  <h2 style="margin-top:44px">Para fechar</h2>${P._ct?`<p style="margin-top:8px">O seu certificado foi emitido em ${dia(P._ct.em)} e continua valendo. Precisa de outra cópia? Tire a 2ª\u00a0via.</p>`:''}<ul class="cer" style="margin-top:14px">${partes(fecho,'#progresso')}</ul><div class="fim"><a class="bt${P._ct||fecho.every(x=>x[0]||x[5])?' pri':''}" href="#certificado">${P._ct?'Tirar a 2ª\u00a0via':'Ver o certificado'}</a></div></section></div>`;
   // a mesma aula pode aparecer na trilha do perfil e no assunto: a tela é refeita, e o foco volta para a mesma caixa
   $$('.cxa input').forEach((c,i)=>c.onchange=()=>{const y=scrollY;assiste(acha(c.value),c.checked);refaz?.();scrollTo(0,y);$$('.cxa input')[i]?.focus({preventScroll:true})})}
-return{passos,feita,conta,pronta,assiste,quizFeito,daAula,poe,juntaAula,mesmaAula,resumo,antiga,trilhaDe,fita,fitaGeral,mapa,estado,barra,liga,etapa,progresso,AS,quantas,selo,depois,nomeEt,
+return{passos,feita,conta,pronta,assiste,quizFeito,daAula,poe,juntaAula,mesmaAula,eCt:n=>CT.test(n),nomeCt,leCt,maisNovo,dia,partes,resumo,antiga,trilhaDe,fita,fitaGeral,mapa,estado,barra,liga,etapa,progresso,AS,quantas,selo,depois,nomeEt,
   marca:()=>viva?.a&&$('.tri')&&viva.marca(),pinta:()=>$('.tri')&&viva?.pinta(),solta:()=>{viva=null}}};
