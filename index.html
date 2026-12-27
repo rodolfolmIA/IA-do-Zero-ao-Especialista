@@ -5,12 +5,12 @@
 <meta name="claude:search" content="Curso interativo em português do Brasil para usar o Claude no trabalho, do primeiro pedido aos projetos da empresa. São 51 aulas em 8 assuntos e 109 videoaulas, com exercícios, quizzes, certificado e biblioteca de planilhas e documentos. Na Bancada, 18 ferramentas respondem ao caso de cada pessoa: qual modelo e esforço usar, qual Claude abrir, quanto conferir, o que pode colar, que skills instalar. Traz a lista do mês, com as melhores skills, agentes e projetos do GitHub. Cobre Claude Duet, Claude Code, GitHub, Cloudflare, Excel, Word, segurança e finanças. Visual de oficina, painel amarelo. Também: curso de IA, treinamento de Claude.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23ffc825'/%3E%3Cpath d='M22 24h46q10 0 14 18H60v8H22z' fill='%231b1a17'/%3E%3Cpath d='M36 50h16l3 32H33z' fill='%23b8250f'/%3E%3C/svg%3E">
-<meta name="description" content="Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa. Curso independente, em português: 51 aulas em 8 assuntos, 109 vídeos curtos, 18 ferramentas para usar com o seu caso, a lista do mês de skills, agentes e projetos do GitHub, um aplicativo de orçamento da família, 58 planilhas, documentos e códigos para baixar e projeto final.">
+<meta name="description" content="Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa. Curso independente, em português: 51 aulas em 8 assuntos, 109 vídeos curtos, 18 ferramentas para usar com o seu caso, a lista do mês de skills, agentes e projetos do GitHub, um aplicativo de orçamento para celular e computador, 58 planilhas, documentos e códigos para baixar e projeto final.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/">
 <meta property="og:title" content="IA do Zero ao Especialista">
-<meta property="og:description" content="Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa. Curso independente, em português: 51 aulas em 8 assuntos, 109 vídeos curtos, 18 ferramentas para usar com o seu caso, a lista do mês de skills, agentes e projetos do GitHub, um aplicativo de orçamento da família, 58 planilhas, documentos e códigos para baixar e projeto final.">
+<meta property="og:description" content="Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa. Curso independente, em português: 51 aulas em 8 assuntos, 109 vídeos curtos, 18 ferramentas para usar com o seu caso, a lista do mês de skills, agentes e projetos do GitHub, um aplicativo de orçamento para celular e computador, 58 planilhas, documentos e códigos para baixar e projeto final.">
 <meta property="og:image" content="https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/previa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -255,6 +255,33 @@ select{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;max-width:100%
 .h-op{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.h-op button{justify-content:center;min-height:52px;font-weight:700}.h-re{margin-top:22px}.h-se{display:inline-block;font:700 24px/1 "Familjen Grotesk",sans-serif;padding:10px 16px;border:4px solid;border-radius:6px;transform:rotate(-3deg);margin:4px 0 14px;animation:k-bate .3s cubic-bezier(.3,1.6,.5,1)}.h-se.s0{color:var(--ok)}.h-se.s1{color:light-dark(#7a5200,#ffc825)}.h-se.s2{color:var(--ac)}.h-fo{margin-top:10px}
 .h-li{list-style:none;margin:16px 0 0;padding:0}.h-li li{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:4px 24px;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--lin) 45%,transparent)}.h-li span{color:var(--mut)}
 @media(max-width:640px){.h-op{grid-template-columns:minmax(0,1fr)}.h-pa h3{padding:20px 18px 32px}.h-li li{grid-template-columns:minmax(0,1fr)}}
+/* o aplicativo Orçamento da Família dentro do curso (aplicativo.js). As cores são as dele: esmalte de geladeira e papel */
+.apl{--esm:light-dark(#d3e8df,#12302a);--fri:light-dark(#a3c8ba,#33564b);--pap:light-dark(#fff,#0e211c);--tin:light-dark(#10302a,#e9f3ee);--ti2:light-dark(#3a574f,#b5cbc3);background:var(--esm);color:var(--tin)}
+.apl-d{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.apl .bt{background:var(--pap);color:var(--tin);border-color:var(--tin)}.apl .bt:hover{background:var(--fri)}.apl .pri,.apl .pri:hover{background:var(--tin)!important;border-color:var(--tin);color:var(--esm)}.apl .pri:hover{text-decoration:underline}.apl a:not(.bt){color:inherit}.apl .ops{margin-top:18px}
+.apl-c{border-radius:26px;padding:clamp(18px,3vw,38px);margin-top:30px}
+.apl-a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(24px,4vw,52px);align-items:center}.apl-a p{font-size:18px;margin-top:12px}
+.apl-t{display:flex;gap:18px;align-items:center}.apl-t a{flex:none}.apl img{display:block;height:auto}.apl-t img{width:clamp(68px,8vw,104px)}.apl-t h3{font-size:clamp(27px,3.2vw,38px);line-height:1.05}
+.apl-o{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;padding:0;margin:18px 0 0}.apl-o li{display:flex;gap:10px;align-items:center;line-height:1.25;font-size:16px}.apl-o b{display:block}
+.apl-f{position:relative;padding-bottom:4%}.apl-f img{border:solid #10302a;background:#10302a;outline:2px solid light-dark(transparent,var(--fri))}.apl-f .pc{width:90%;border-width:9px;border-radius:14px}.apl-f .ce{position:absolute;right:0;bottom:0;width:25%;border-width:5px;border-radius:18px;box-shadow:0 0 0 4px var(--esm)}
+.apl-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;list-style:none;padding:0;margin:28px 0 0}.apl-l li{border-top:2px solid var(--fri)}.apl-l a{display:flex;gap:12px;align-items:center;min-height:54px;padding:8px 0;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none}.apl-l a:hover{text-decoration:underline}
+.apl-v{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:600;margin-top:16px;max-width:none}.apl-v a{padding:9px 0}
+.apl-n{display:flex;gap:14px;align-items:flex-start;background:light-dark(#10302a,#d3e8df);color:light-dark(#fff,#10302a);border-radius:14px;padding:14px 18px;margin-top:18px;max-width:none;line-height:1.4}.apl-n .apl-d{color:light-dark(#ffc825,#10302a)}
+/* o ícone pendurado entre as aulas */
+.apl-g img{display:block;width:min(100%,104px);height:auto;margin:7px auto 13px;transform-origin:50% 8%;transition:transform .3s}.fer .apl-g a:hover img{transform:rotate(-5deg)}
+@media(min-width:821px){.ass>.lar.com .fer{grid-template-columns:repeat(8,minmax(0,1fr))}@supports(grid-template-rows:subgrid){.ass>.com{grid-row:span 3}}}
+/* a faixa nas aulas e o atalho na barra */
+.apl-x>section{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;align-items:start;padding-block:22px}.apl-x h2{font-size:clamp(22px,2.4vw,27px)}.apl-x h2+p{margin-top:6px}.apl-k{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;margin-top:12px}.apl-k .ops,.apl-k .apl-v{margin:0}.apl-x .apl-n{grid-column:1/-1}.apl-q img{width:clamp(56px,8vw,96px)}
+.apl-b{display:flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;color:inherit;font-weight:600;font-size:16px;text-decoration:none;flex:none}.apl-b:hover{text-decoration:underline}.apl-b img{display:block}
+/* a página #aplicativo */
+.apl-h h1{font-size:clamp(32px,4.4vw,50px)}.apl-s{margin-top:10px}.apl-2{border-radius:16px;padding:18px 22px;margin-top:28px}.apl-2 p{margin-top:6px}
+.apl-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 48px;margin-top:28px}.apl-r>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;scroll-margin-top:16px}.apl-r>div>.apl-d{color:light-dark(#10302a,#7cc4ad);margin-top:-3px}.apl-r ul{padding-left:20px;margin:8px 0 0}.apl-r li{margin:6px 0}.apl-r p{margin-top:8px;font-weight:600}
+.apl-in{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px 48px;align-items:start;margin-top:20px}.apl-op{border:0;padding:0;margin:0}.apl-op legend{font-weight:700;padding:0;margin-bottom:10px}.apl-op label{position:relative;display:block}.apl-op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.apl-p>div{margin-top:22px}.apl-p ol{list-style:none;counter-reset:p;padding:0;margin:10px 0 0;display:grid;gap:12px}.apl-p li{counter-increment:p;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:baseline;max-width:68ch}.apl-p li:before{content:counter(p);font:700 24px/1 "Familjen Grotesk",sans-serif;color:var(--ac)}.apl-p>p{margin-top:16px}
+.apl-e{background:var(--bg);border:2px solid var(--lin);border-radius:14px;padding:18px}.apl-qr svg{display:block;width:100%;max-width:230px;margin:0 auto 12px}.apl-qr+p{margin-top:14px}.apl-u{overflow-wrap:anywhere}.apl-cp{margin-top:12px}
+@media(max-width:1000px){.apl-in{grid-template-columns:minmax(0,1fr)}.apl-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.apl-a,.apl-r{grid-template-columns:minmax(0,1fr)}.apl-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.apl-qr{display:none}.apl-qr+p{margin-top:0}}
+@media(max-width:640px){.apl-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.apl .ops .bt{flex:1 1 100%;justify-content:center}.apl-l a{font-size:15px;gap:9px}.apl-x>section{gap:0 14px;align-items:center}.apl-x>section>div{display:contents}.apl-x>section>div>:not(h2){grid-column:1/-1}.apl-x h2+p{margin-top:12px}.tl1:has(.apl-b){gap:8px}.tl1:has(.apl-b) .mo-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style></head><body>
 <nav class="w"><div><a class="mc" href="#inicio">IA do Zero ao Especialista</a><div class="itm"><a href="#assuntos">Aulas</a><a href="#progresso">Meu progresso</a><a href="#bancada">Bancada</a><a href="#lista">Skills, agentes e projetos</a><a href="#biblioteca">Biblioteca</a><a href="#guia">Qual ferramenta usar</a><a href="#fatos">Preços e limites</a><a href="#desafio">Desafio final</a><a href="#projeto">Projeto final</a></div></div></nav>
 <main id="app"></main>
@@ -269,6 +296,8 @@ select{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;max-width:100%
 <script src="rede.js?v=6539f5c8"></script>
 <script src="orcamento/contas.js?v=4bc4ac19"></script>
 <script src="orcamento/leitor.js?v=ed7f511d"></script>
+<script src="orcamento/ficha.js?v=62d8ce57"></script>
+<script src="aplicativo.js?v=84cc3933"></script>
 <script src="lar.js?v=e7f4c1dc"></script>
 <script src="curso.js?v=6af7e588"></script>
 <script src="duet.js?v=9fa923b3"></script>
@@ -278,20 +307,20 @@ select{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;max-width:100%
 <script src="dicas.js?v=669a15cc"></script>
 <script src="agentes.js?v=1ec38b3a"></script>
 <script src="cloudflare.js?v=c07e7917"></script>
-<script src="familia.js?v=597ffe18"></script>
+<script src="familia.js?v=8522a8d5"></script>
 <script src="casa.js?v=f4106190"></script>
-<script src="bonus.js?v=b7122e31"></script>
+<script src="bonus.js?v=d36a9e8e"></script>
 <script src="planilhas.js?v=b8f5cbb5"></script>
 <script src="docs.js?v=e6eeec85"></script>
 <script src="videos.js?v=e0acc7e6"></script>
 <script src="extras.js?v=4e75014a"></script>
 <script src="labs.js?v=a37ce551"></script>
 <script src="labs-casa.js?v=52c65212"></script>
-<script src="paginas.js?v=9d1873e0"></script>
+<script src="paginas.js?v=471b3d31"></script>
 <script src="config.js"></script>
-<script src="trilha.js?v=5e33c280"></script>
+<script src="trilha.js?v=1b9b430b"></script>
 <script src="lista.js?v=eebb8782"></script>
-<script src="bancada.js?v=bc77701c"></script>
+<script src="bancada.js?v=0f662c76"></script>
 <script src="convites.js?v=6bd6369b"></script>
 <script src="acesso.js?v=0a7d62d2"></script>
 <script>
@@ -430,13 +459,14 @@ const X=EXTRAS({C,D:window.DOCS,X:window.PLANILHAS,P,$,$$,E,salva,copia,faixa,ap
 const G=PAGINAS({C,P,$,$$,E,T,X,A,salva,copia,faixa,app,ico});
 const K=LISTA({$,$$,E,X,copia,app,ico,zipa:l=>B._t.zipa(l)});
 const B=BANCADA({C,$,$$,E,X,copia,app,ico,K});
+const AP=APLICATIVO({C,$,$$,E,X,copia,app});
 const cartao=a=>`<li><a href="#aula-${a.id}">${ico(a.icone)}${T.selo(a)}<span>${E(a.nome)}<small>${P[a.id]!=null?`✓ ${P[a.id]} de ${a.quiz.length} no quiz`:T.pronta(a)?'✓ Assistida':T.conta(a)?`${T.conta(a)} de ${T.passos(a).length} etapas`:a.min+' min'}</small></span></a></li>`;
 const trilha=()=>C.trilhas[P._t]?.[2].map(id=>C.aulas.find(a=>a.id===id))||C.aulas;
 // aula do botão "Continuar": a primeira por fazer do perfil escolhido ou, com ele completo, do curso
 const proxima=()=>trilha().find(a=>!T.pronta(a))||C.aulas.find(a=>!T.pronta(a));
 function inicio(){const R=T.resumo(),n=R.etapas,t=C.aulas.length,px=proxima(),r=revisar().length,q=G.exige(),pe=q.find(x=>!x[0]),depois=pe?[pe[3].replace('#progresso','#assuntos'),{'#desafio':'Fazer o desafio final','#projeto':'Fazer o projeto final'}[pe[3]]||'Escolher uma aula']:['#certificado','Ver o certificado'];
   app.innerHTML=`<div class="painel w"><section><div class="boas" style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;margin-bottom:34px"><div class="topo" style="margin:0!important"><div><h1>${E(M.curso)}</h1><p>${E(M.subtitulo)}</p><p><b>${t} aulas em ${T.AS.length} assuntos, com vídeo, prática e projeto final.</b></p></div><a class="pg" href="#progresso"><b>${R.aulas} de ${t} aulas concluídas, ${R.pct}% do curso</b>${T.fitaGeral()}</a><div class="fim" style="margin:0;background:none;box-shadow:none"><a class="bt pri" href="${px?'#aula-'+px.id:depois[0]}">${px?(n?'Continuar: ':'Começar: ')+E(px.nome):depois[1]}</a>${r?`<a class="bt" style="color:#1b1a17;background:#fff" href="#revisar">Revisar ${r} ${r>1?'erros':'erro'}</a>`:''}</div></div><div id="bv"></div></div>
-  <div class="ass" id="assuntos">${T.AS.map(x=>`<section id="assunto-${x.id}"${x.aulas.length>6?' class="lar"':x.aulas.length>4?' class="int"':''} style="--n:${x.aulas.length}"><div class="as-c"><h2>${E(x.nome)}</h2><p>${E(x.frase)}</p><p><b>${T.quantas(x)}</b></p></div><ol class="fer">${x.aulas.map(cartao).join('')}</ol></section>`).join('')}<section style="--n:4"><div class="as-c"><h2>Para fechar</h2><p>Teste o que ficou, resolva uma tarefa sua e leve os arquivos prontos.</p></div><ol class="fer"><li><a href="#desafio">${ico('alvo')}<span>Desafio final<small>${P._d!=null?`Recorde: ${P._d} de ${P._dn||14}`:C.desafio.length+' situações'}</small></span></a></li><li><a href="#projeto">${ico('morsa')}<span>Projeto final<small>${E(G.estado())}</small></span></a></li><li><a href="#certificado">${ico('placa')}<span>Certificado<small>${q.filter(x=>x[0]).length} de ${q.length} partes</small></span></a></li><li><a href="#biblioteca">${ico('livro')}<span>Biblioteca<small>${Object.keys(DOCS).length} arquivos</small></span></a></li></ol></section></div></section></div>
+  <div class="ass" id="assuntos">${T.AS.map(x=>`<section id="assunto-${x.id}"${x.id===AP.ASSUNTO?' class="lar com"':x.aulas.length>6?' class="lar"':x.aulas.length>4?' class="int"':''} style="--n:${x.aulas.length}"><div class="as-c"><h2>${E(x.nome)}</h2><p>${E(x.frase)}</p><p><b>${T.quantas(x)}</b></p></div><ol class="fer">${x.id===AP.ASSUNTO?AP.gancho():''}${x.aulas.map(cartao).join('')}</ol>${x.id===AP.ASSUNTO?AP.cartaz():''}</section>`).join('')}<section style="--n:4"><div class="as-c"><h2>Para fechar</h2><p>Teste o que ficou, resolva uma tarefa sua e leve os arquivos prontos.</p></div><ol class="fer"><li><a href="#desafio">${ico('alvo')}<span>Desafio final<small>${P._d!=null?`Recorde: ${P._d} de ${P._dn||14}`:C.desafio.length+' situações'}</small></span></a></li><li><a href="#projeto">${ico('morsa')}<span>Projeto final<small>${E(G.estado())}</small></span></a></li><li><a href="#certificado">${ico('placa')}<span>Certificado<small>${q.filter(x=>x[0]).length} de ${q.length} partes</small></span></a></li><li><a href="#biblioteca">${ico('livro')}<span>Biblioteca<small>${Object.keys(DOCS).length} arquivos</small></span></a></li></ol></section></div></section></div>
   ${B.casa()}
   <div class="w"><section><h2>Prefere um atalho?</h2><p style="margin-top:8px">Escolha o perfil que mais parece com você e veja por quais aulas começar. O botão “Continuar” passa a seguir essa ordem.</p><div class="ops" id="tp" style="margin-top:18px">${C.trilhas.map((x,i)=>`<button data-i="${i}">${E(x[0])}</button>`).join('')}</div><div id="tr" role="status"></div></section></div>
   <div class="sup w"><section><h2>Como estudar</h2><div class="pt"><div><h3>Uma aula por dia</h3><p>De ${Math.min(...C.aulas.map(a=>a.min))} a ${Math.max(...C.aulas.map(a=>a.min))} minutos: dois vídeos curtos, um laboratório, um exercício e cinco perguntas.</p></div><div><h3>Tente antes de olhar</h3><p>Todo exercício tem gabarito e critérios. Escreva a sua resposta primeiro: é ali que o aprendizado acontece.</p></div><div><h3>Não programa?</h3><p>Quase todo o código está em “Sistemas e programação”. Pule esse assunto, ou faça só GitHub, Cloudflare, Microsoft, Google e apps, que não pedem código escrito por você.</p></div><div><h3>Volte aos erros</h3><p>O que você errar fica guardado para revisar depois. ${A.ligado?'O progresso fica na sua conta: entre com o mesmo e-mail em outro aparelho e continue.':'O progresso existe só neste navegador: quem receber o link começa do zero.'}</p></div></div></section></div>
@@ -459,7 +489,8 @@ function aula(a){const TA=T.trilhaDe(a),px=T.depois(a),tit=(k,s)=>E(V[a.id+k]?.t
   ...(nd?[['s6',nd>1?'Documentos':'Documento',`<h2>${nd>1?'Documentos para adaptar':'Um documento para adaptar'}</h2><p style="margin-top:8px">Abra, veja como foi feito e leve para o seu trabalho.</p><div id="docs" style="margin-top:14px"></div>`]]:[]),
   ['s7','Exercício',`<h2>${E(a.ex.t)}</h2><div id="exr"></div>`],['s4','Quiz','<h2>Quiz</h2><div id="quiz"></div>']];
   app.innerHTML=`<div class="cab w"><section style="display:grid;grid-template-columns:minmax(0,1fr) clamp(76px,16vw,170px);gap:20px;align-items:center"><div style="display:block"><p style="margin:0;font-size:16px"><b>${E(TA.nome)}: aula ${TA.aulas.indexOf(a)+1} de ${TA.aulas.length}, ${a.min} minutos</b>${T.selo(a)}</p><h1>${E(a.nome)}</h1><p>${E(a.resumo)}</p><ul class="obj">${a.objetivos.map(o=>`<li>${E(o)}</li>`).join('')}</ul></div>${ico(a.icone)}<div style="grid-column:1/-1;display:block"><div class="vst"></div><p class="vsn" role="status"></p>${B.atalho(a)}</div></section></div>
-  ${T.barra(a)}
+  ${AP.faixa(a)}
+  ${T.barra(a,AP.atalho(a))}
   ${S.map(x=>`<div class="${cor()}" id="${x[0]}"><section>${x[2]}${x[0]==='s4'?'':et(x[0])}</section></div>`).join('')}
   <div class="cab w" id="s5"><section><div style="display:block"><h2>Agora com o Claude de verdade</h2><p>${E(a.pratica)}</p>${et('s5')}</div></section></div>
   <div class="w"><section><div class="vst"></div><p id="falta" role="status"></p><h2>Direto da fonte</h2><p style="margin-top:8px">Páginas usadas para conferir esta aula${a.fonte.filter(f=>/\.br(\/|$)|\/pt-br\/|hl=pt/i.test(f[1])).length*2>a.fonte.length?'':', quase todas em inglês'}. Regras e preços mudam: confirme antes de decidir.</p><ul class="lk">${a.fonte.map(f=>`<li><a href="${E(f[1])}">${E(f[0])}</a></li>`).join('')}</ul><div class="fim">${px?`<a class="bt pri" href="#aula-${px.a.id}">${px.como}: ${E(px.a.nome)}</a>`:'<a class="bt pri" href="#desafio">Fazer o desafio final</a>'}<a class="bt" href="#assuntos">Ver todos os assuntos</a></div></section></div>`;
@@ -482,7 +513,7 @@ const meu=()=>{T.progresso(A.conta(),G.exige(),meu);const s=$('#sair');if(s)s.on
 function rota(fica){const y=scrollY;T.solta();$$('video').forEach(v=>v.pause());let alvo;const h=location.hash.slice(1),a=C.aulas.find(x=>'aula-'+x.id===h);
   const cv=A.ligado&&/^(convite|pedido)=(.+)$/.exec(h);if(cv){A.carta(cv[1],cv[2],ico);scrollTo(0,0);return}
   if(A.trancado()&&h!=='privacidade'&&h!=='sobre'){A.porta(ico);scrollTo(0,0);return}
-  a?aula(a):h==='progresso'?meu():h==='admin'?A.admin():h==='convidar'&&A.ligado?A.convidar():h==='guia'?guia():h==='oficial'?oficial():h==='desafio'?desafio():h==='revisar'?revisao():h==='glossario'?X.glossario():h==='fatos'||h.startsWith('fato-')?G.fatos():h==='projeto'?G.projeto():h==='certificado'?G.certificado():h==='privacidade'?G.privacidade():h==='sobre'?G.sobre():h==='biblioteca'||h.startsWith('doc-')?X.biblioteca(h.slice(4)):h==='bancada'?B.painel():h.startsWith('bancada-')?B.pagina(h.slice(8)):/^lista(-|$)/.test(h)?alvo=K.pagina(h):inicio();
+  a?aula(a):h==='progresso'?meu():h==='admin'?A.admin():h==='convidar'&&A.ligado?A.convidar():h==='guia'?guia():h==='oficial'?oficial():h==='desafio'?desafio():h==='revisar'?revisao():h==='glossario'?X.glossario():h==='fatos'||h.startsWith('fato-')?G.fatos():h==='projeto'?G.projeto():h==='certificado'?G.certificado():h==='privacidade'?G.privacidade():h==='sobre'?G.sobre():h==='biblioteca'||h.startsWith('doc-')?X.biblioteca(h.slice(4)):h==='bancada'?B.painel():h.startsWith('bancada-')?B.pagina(h.slice(8)):/^lista(-|$)/.test(h)?alvo=K.pagina(h):/^aplicativo(-|$)/.test(h)?alvo=AP.pagina(h):inicio();
   scrollTo(0,fica===true?y:0);alvo?.scrollIntoView();const ir=h==='bonus'?'assuntos':h;if(ir==='assuntos'||/^(doc|assunto|fato)-/.test(ir))$('#'+CSS.escape(ir))?.scrollIntoView()}
 A.inicia(T,rota);addEventListener('hashchange',rota);rota();A.abre();
 // saiu uma versão nova com a página aberta no claude.ai: o que está nas ferramentas continua lá

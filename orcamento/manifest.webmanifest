@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Orçamento da Família",
   "short_name": "Orçamento",
-  "description": "Fale o gasto, fotografe a nota, traga o extrato em PDF e saia das dívidas com um plano. Os dados ficam no seu celular.",
+  "description": "Fale o gasto, fotografe a nota, traga o extrato em PDF e saia das dívidas com um plano. Os dados não são monitorados: ficam no seu aparelho.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",

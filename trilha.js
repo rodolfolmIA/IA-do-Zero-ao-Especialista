@@ -47,7 +47,8 @@ const quantas=(T,p=P)=>`${T.aulas.filter(a=>pronta(a,p)).length} de ${T.aulas.le
 
 /* ---------- barra fixa da aula ---------- */
 let viva=null; // barra da aula aberta
-const barra=a=>{const T=trilhaDe(a);return`<div class="tri w"><div><div class="tl1"><p><b class="agora"></b> <span class="cta" role="status"></span></p><button class="ab-t" aria-expanded="false" aria-controls="tpn"><span class="so">${E(T.nome)}:</span><span class="mo-t">Assunto:</span> aula ${T.aulas.indexOf(a)+1} de ${T.aulas.length}</button></div>
+// mais: um atalho que o assunto da aula queira ter sempre à vista
+const barra=(a,mais='')=>{const T=trilhaDe(a);return`<div class="tri w"><div><div class="tl1"><p><b class="agora"></b> <span class="cta" role="status"></span></p>${mais}<button class="ab-t" aria-expanded="false" aria-controls="tpn"><span class="so">${E(T.nome)}:</span><span class="mo-t">Assunto:</span> aula ${T.aulas.indexOf(a)+1} de ${T.aulas.length}</button></div>
   <div class="est" role="group" aria-label="Etapas desta aula">${passos(a).map(k=>`<button data-s="${k}"><i></i><span></span></button>`).join('')}</div><div class="tpn" id="tpn" hidden></div></div></div>`};
 // recomeca: volta o quiz da página para a primeira pergunta
 function liga(a,recomeca){const T=trilhaDe(a),bs=$$('.est button'),bt=$('.ab-t'),pn=$('#tpn'),ps=passos(a);let k=-1;

@@ -49,7 +49,7 @@ const cop=[['palco.html','palco.txt'],['voz.py','voz.txt'],['planilhas.py','plan
 // imagem de prévia do link, e quem aponta para ela
 const pv=[],sp=S.previa||{};if(!b.tem('previa.png'))pv.push('previa.png não existe');else{if(sp.fonte!==require('./previa.js').fonte())pv.push('o nome, a frase ou um desenho mudou depois que previa.png foi feita');if(sp.saida!==b.arquivo('previa.png'))pv.push('previa.png não é a que o programa fez')}
 erro('Imagem de prévia do link',pv,['Dentro de kit/: node previa.js']);ok('Imagem de prévia do link em dia',pv);
-// telas do aplicativo da família, na aula "O app da família no celular"
+// telas do aplicativo da família: na aula dele, no cartaz do assunto e na página #aplicativo
 const tl=[],st=S.telas||{},TL=require('./telas.js');if(st.fonte!==TL.fonte())tl.push('o aplicativo mudou depois que as telas foram fotografadas');if(st.saida!==TL.saida())tl.push('as imagens em orcamento/telas não são as que o programa fez');
 erro('Telas do aplicativo da família',tl,['Dentro de kit/: node telas.js']);ok('Telas do aplicativo da família em dia',tl);
 // 4. nomes antigos e empresas reais, em todo arquivo de texto
@@ -100,8 +100,8 @@ const cad=FATOS.motores.flatMap(m=>[[FATOS.fichas[m.k],`fichas: ${m.k}, com a ve
  for(const x of LB){const y=RG.entende(x[0]),t=y.tipo&&RG.tipo(y.tipo),d=t&&RG.decide(t,y.aj);if(!d||d.i<x[1][0]||d.i>x[1][1]||d.e<x[2][0]||d.e>x[2][1])me.push(`laboratório: a ferramenta discorda do gabarito em “${x[0]}”`)}
  const V=R['modelos-teoria'].c;falta('vídeo modelos-teoria',fora(JSON.stringify(V),[...NM,...NV]));for(const l of V.flatMap(x=>x.k==='tabela'?x.d[1]:[])){const m=FATOS.motores.find(m=>m.nome===l[0]);if(m&&l[1]!==NV[m.padrao])me.push(`vídeo modelos-teoria: diz que o ${m.nome} começa no ${l[1]}, e fatos.js diz ${NV[m.padrao]}`)}
  for(const l of R['modelos-tarefas'].c.flatMap(x=>x.k==='tabela'?x.d[1]:[])){const y=RG.entende(l[0]),t=y.tipo&&RG.tipo(y.tipo),d=t&&RG.decide(t,y.aj),r=d&&`${RG.nome(d.m)}, ${NV[d.e]}`;if(r!==l[1])me.push(`vídeo modelos-tarefas: “${l[0]}” diz ${l[1]}, e a ferramenta indica ${r||'nada'}`)}
- for(const n of['regras.teste.js','regras-mais.teste.js','rede.teste.js','orcamento.teste.js','casa.teste.js','ponte.teste.js']){let t;try{t=require('./'+n)}catch(x){me.push(`${n}: parou no meio (${x.message})`);continue}t.ruim.slice(0,8).forEach(x=>me.push(`${n}: ${x}`))}}
-erro('Modelos, esforço e ferramentas',me,['Os modelos e os níveis moram em fatos.js (motores e niveis). As tarefas, o mapa e as perguntas, em regras.js.','A aula fica em curso.js, id "modelos". Depois de mudar: node regras.teste.js, node regras-mais.teste.js e node rede.teste.js. O dinheiro da família: node orcamento.teste.js, node casa.teste.js e node ponte.teste.js']);
+ for(const n of['regras.teste.js','regras-mais.teste.js','rede.teste.js','orcamento.teste.js','casa.teste.js','ponte.teste.js','ficha.teste.js']){let t;try{t=require('./'+n)}catch(x){me.push(`${n}: parou no meio (${x.message})`);continue}t.ruim.slice(0,8).forEach(x=>me.push(`${n}: ${x}`))}}
+erro('Modelos, esforço e ferramentas',me,['Os modelos e os níveis moram em fatos.js (motores e niveis). As tarefas, o mapa e as perguntas, em regras.js.','A aula fica em curso.js, id "modelos". Depois de mudar: node regras.teste.js, node regras-mais.teste.js e node rede.teste.js. O dinheiro da família: node orcamento.teste.js, node casa.teste.js e node ponte.teste.js. O que o curso diz do aplicativo, o aviso e a LGPD: orcamento/ficha.js e node ficha.teste.js']);
 ok(`${NM.length} modelos e ${NV.length} níveis de esforço em toda a aula, nos vídeos e na ferramenta. ${RM.FERRAS.length+1} ferramentas com as regras testadas`,me);
 // 8b. lista do mês: as regras da lista, da equipe e das duas ferramentas. O radar (radar.js) olha as fontes na internet; aqui só se olha o que está no curso
 const lm=[],nomes1=C.aulas.map(a=>a.nome);{let t;try{t=require('./vitrine.teste.js');t.ruim.slice(0,20).forEach(x=>lm.push(x))}catch(x){lm.push(`vitrine.teste.js: parou no meio (${x.message})`)}
@@ -111,7 +111,9 @@ const lm=[],nomes1=C.aulas.map(a=>a.nome);{let t;try{t=require('./vitrine.teste.
 erro('Lista do mês',lm,['As skills e os agentes moram em vitrine.js, os projetos em projetos.js e a equipe em equipe.js. Depois de mudar: node vitrine.teste.js']);ok(`Lista do mês com ${VT.itens.length} itens, revista em ${VT.visto}, e equipe da casa com as regras testadas`,lm);
 if(VT.vencida())avisos.push(`lista do mês: revista há ${VT.idade(VT.visto)} dias. Rode node radar.js e siga “A lista do mês”, em LEIA.txt`);
 // 9. fatos com data
-FATOS.grupos.forEach(g=>{const n=FATOS.idade(g.visto);if(n>FATOS.validade)avisos.push(`${g.id}: conferido há ${n} dias. Fonte: ${g.fonte[0][1]}`)});if(!avisos.length)bom.push(`Preços, planos e prazos conferidos há menos de ${FATOS.validade} dias (o mais antigo é de ${FATOS.visto})`);
+FATOS.grupos.forEach(g=>{const n=FATOS.idade(g.visto);if(n>FATOS.validade)avisos.push(`${g.id}: conferido há ${n} dias. Fonte: ${g.fonte[0][1]}`)});
+// os botões de instalar mudam de nome: a ficha do aplicativo também tem data
+{const FA=require('../orcamento/ficha.js'),n=FATOS.idade(FA.visto);if(n>FATOS.validade)avisos.push(`aplicativo da família: passos de instalar e LGPD conferidos há ${n} dias. Fontes e data (visto) em orcamento/ficha.js`)}if(!avisos.length)bom.push(`Preços, planos e prazos conferidos há menos de ${FATOS.validade} dias (o mais antigo é de ${FATOS.visto})`);
 
 const gh=process.env.GITHUB_ACTIONS;console.log(`${MARCA.curso}: conferência de ${b.hoje()}\n`);bom.forEach(t=>console.log('  em dia    '+t));
 erros.forEach(([t,l,f])=>{console.log(`\n  REFAZER   ${t} (${l.length})`);l.slice(0,90).forEach(i=>console.log('     '+i));(f||[]).forEach(i=>console.log('     > '+i));if(gh)console.log(`::error::${t}: ${l.length}`)});

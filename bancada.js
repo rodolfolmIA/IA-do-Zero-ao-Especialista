@@ -212,13 +212,13 @@ const nivel=e=>`<span class="p-e"><i style="--e:${e+1}" aria-hidden="true"></i>$
 const PECAS={
 'lista-skills':()=>K.bloco('skills'),'lista-agentes':()=>K.bloco('agentes'),'lista-projetos':()=>K.bloco('projetos'),licencas:()=>K.licencas(),equipe:()=>K.equipe(),
 // telas de verdade do aplicativo da família, tiradas por kit/telas.js com os dados inventados do exemplo
-'app-telas':()=>p2('Três telas do aplicativo','Abra o exemplo no celular e encontre cada uma. Tudo o que aparece nele foi inventado: pode mexer à vontade.')
+'app-telas':()=>p2('Três telas do aplicativo','Abra o exemplo no celular ou no computador e encontre cada uma. Tudo o que aparece nele foi inventado: pode mexer à vontade.')
   +`<div class="f-tl" tabindex="0" role="group" aria-label="Três telas do aplicativo, lado a lado">${[['inicio','Início','Quanto ainda dá para gastar, e quanto isso é por dia.','Tela de início do aplicativo: quanto ainda dá para gastar no mês, o valor por dia e o que vence nos próximos dias.'],
     ['conferir','Conferir','A foto fica ao lado do que foi lido. Nada entra sem o seu toque.','Tela de conferência: a foto do cupom, o valor lido, a data, o lugar e a categoria, com o botão de guardar.'],
     ['dividas','Dívidas','Em que mês cada uma acaba, e quanto de juro a fila evita.','Tela das dívidas: a fila, o mês em que cada dívida acaba e os juros até o fim.']]
     .map(([a,t,x,alt])=>`<figure><img src="orcamento/telas/${a}.webp" width="390" height="780" loading="lazy" alt="${alt}"><figcaption><b>${t}</b>${x}</figcaption></figure>`).join('')}</div>
   <div class="ops"><a class="bt pri" href="${APP}?demo=1" target="_blank" rel="noopener">Abrir o exemplo</a><a class="bt" href="${APP}" target="_blank" rel="noopener">Começar com a minha casa</a></div>
-  <p class="nota">O aplicativo abre sem cadastro, em outra aba. O que você anotar fica só no seu celular.</p>`,
+  <p class="nota">O aplicativo abre em outra aba. ${window.FICHA.aviso.join(' ')}</p>`,
 perguntas:()=>p2('Quatro perguntas que decidem','O caminho, o tamanho e a repetição escolhem o modelo. O risco do erro escolhe o esforço. A ferramenta do laboratório faz estas mesmas perguntas.')
   +X.tab(['Pergunta','Pede o mais leve','No meio','Pede mais'],R.DECIDE),
 niveis:()=>{const g=GR('esforco');return p2(g.t,'O nome muda conforme o lugar: Baixo, no aplicativo, é <code>low</code> na API e no Claude Code.')

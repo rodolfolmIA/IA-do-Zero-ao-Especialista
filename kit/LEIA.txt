@@ -23,7 +23,7 @@ O selo dos vídeos
   O palco.html entra em todos: mudou uma linha dele, os 109 vídeos ficam para refazer.
   Não dá para gravar agora? node conferir.js --marcar "motivo" põe um aviso na página, embaixo de cada
   vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
-  A imagem de prévia do link, previa.png, e as três telas do aplicativo da família também têm selo.
+  A imagem de prévia do link, previa.png, e as quatro telas do aplicativo da família também têm selo.
   Documentos do Word e o certificado são montados na hora, com o texto atual. Não têm como ficar para trás.
 
 A lista do mês: skills, conjuntos, agentes, times e projetos do GitHub
@@ -94,18 +94,25 @@ Gravar vídeos
 O aplicativo da família
   Mora em ../orcamento/ e abre sozinho, no endereço do site com /orcamento/ no fim. Com ?demo=1, abre a Família Moreira.
   Não passa pela entrada por e-mail do curso, para funcionar na tela inicial do celular.
+    ficha.js                          o que ele faz, como instalar, o que acontece com os dados e a LGPD. Mude os textos aqui
     contas.js, leitor.js, agenda.js   dinheiro, leitura e datas, sem tela. É o que os testes conferem
     app.js, entrada.js, dividas.js, mais.js, olho.js, guarda.js, ponte.js, inicio.js, app.css   as telas
     sw.js                             faz abrir sem internet. A lista ARQ diz o que ele guarda: arquivo novo entra nela
     ponte/                            o código opcional que mora na planilha da família, e o guia de seis passos
     vendor/                           bibliotecas de outras pessoas, com as licenças em LICENCAS.txt. Não se edita
-    telas/                            as três imagens da aula. Geradas, não se editam
+    telas/                            as quatro imagens, do celular e do computador. Geradas, não se editam
   As aulas "Orçamento da família" e "Sair das dívidas" e a ferramenta "Plano para sair das dívidas" usam o mesmo
   contas.js. Mudou uma conta? Rode node orcamento.teste.js e node casa.teste.js: eles comparam aulas, planilhas e motor.
   Mudou a ponte? Rode node ponte.teste.js: ele executa o código dela em um Google de mentira. Depois, prove em uma conta
   de teste, porque a simulação não prova tudo.
   Em sw.js, a linha "const V=" muda a cada publicação: é ela que avisa os celulares de que há versão nova.
-  O endereço do aplicativo está escrito em ../marca.js, ../lar.js, ../bancada.js, ../familia.js e ../orcamento/ponte/Codigo.gs.
+  O endereço do aplicativo está escrito em ../marca.js, ../lar.js, ../bancada.js, ../familia.js, ../orcamento/ficha.js e
+  ../orcamento/ponte/Codigo.gs.
+  Dentro do curso, quem mostra o aplicativo é ../aplicativo.js: o ícone e o cartaz do assunto "Claude em casa", a faixa das
+  aulas dele e a página #aplicativo. Aula nova no assunto precisa de uma frase em NAS_AULAS. Tela nova no aplicativo precisa
+  de um recurso em ficha.js. Onde o aplicativo aparece, o aviso aparece junto: dados não monitorados e LGPD respeitada.
+  node ficha.teste.js confere tudo isso, lê o QR Code e olha no código se a promessa continua verdadeira.
+  Os passos de instalar têm data, em "visto". Passou de um mês? Abra as páginas de "fontes" e confira o nome dos botões.
   Nada sai do aparelho por conta própria. Antes de juntar qualquer recurso que envie um dado, mude a página de
   privacidade e peça o "sim" da pessoa na tela.
 
@@ -118,6 +125,7 @@ Arquivos do kit
   planilhas.py    dados e fórmulas das planilhas
   previa.js       imagem de prévia do link
   telas.js        fotos do aplicativo da família
+  ficha.teste.js  confere o que o curso diz do aplicativo, o aviso de dados, a LGPD e o QR Code
   conferir.js     conferidor
   radar.js        visita as fontes da lista do mês e diz o que mudou
   radar.json      a foto das fontes no dia da última revisão. Gerada, não se edita
