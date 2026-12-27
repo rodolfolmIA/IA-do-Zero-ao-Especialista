@@ -1,6 +1,6 @@
 // FICHA: o que o aplicativo faz, como instalar e o que acontece com os dados. Estes textos moram só aqui.
-// O aplicativo lê daqui a primeira tela, Instalar e Dados e privacidade. O curso lê daqui o cartaz do assunto "Claude em casa",
-// a faixa das aulas dele, a página #aplicativo e a de privacidade.
+// O aplicativo lê daqui a primeira tela, Instalar e Dados e privacidade. O curso lê daqui a linha do aviso
+// no assunto "Claude em casa", o cartaz e a faixa das aulas dele, a página #aplicativo e a de privacidade.
 // Regra do curso: onde o aplicativo aparece, o aviso aparece junto (dados não monitorados e LGPD).
 // kit/ficha.teste.js confere o aviso, se cada tela tem o seu recurso e se a promessa continua verdadeira no código.
 (raiz=>{

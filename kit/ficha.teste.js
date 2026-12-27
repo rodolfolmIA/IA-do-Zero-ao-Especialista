@@ -34,7 +34,7 @@ ok(new Set(cobertas).size===cobertas.length,'ficha.js: tela em dois recursos');
 const ids=F.recursos.map(r=>r.id);
 for(const r of F.recursos){ok(telas.has(r.ver[1])&&!NAODEMO.test(r.ver[1]),`ficha.js, ${r.id}: o link do exemplo abre #${r.ver[1]}, e essa tela não abre no exemplo`);ok(F.desenhos[r.ic]&&r.l.length>=3,`ficha.js, ${r.id}: falta desenho ou recurso`)}
 for(const[d,t,r]of F.destaques)ok(F.desenhos[d]&&ids.includes(r),`ficha.js, “${t}”: desenho ou recurso que não existe`);
-ok(F.destaques.length===12,'ficha.js: o cartaz tem 12 chamadas');
+ok(F.destaques.length===12,'ficha.js: o cartaz da aula tem 12 chamadas');
 for(const i of ids)ok(F.destaques.some(x=>x[2]===i),`ficha.js: o recurso ${i} não aparece no cartaz`);
 
 /* ---------- instalar: os quatro aparelhos, celular e computador ---------- */
@@ -63,16 +63,28 @@ for(const l of Object.values(F.fontes))for(const[t,u]of l)ok(t&&/^https:\/\/(sup
   for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','familia','casa','bonus'])new Function('window',b.le(f+'.js'))(globalThis);
   const C=globalThis.CURSO,casa=C.assuntos.find(x=>x.id==='casa').aulas;C.assuntos.forEach(s=>s.aulas.forEach(i=>{const a=C.aulas.find(x=>x.id===i);if(a)a.assunto=s.id}));
   globalThis.FICHA=F;globalThis.MARCA=MARCA;require('../aplicativo.js');
-  const app={innerHTML:''},no=()=>({innerHTML:'',style:{}}),AP=globalThis.APLICATIVO({C,app,$:no,$$:()=>[],E:s=>String(s),X:{tab:(c,l)=>JSON.stringify([c,l])},copia(){}});Object.assign(globalThis,antes);
+  const vistos=[],DOIS=['app-familia-instalar','app-familia-usar'];globalThis.VIDEOS=Object.fromEntries(DOIS.map(id=>[id,{dur:1}]));
+  const app={innerHTML:''},no=()=>({innerHTML:'',style:{}}),AP=globalThis.APLICATIVO({C,app,$:no,$$:()=>[],E:s=>String(s),X:{tab:(c,l)=>JSON.stringify([c,l])},copia(){},tv:(h,id)=>vistos.push(id),tempo:s=>s+' s'});Object.assign(globalThis,antes);
   const tem=(s,o)=>{ok(s.includes(a1)&&s.includes(a2),`${o}: falta o aviso de que os dados não são monitorados e a LGPD é respeitada`);ok(s.includes(`href="${MARCA.aplicativo}"`),`${o}: falta o link do aplicativo`);ok(/celular/.test(s)&&/computador/.test(s),`${o}: falta dizer que instala no celular e no computador`);ok(s.includes('orcamento/icones/icone.svg'),`${o}: falta o ícone`)};
-  tem(AP.cartaz(),'cartaz do assunto');ok(AP.gancho().includes(MARCA.aplicativo)&&AP.gancho().includes('icone.svg'),'ícone do assunto: falta o desenho ou o link');
+  ok(AP.gancho().includes(MARCA.aplicativo)&&AP.gancho().includes('icone.svg'),'ícone do assunto: falta o desenho ou o link');
+  // embaixo dos ícones fica só a linha do aviso. Ela começa pelo aplicativo, porque o progresso nas aulas quem administra o curso vê
+  ok(/<span>Sobre o aplicativo: os seus dados não são monitorados\. /.test(AP.linha())&&AP.linha().includes(a2),'linha do assunto: falta o aviso de que os dados do aplicativo não são monitorados e a LGPD é respeitada');
+  // o cartaz inteiro mora na aula do aplicativo: as 12 chamadas, os dois vídeos e as duas páginas de que o texto da aula fala
+  const aula=C.aulas.find(x=>x.id===AP.AULA),cartaz=AP.faixa(aula);
+  for(const[,t,r]of F.destaques)ok(cartaz.includes(`href="#aplicativo-${r}"`)&&cartaz.includes(t),`cartaz da aula: falta “${t}”`);
+  DOIS.forEach((id,j)=>ok(aula.videos?.[j]?.[0]===id&&cartaz.includes(`data-vd="${j}"`)&&cartaz.includes(`v/${id}.jpg`),`cartaz da aula: falta o vídeo ${id}`));
+  for(const x of['Todos os recursos','Como instalar'])ok(cartaz.includes(`>${x}</a>`),`cartaz da aula: o texto da aula cita “${x}”, e o link sumiu`);
   ok(JSON.stringify(Object.keys(AP.NAS_AULAS).sort())===JSON.stringify([...casa].sort()),'aplicativo.js, NAS_AULAS: uma frase para cada aula de “Claude em casa”, sem sobra');
   for(const i of casa){const a=C.aulas.find(x=>x.id===i),t=AP.NAS_AULAS[i];tem(AP.faixa(a),`aula “${a.nome}”`);ok(AP.atalho(a).includes(MARCA.aplicativo),`aula “${a.nome}”: falta o atalho na barra`);ok(t&&/[.]$/.test(t[0])&&telas.has(t[1])&&!NAODEMO.test(t[1]),`aula “${a.nome}”: frase sem ponto final ou tela que não abre no exemplo`)}
   for(const a of C.aulas.filter(x=>!casa.includes(x.id)))ok(!AP.faixa(a)&&!AP.atalho(a),`aula “${a.nome}”: a faixa do aplicativo é só de “Claude em casa”`);
-  AP.pagina('aplicativo');tem(app.innerHTML,'página #aplicativo');for(const r of F.recursos){ok(app.innerHTML.includes(`id="aplicativo-${r.id}"`),`página #aplicativo: falta ${r.id}`);for(const x of r.l)ok(app.innerHTML.includes(x),`página #aplicativo: falta “${x}”`)}
-  const ix=b.le('index.html');for(const[t,o]of[['AP.cartaz()','o cartaz'],['AP.gancho()','o ícone'],['AP.faixa(a)','a faixa das aulas'],['AP.atalho(a)','o atalho na barra'],['AP.pagina(h)','a página #aplicativo']])ok(ix.includes(t),`index.html: não usa ${o}`);
+  AP.pagina('aplicativo');tem(app.innerHTML,'página #aplicativo');ok(''+[...vistos].sort()===''+DOIS,'página #aplicativo: faltam os dois vídeos');for(const r of F.recursos){ok(app.innerHTML.includes(`id="aplicativo-${r.id}"`),`página #aplicativo: falta ${r.id}`);for(const x of r.l)ok(app.innerHTML.includes(x),`página #aplicativo: falta “${x}”`)}
+  const ix=b.le('index.html');for(const[t,o]of[["cartao).join('')}${x.id===AP.ASSUNTO?AP.gancho():''}",'o ícone depois das aulas'],['AP.linha()','a linha do aviso'],['AP.faixa(a)','a faixa das aulas'],['AP.liga(a)','os vídeos do cartaz'],['AP.atalho(a)','o atalho na barra'],['AP.pagina(h)','a página #aplicativo']])ok(ix.includes(t),`index.html: não usa ${o}`);
   // as imagens que o cartaz mostra existem
-  for(const m of new Set((AP.cartaz()+app.innerHTML).match(/orcamento\/[\w/]+\.(webp|svg)/g)))ok(fs.existsSync(path.join(b.raiz,m)),`falta a imagem ${m}`)
+  for(const m of new Set((cartaz+app.innerHTML).match(/orcamento\/[\w/]+\.(webp|svg)/g)))ok(fs.existsSync(path.join(b.raiz,m)),`falta a imagem ${m}`)
+  // os dois vídeos falam dos dados, e o de uso passa por todos os recursos da ficha
+  const rec=id=>new Set(b.R[id].c.flatMap(c=>c.rec||[])),fala=id=>b.R[id].c.flatMap(c=>c.f).join(' ');
+  for(const id of DOIS){ok(b.R[id].app&&b.R[id].a===AP.AULA&&b.dupla(id),`vídeo ${id}: precisa mostrar o aplicativo, com os dois professores`);ok(/dados não são monitorados/.test(fala(id))&&/regras da LGPD/.test(fala(id))&&/respeitadas/.test(fala(id)),`vídeo ${id}: falta dizer que os dados não são monitorados e que a LGPD é respeitada`);for(const r of rec(id))ok(ids.includes(r),`vídeo ${id}: recurso ${r}, que não está na ficha`)}
+  for(const r of F.recursos)ok(rec(DOIS[1]).has(r.id),`o vídeo ${DOIS[1]} não mostra “${r.t}”. Recurso novo no aplicativo pede cena nova em roteiros.js`);
   // fora das aulas: a ferramenta e o documento que levam ao aplicativo avisam no mesmo quadro ou parágrafo
   const LEVA=/IA-do-Zero-ao-Especialista\/orcamento/,vi={ferramenta:0,documento:0},junto=(x,q,o)=>{const s=JSON.stringify(x);if(LEVA.test(s)){vi[q]++;ok(s.includes(a1)&&s.includes(a2),`${o}: leva ao aplicativo sem o aviso de que os dados não são monitorados e a LGPD é respeitada`)}};
   const vazio=f=>Object.fromEntries(f.cp.map(c=>[c.k,c.tp==='marca'?[]:c.tp==='lista'?[{}]:undefined]));

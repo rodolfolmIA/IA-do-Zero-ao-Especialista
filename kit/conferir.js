@@ -37,7 +37,7 @@ const S=b.SELOS(),erros=[],avisos=[],bom=[],erro=(t,l,f)=>l.length?erros.push([t
 // 1. vídeos e capas
 const ruins=Object.keys(R).map(id=>[id,b.mudou(id,S.videos[id])]).filter(x=>x[1].length),lr=ruins.map(x=>x[0]),so=lr.length<Object.keys(R).length?`SO=${lr.join(',')} `:'';
 if(op==='--marcar'){fs.writeFileSync(path.join(b.raiz,'videos.js'),b.indice(S,arg||1));console.log(lr.length?`Aviso ligado em ${lr.length} vídeos: ${lr.join(', ')}`:'Nenhum vídeo desatualizado: os avisos saíram.');process.exit()}
-erro('Vídeos para gravar de novo',ruins.map(([id,m])=>`${id}: ${m.join('; ')}`),['Dentro de kit/:',`   ${so}python voz.py <modelos> <audio>`,`   ${so}node gerar.js <audio>`,'   node gerar.js indice <audio>','Enquanto não grava, avise na página: node conferir.js --marcar']);
+erro('Vídeos para gravar de novo',ruins.map(([id,m])=>`${id}: ${m.join('; ')}`),['Dentro de kit/:',...(ruins.length&&ruins.every(([id,m])=>R[id].app&&m.length===1&&/^o aplicativo mudou/.test(m[0]))?['   Só o aplicativo mudou: comece por gerar.js. Se as telas do vídeo saírem iguais, ele renova o selo, sem voz e sem gravar']:[`   ${so}python voz.py <modelos> <audio>`]),`   ${so}node gerar.js <audio>`,'   node gerar.js indice <audio>','Enquanto não grava, avise na página: node conferir.js --marcar']);
 ok(`${Object.keys(R).length} vídeos e capas em dia com os roteiros`,ruins);
 const sobra=fs.existsSync(path.join(b.raiz,'v'))?fs.readdirSync(path.join(b.raiz,'v')).filter(f=>!R[f.replace(/\.\w+$/,'')]):[];erro('Arquivos em v/ que nenhum roteiro usa',sobra);
 // 2. índice dos vídeos
@@ -49,7 +49,7 @@ const cop=[['palco.html','palco.txt'],['voz.py','voz.txt'],['planilhas.py','plan
 // imagem de prévia do link, e quem aponta para ela
 const pv=[],sp=S.previa||{};if(!b.tem('previa.png'))pv.push('previa.png não existe');else{if(sp.fonte!==require('./previa.js').fonte())pv.push('o nome, a frase ou um desenho mudou depois que previa.png foi feita');if(sp.saida!==b.arquivo('previa.png'))pv.push('previa.png não é a que o programa fez')}
 erro('Imagem de prévia do link',pv,['Dentro de kit/: node previa.js']);ok('Imagem de prévia do link em dia',pv);
-// telas do aplicativo da família: na aula dele, no cartaz do assunto e na página #aplicativo
+// telas do aplicativo da família: na aula dele, no cartaz e na página #aplicativo
 const tl=[],st=S.telas||{},TL=require('./telas.js');if(st.fonte!==TL.fonte())tl.push('o aplicativo mudou depois que as telas foram fotografadas');if(st.saida!==TL.saida())tl.push('as imagens em orcamento/telas não são as que o programa fez');
 erro('Telas do aplicativo da família',tl,['Dentro de kit/: node telas.js']);ok('Telas do aplicativo da família em dia',tl);
 // 4. nomes antigos e empresas reais, em todo arquivo de texto
@@ -65,6 +65,7 @@ erro('Letra solta que a voz lê errado',soltas,['Junte a letra com outra palavra
 // 6. estrutura
 const F=b.icones(),e=[],conta={};C.assuntos.forEach(a=>a.aulas.forEach(i=>{conta[i]=(conta[i]||0)+1;if(!ids.includes(i))e.push(`assunto ${a.id}: a aula ${i} não existe`)}));
 C.aulas.forEach(a=>{const p=t=>e.push(`aula ${a.id}: ${t}`);if(conta[a.id]!==1)p('precisa estar em um assunto, e só um');if(!F[a.icone])p(`o desenho ${a.icone} não existe`);for(const t of['teoria','exemplo'])if(!R[`${a.id}-${t}`])p('falta o vídeo de '+t);(a.docs||[]).forEach(d=>D[d]||p(`o documento ${d} não existe`));
+  const mais=(a.videos||[]).map(v=>v[0]);mais.forEach(i=>R[i]?.a===a.id||p(`o vídeo ${i} não existe ou é de outra aula`));for(const i in R)if(R[i].a===a.id&&![a.id+'-teoria',a.id+'-exemplo',...mais].includes(i))p(`o vídeo ${i} está gravado, e a aula não mostra`);
   if(a.quiz?.length!==5||a.quiz.some(q=>q[1].length!==3||!q[2]))p('o quiz precisa de 5 perguntas, com 3 opções e explicação');if(!a.ex)p('falta o exercício');if(!a.fonte?.length||a.fonte.some(f=>!/^https:\/\//.test(f[1])))p('fonte sem link')});
 for(const id in R){if(R[id].a!=='boasvindas'&&!ids.includes(R[id].a))e.push(`vídeo ${id}: a aula ${R[id].a} não existe`);if(!F[R[id].i])e.push(`vídeo ${id}: o desenho ${R[id].i} não existe`);if(!MARCA.pessoas[R[id].v])e.push(`vídeo ${id}: ninguém apresenta (${R[id].v})`)}
 C.trilhas.forEach(t=>t[2].forEach(i=>ids.includes(i)||e.push(`trilha ${t[0]}: a aula ${i} não existe`)));[['guia',2],['desafio',2],['glossario',2]].forEach(([k,n])=>C[k].forEach(g=>ids.includes(g[n])||e.push(`${k}: a aula ${g[n]} não existe`)));FATOS.grupos.forEach(g=>g.usa.forEach(i=>ids.includes(i)||e.push(`fatos ${g.id}: a aula ${i} não existe`)));
@@ -100,7 +101,7 @@ const cad=FATOS.motores.flatMap(m=>[[FATOS.fichas[m.k],`fichas: ${m.k}, com a ve
  for(const x of LB){const y=RG.entende(x[0]),t=y.tipo&&RG.tipo(y.tipo),d=t&&RG.decide(t,y.aj);if(!d||d.i<x[1][0]||d.i>x[1][1]||d.e<x[2][0]||d.e>x[2][1])me.push(`laboratório: a ferramenta discorda do gabarito em “${x[0]}”`)}
  const V=R['modelos-teoria'].c;falta('vídeo modelos-teoria',fora(JSON.stringify(V),[...NM,...NV]));for(const l of V.flatMap(x=>x.k==='tabela'?x.d[1]:[])){const m=FATOS.motores.find(m=>m.nome===l[0]);if(m&&l[1]!==NV[m.padrao])me.push(`vídeo modelos-teoria: diz que o ${m.nome} começa no ${l[1]}, e fatos.js diz ${NV[m.padrao]}`)}
  for(const l of R['modelos-tarefas'].c.flatMap(x=>x.k==='tabela'?x.d[1]:[])){const y=RG.entende(l[0]),t=y.tipo&&RG.tipo(y.tipo),d=t&&RG.decide(t,y.aj),r=d&&`${RG.nome(d.m)}, ${NV[d.e]}`;if(r!==l[1])me.push(`vídeo modelos-tarefas: “${l[0]}” diz ${l[1]}, e a ferramenta indica ${r||'nada'}`)}
- for(const n of['regras.teste.js','regras-mais.teste.js','rede.teste.js','orcamento.teste.js','casa.teste.js','ponte.teste.js','ficha.teste.js']){let t;try{t=require('./'+n)}catch(x){me.push(`${n}: parou no meio (${x.message})`);continue}t.ruim.slice(0,8).forEach(x=>me.push(`${n}: ${x}`))}}
+ for(const n of['regras.teste.js','regras-mais.teste.js','rede.teste.js','orcamento.teste.js','casa.teste.js','ponte.teste.js','ficha.teste.js','marca.teste.js']){let t;try{t=require('./'+n)}catch(x){me.push(`${n}: parou no meio (${x.message})`);continue}t.ruim.slice(0,8).forEach(x=>me.push(`${n}: ${x}`))}}
 erro('Modelos, esforço e ferramentas',me,['Os modelos e os níveis moram em fatos.js (motores e niveis). As tarefas, o mapa e as perguntas, em regras.js.','A aula fica em curso.js, id "modelos". Depois de mudar: node regras.teste.js, node regras-mais.teste.js e node rede.teste.js. O dinheiro da família: node orcamento.teste.js, node casa.teste.js e node ponte.teste.js. O que o curso diz do aplicativo, o aviso e a LGPD: orcamento/ficha.js e node ficha.teste.js']);
 ok(`${NM.length} modelos e ${NV.length} níveis de esforço em toda a aula, nos vídeos e na ferramenta. ${RM.FERRAS.length+1} ferramentas com as regras testadas`,me);
 // 8b. lista do mês: as regras da lista, da equipe e das duas ferramentas. O radar (radar.js) olha as fontes na internet; aqui só se olha o que está no curso

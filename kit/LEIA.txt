@@ -20,7 +20,7 @@ Mudou alguma coisa? O caminho é este
 O selo dos vídeos
   Cada vídeo tem um selo em selos.json: a marca do que entrou nele (fala, voz, nomes, desenho e cena).
   Quando uma dessas coisas muda, o selo deixa de bater, e o conferidor diz qual vídeo e qual cena refazer.
-  O palco.html entra em todos: mudou uma linha dele, os 109 vídeos ficam para refazer.
+  O palco.html entra em todos: mudou uma linha dele, todos os vídeos ficam para refazer.
   Não dá para gravar agora? node conferir.js --marcar "motivo" põe um aviso na página, embaixo de cada
   vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
   A imagem de prévia do link, previa.png, e as quatro telas do aplicativo da família também têm selo.
@@ -83,12 +83,22 @@ Gravar vídeos
     SO=modelos-teoria node gerar.js PASTA_AUDIO                  imagem e capa. Sem SO=, grava todos
     node gerar.js indice PASTA_AUDIO                             atualiza selos.json e ../videos.js. Sempre no fim
     python voz.py fonemas "frase"                                mostra como uma frase vai ser lida
+  Vídeos que mostram o aplicativo da família (app-familia-instalar e app-familia-usar):
+    Os comandos são os mesmos. Antes de gravar, gerar.js chama filme.js, que abre o aplicativo com a família inventada,
+    usa cada recurso e guarda a imagem das telas. palco-app.js desenha o celular, o computador e a lupa.
+    No roteiro, cada passo diz a tela e o lugar que a lupa mostra. "rec" diz de que recurso de ficha.js a cena fala, e
+    "cap" abre uma parte: ela vira botão embaixo do vídeo. "v", em uma cena, troca quem fala.
+    Mudou o aplicativo? O conferidor pede os dois vídeos. Rode gerar.js, sem voz.py: se as telas do vídeo saírem iguais,
+    ele só renova o selo. Se não, diz que telas mudaram e grava. Aí precisa da narração.
+    Os menus do Android, do iPhone e do computador são desenhos simplificados, em filme.js. Mudou o nome de um botão em
+    ficha.js? Mude lá também.
+    node filme.js PASTA_AUDIO                                    só guarda as telas, para olhar antes de gravar
   Planilhas (precisa de openpyxl e do LibreOffice):
     python planilhas.py PASTA_TEMPORARIA                         calcula, grava ../planilhas.js e registra o selo
 
   Imagem de prévia do link, a que aparece no WhatsApp (precisa de Node com Playwright):
     node previa.js                                               desenha ../previa.png e registra o selo
-  Telas do aplicativo na aula "O app da família no celular" (precisa de Node com Playwright):
+  Telas do aplicativo na aula "O aplicativo da família" (precisa de Node com Playwright):
     node telas.js                                                abre o aplicativo, fotografa e registra o selo
 
 O aplicativo da família
@@ -108,9 +118,11 @@ O aplicativo da família
   Em sw.js, a linha "const V=" muda a cada publicação: é ela que avisa os celulares de que há versão nova.
   O endereço do aplicativo está escrito em ../marca.js, ../lar.js, ../bancada.js, ../familia.js, ../orcamento/ficha.js e
   ../orcamento/ponte/Codigo.gs.
-  Dentro do curso, quem mostra o aplicativo é ../aplicativo.js: o ícone e o cartaz do assunto "Claude em casa", a faixa das
-  aulas dele e a página #aplicativo. Aula nova no assunto precisa de uma frase em NAS_AULAS. Tela nova no aplicativo precisa
-  de um recurso em ficha.js. Onde o aplicativo aparece, o aviso aparece junto: dados não monitorados e LGPD respeitada.
+  Dentro do curso, quem mostra o aplicativo é ../aplicativo.js: no assunto "Claude em casa", o ícone, depois das aulas, e a
+  linha do aviso; na aula "O aplicativo da família", o cartaz com os dois vídeos; nas outras aulas do assunto, a faixa; e a
+  página #aplicativo. Aula nova no assunto precisa de uma frase em NAS_AULAS. Tela nova no aplicativo precisa de um recurso
+  em ficha.js, e recurso novo precisa de uma cena no vídeo app-familia-usar.
+  Onde o aplicativo aparece, o aviso aparece junto: dados não monitorados e LGPD respeitada.
   node ficha.teste.js confere tudo isso, lê o QR Code e olha no código se a promessa continua verdadeira.
   Os passos de instalar têm data, em "visto". Passou de um mês? Abra as páginas de "fontes" e confira o nome dos botões.
   Nada sai do aparelho por conta própria. Antes de juntar qualquer recurso que envie um dado, mude a página de
@@ -122,6 +134,8 @@ Arquivos do kit
   palco.html      palco animado das cenas
   voz.py          narração
   gerar.js        vídeos, capas e índice
+  filme.js        abre o aplicativo da família e guarda as telas que os vídeos dele mostram
+  palco-app.js    cenas dos vídeos do aplicativo: aparelhos, lupa, toque e dica
   planilhas.py    dados e fórmulas das planilhas
   previa.js       imagem de prévia do link
   telas.js        fotos do aplicativo da família
@@ -131,9 +145,10 @@ Arquivos do kit
   radar.json      a foto das fontes no dia da última revisão. Gerada, não se edita
   regras.teste.js, regras-mais.teste.js, vitrine.teste.js, rede.teste.js
                   testes das ferramentas, da lista e do laboratório do prédio
+  marca.teste.js  prova que o selo das telas ignora o ruído do navegador e pega qualquer mudança de verdade
   orcamento.teste.js, casa.teste.js, ponte.teste.js
                   testes do dinheiro da família, dos números das 7 aulas de "Claude em casa" e da ponte com o Google.
-                  O conferidor roda os sete
+                  O conferidor roda os oito
   google-falso.js planilha, Gmail e Agenda de mentira, para o teste da ponte
   radar.teste.js  teste do radar
   selos.json      selos. Gerado, não se edita

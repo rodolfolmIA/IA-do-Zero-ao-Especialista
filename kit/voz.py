@@ -2,7 +2,7 @@
 #   python voz.py <pasta-modelos> <pasta-audio> [fatia] [de]   grava a narração. SO=id1,id2 limita aos vídeos citados
 #   python voz.py fonemas "frase"                              mostra como a frase é lida (para criar regra em pronuncia.json)
 # Os modelos estão em github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0 (kokoro-v1.0.onnx e voices-v1.0.bin).
-# Nome, voz e ritmo de quem fala vêm de ../marca.js. Pronúncia vem de pronuncia.json. base.js junta tudo.
+# Nome, voz e ritmo de quem fala vêm de ../marca.js. Uma cena pode trocar de voz (v, em roteiros.js). Pronúncia vem de pronuncia.json. base.js junta tudo.
 import sys,json,re,os,hashlib,subprocess
 aqui=os.path.dirname(os.path.abspath(__file__))
 B=json.loads(subprocess.check_output(["node","base.js","voz"],cwd=aqui)); R,P=B["videos"],B["pausa"]
@@ -23,17 +23,27 @@ def fon(f):
 SR=24000; sil=lambda s:np.zeros(int(s*SR),dtype=np.float32)
 so=os.environ.get("SO"); ids=[i for i in R if not so or i in so.split(",")]
 if so and len(ids)!=len(so.split(",")): sys.exit("Vídeo que não existe em roteiros.js: "+", ".join(set(so.split(","))-set(ids)))
+def frase(f,voz,vel):
+    x=fon(f); h=out+"/f_"+hashlib.md5((voz+str(vel)+x).encode()).hexdigest()+".wav"
+    if not os.path.exists(h):
+        a,_=k.create(x,voice=voz,speed=vel,lang="pt-br",is_phonemes=True); sf.write(h+f".{fatia}.wav",a,SR); os.replace(h+f".{fatia}.wav",h)
+    return sf.read(h,dtype="float32")[0]
+# força média da fala, sem contar o silêncio
+def forca(l):
+    a=np.concatenate(l); n=SR//50; e=np.sqrt(np.mean(a[:len(a)//n*n].reshape(-1,n)**2,axis=1)); return float(np.sqrt(np.mean(e[e>.1*e.max()]**2)))
 for id in ids[fatia::de]:
     v=R[id]; som=[]; t=0.; cenas=[]
     def poe(a):
         global t; som.append(a); t+=len(a)/SR
-    for c in v["c"]:
+    # em dupla ("vs"), cada cena tem a sua voz, e as duas saem com a mesma força
+    vs=v.get("vs") or [[v["voz"],v["vel"]]]*len(v["c"]); au=[[frase(f,*q) for f in c] for c,q in zip(v["c"],vs)]
+    if "vs" in v:
+        nv={z:forca([a for c,q in zip(au,vs) if q[0]==z for a in c]) for z in {q[0] for q in vs}}; meio=float(np.exp(np.mean(np.log(list(nv.values())))))
+        au=[[a*np.float32(meio/nv[q[0]]) for a in c] for c,q in zip(au,vs)]
+    for c in au:
         ini=t; poe(sil(P["antes"])); fr=[]
-        for f in c:
-            x=fon(f); h=out+"/f_"+hashlib.md5((v["voz"]+str(v["vel"])+x).encode()).hexdigest()+".wav"
-            if not os.path.exists(h):
-                a,_=k.create(x,voice=v["voz"],speed=v["vel"],lang="pt-br",is_phonemes=True); sf.write(h+f".{fatia}.wav",a,SR); os.replace(h+f".{fatia}.wav",h)
-            a,_=sf.read(h,dtype="float32"); a0=t; poe(a); fr.append([round(a0,3),round(t,3)]); poe(sil(P["frase"]))
+        for a in c:
+            a0=t; poe(a); fr.append([round(a0,3),round(t,3)]); poe(sil(P["frase"]))
         poe(sil(P["depois"])); cenas.append({"ini":round(ini,3),"fim":round(t,3),"f":fr})
     poe(sil(P["fim"])); a=np.concatenate(som); sf.write(f"{out}/{id}.wav",a,SR)
     # volume a cada décimo de segundo: move a boca de quem apresenta

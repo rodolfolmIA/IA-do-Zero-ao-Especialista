@@ -27,6 +27,7 @@ const{teoria:T,exemplo:X}=MARCA.pessoas;
 [T,X].forEach(p=>{p.rotulo=`${p.papel} com ${p.artigo} ${p.nome}`});
 MARCA.direitos=`© ${MARCA.ano} ${MARCA.autor}. Todos os direitos reservados.`;
 MARCA.boasVindas=`Conheça ${T.artigo} ${T.nome} e ${X.artigo} ${X.nome}`;
+MARCA.dupla=`com ${T.artigo} ${T.nome} e ${X.artigo} ${X.nome}`;
 
 // troca {curso}, {teoria}, {exemplo} e os fatos de fatos.js pelo texto de verdade, em qualquer objeto
 MARCA.fichas=()=>({curso:MARCA.curso,teoria:MARCA.pessoas.teoria.nome,exemplo:MARCA.pessoas.exemplo.nome,...(raiz.FATOS?.fichas||{})});

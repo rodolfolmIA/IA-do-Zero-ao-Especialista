@@ -20,10 +20,10 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
   - **Sistemas e programação:** Claude Code (duas aulas); GitHub do zero; Todos os recursos do GitHub; Claude dentro do GitHub; O que fazer com GitHub e Claude; Cloudflare do zero; Cloudflare com o Claude; O que fazer com Cloudflare e Claude; API, agentes e MCP; Microsoft 365; Google Workspace; Apps para Android e iPhone
   - **Segurança:** Segurança no uso diário; Golpes e ordens escondidas; Segurança em projetos e código; Publicar na internet com segurança; Implantar com segurança na empresa
   - **Claude na empresa:** Projetos de IA na empresa; Claude no Excel; Claude no Word e no PowerPoint; Outlook e os quatro juntos; Rotinas administrativas; Claude Duet no Office e no administrativo; Financeiro; Faturamento; Estoque
-  - **Claude em casa:** Orçamento da família; Sair das dívidas; O aplicativo da família; TV, som e internet; Computador e celular; Casa, carro e hobbies; O que já fizeram com o Claude
-- **109 vídeos curtos**, com transcrição e perguntas no meio: Stella apresenta a teoria, e Vasco mostra os exemplos
+  - **Claude em casa:** TV, som e internet; Computador e celular; Casa, carro e hobbies; O que já fizeram com o Claude; Orçamento da família; Sair das dívidas; O aplicativo da família
+- **111 vídeos curtos**, com transcrição e perguntas no meio: Stella apresenta a teoria, e Vasco mostra os exemplos
 - **18 ferramentas na Bancada:** a pessoa escreve o próprio caso e recebe a resposta na hora. Qual modelo e qual esforço usar, qual Claude abrir, o que falta no pedido, como repartir um projeto, que skills e agentes instalar, se um projeto do GitHub serve para o trabalho, que peças da Cloudflare usar, como escrever um agente, quanto conferir, o que pode colar, quanto a API custa por mês, que dívida pagar primeiro, se dá para consertar em casa e outras. Nada do que ela escreve é guardado
-- **Um aplicativo de verdade, o Orçamento da Família, que se instala no Android, no iPhone, no Windows e no Mac:** lê o cupom pela foto, o extrato e a fatura em PDF e o gasto falado, compara três jeitos de pagar as dívidas e põe os vencimentos na agenda. Abre sem internet e sem cadastro. Os dados não são monitorados: ficam no aparelho, e as regras da LGPD são respeitadas. O código está em `orcamento/`
+- **Um aplicativo de verdade, o Orçamento da Família, que se instala no Android, no iPhone, no Windows e no Mac:** lê o cupom pela foto, o extrato e a fatura em PDF e o gasto falado, compara três jeitos de pagar as dívidas e põe os vencimentos na agenda. Abre sem internet e sem cadastro. Dois vídeos ensinam a instalar e a usar todos os recursos. Os dados não são monitorados: ficam no aparelho, e as regras da LGPD são respeitadas. O código está em `orcamento/`
 - **Doze histórias reais** do que já fizeram com o Claude, com a fonte, o que deu errado e como fazer a sua
 - **A lista do mês:** as melhores skills, os melhores agentes e os melhores projetos do GitHub no momento, por tipo de trabalho. Cada ficha diz quando usar, o cuidado, por onde começar, o primeiro pedido e como saber se valeu. Nos projetos, diz também o que a licença deixa fazer. A lista é revista todo mês
 - **Seis agentes prontos, em português,** que leem e apontam, sem a chave de mudar arquivo
@@ -87,7 +87,7 @@ O passo a passo está nas [instruções do kit](kit/LEIA.txt), em “A lista do 
 | `familia.js`, `casa.js` | as 7 aulas de Claude em casa: o orçamento da família e as curiosidades |
 | `labs-casa.js` | os 5 laboratórios de Claude em casa |
 | `orcamento/` | o aplicativo Orçamento da Família, a ponte opcional para o Google e as bibliotecas, com as licenças. `ficha.js` diz o que ele faz, como instalar e o que acontece com os dados |
-| `aplicativo.js` | o aplicativo dentro do curso: o cartaz do assunto, a faixa das aulas e a página dele |
+| `aplicativo.js` | o aplicativo dentro do curso: o ícone do assunto, o cartaz da aula dele, a faixa das outras aulas e a página |
 | `dicas.js` | a aula “Uma parte por vez”, os documentos de dicas e a tabela de bolso de modelo e esforço |
 | `bonus.js` | as 8 aulas bônus, os assuntos, os exercícios, o glossário e as trilhas por perfil |
 | `docs.js`, `planilhas.js` | os documentos, os códigos e as planilhas da biblioteca |

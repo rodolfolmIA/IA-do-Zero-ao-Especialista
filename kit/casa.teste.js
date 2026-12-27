@@ -75,7 +75,7 @@ const MOREIRA=[{id:'cartao',nome:'Cartão Jatobá atrasado',saldo:285000,juros:1
   c.lab.recortes.forEach(x=>conf(x[1]===2||x[3]&&/^https:/.test(x[3][1]),'recorte sem fonte: '+x[0]))}
 
 /* ================= o que o assunto promete ================= */
-{const s=CU.assuntos.find(x=>x.id==='casa');igual(s.aulas,['orcamento','dividas','app-familia','tv','computador','casa-carro','curiosidades'],'ordem das aulas');
+{const s=CU.assuntos.find(x=>x.id==='casa');igual(s.aulas,['tv','computador','casa-carro','curiosidades','orcamento','dividas','app-familia'],'ordem das aulas');
   for(const i of s.aulas){const a=aula(i);conf(a.objetivos.length===4&&a.pontos.length===8&&a.quadro&&a.etapas&&a.erro&&a.caso.p.length===3&&a.lab&&a.lab2&&a.pratica&&a.docs.length,`aula ${i}: falta uma parte da metodologia`);conf(a.docs.every(d=>DO[d]&&(DO[d].aula===i)),`aula ${i}: documento de outra aula`);
     conf(CU.desafio.some(d=>d[2]===i)&&CU.guia.some(g=>g[2]===i)&&CU.glossario.some(g=>g[2]===i),`aula ${i}: falta no desafio, no guia ou no glossário`)}
   // endereço do aplicativo: um só, e no site do curso

@@ -17,12 +17,20 @@ if(!au){console.log('Uso: node gerar.js <pasta-audio> | node gerar.js indice [pa
 await p.goto('file://'+__dirname+'/palco.html');await p.evaluate(()=>Promise.all(['700 40px "Familjen Grotesk"','500 20px Figtree','400 20px Figtree','600 20px Figtree','700 20px Figtree','400 20px "JetBrains Mono"','600 20px "JetBrains Mono"'].map(f=>document.fonts.load(f,'aé'))));
 if(!await p.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Familjen')&&f.status==='loaded')))console.log('ATENÇÃO: as fontes do curso não carregaram');
 const cdp=await p.context().newCDPSession(p),F=b.icones(),D={};for(const k in F)D[k]=`<svg viewBox="0 0 100 100" style="overflow:visible">${F[k]}</svg>`;
+// vídeos com app:1 mostram o aplicativo: filme.js abre o aplicativo e guarda as telas, palco-app.js ensina o palco a mostrar
+let filmado=null;const comApp=async()=>{if(!filmado){filmado=await require('./filme.js').telas(path.resolve(au));await p.addScriptTag({path:path.join(__dirname,'palco-app.js')});await p.evaluate(([t,u])=>preparaApp(t,u),[filmado,'file://'+path.resolve(au)+'/telas/'])}return filmado};
+const usadas=id=>[...new Set(R[id].c.filter(c=>['capaapp','app','dois'].includes(c.k)).map(c=>Object.values(c.d)).flat(9))].filter(x=>filmado[x]).sort();
 const so=process.env.SO?.split(',');let ids=Object.keys(R).filter(id=>!so||so.includes(id)).filter((_,i)=>i%a4==a3);
-for(const id of ids){const f=path.join(au,id+'.json'),ini=Date.now(),s=b.selo(id);if(!fs.existsSync(f)){console.log(id,'SEM NARRAÇÃO: rode voz.py');process.exitCode=1;continue}
+for(const id of ids){const f=path.join(au,id+'.json'),ini=Date.now(),s=b.selo(id);
+ // o aplicativo mudou, mas as telas deste vídeo saíram iguais: só renova o selo. Para isso não precisa de narração
+ if(R[id].app){await comApp();const us=usadas(id),a=b.SELOS().videos[id],{igual}=require('./filme.js');s.telas=Object.fromEntries(us.map(x=>[x,filmado[x].selo]));
+  if(!capas&&a&&!b.mudou(id,{...a,app:s.app}).length){const dif=us.filter(x=>!igual(a.telas?.[x],s.telas[x]));if(!dif.length){fs.writeFileSync(path.join(au,id+'.selo.json'),JSON.stringify({...a,app:s.app}));console.log(id,'telas iguais às do vídeo: só o selo foi renovado');continue}console.log(id,'telas que mudaram:',dif.join(', '))}}
+ if(!fs.existsSync(f)){console.log(id,'SEM NARRAÇÃO: rode voz.py');process.exitCode=1;continue}
  const t=JSON.parse(fs.readFileSync(f));if(t.selo.voz!==s.voz||''+t.selo.fala!==''+s.fala){console.log(id,'NARRAÇÃO ANTIGA: rode voz.py de novo');process.exitCode=1;continue}
+ if(R[id].app){await p.evaluate(l=>chamaTelas(l),usadas(id))}
  await p.evaluate(([v,t,F])=>carrega(v,t,F),[R[id],t,D]);
  // capa: título no alto, livre para o botão de assistir
- await p.evaluate(()=>quadro(2));const st=await p.addStyleTag({content:'.cena{align-items:flex-start!important}.abre svg{display:none}.abre .placa{margin-top:6px;padding-top:0}#leg,#pro{visibility:hidden}'});await p.screenshot({path:v(id+'.jpg'),type:'jpeg',quality:74});await st.evaluate(e=>e.remove());
+ await p.evaluate(()=>quadro(2));const st=await p.addStyleTag({content:'.cena{align-items:flex-start!important}.abre svg{display:none}.abre .placa{margin-top:6px;padding-top:0}#leg,#pro{visibility:hidden}#av2{visibility:visible!important}'});await p.screenshot({path:v(id+'.jpg'),type:'jpeg',quality:74});await st.evaluate(e=>e.remove());
  if(!capas){
   const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r',''+FPS,'-i','-','-i',path.join(au,id+'.wav'),'-af','loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100','-c:v','libx264','-preset','medium','-tune','animation','-crf','25','-pix_fmt','yuv420p','-g','125','-c:a','aac','-b:a','80k','-ac','1','-movflags','+faststart','-shortest',v(id+'.mp4')],{stdio:['pipe','inherit','inherit']});
   const fim=new Promise(r=>ff.on('close',r));

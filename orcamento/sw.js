@@ -1,6 +1,6 @@
 // SW: faz o aplicativo abrir sem internet e recebe o que outros aplicativos compartilham com ele. Não vê nem guarda os dados da família.
 'use strict';
-const V='978332e342'; // na publicação, vira a marca do conteúdo: mudou um arquivo, muda a versão
+const V='2a3e5ec779'; // na publicação, vira a marca do conteúdo: mudou um arquivo, muda a versão
 const CASCA='orcamento-casca-'+V,PECAS='orcamento-pecas-1',RECEBIDOS='orcamento-recebidos';
 const ARQ=['./','app.css','letra.woff2','ficha.js','contas.js','leitor.js','agenda.js','guarda.js','olho.js','app.js','entrada.js','dividas.js','mais.js','ponte.js','inicio.js','manifest.webmanifest','icones/icone.svg','icones/icone-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CASCA).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:'reload'}))))));
