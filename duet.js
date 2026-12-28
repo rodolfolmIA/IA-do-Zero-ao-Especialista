@@ -16,7 +16,8 @@ pontos:[
 ["Quem pode usar","Planos Pro, Max, Ultra e Team, sem lista de espera, em {duet-paises} países. O Brasil está na lista. Portugal, ainda não. O plano gratuito não tem Duet, e no Enterprise a empresa precisa pedir acesso. É preciso ter 18 anos ou mais."],
 ["Onde instalar","iPhone, Android e Mac com chip da Apple e macOS 26.5 ou mais novo. No Windows e nos outros Macs, use o navegador, em claude.ai/duet."],
 ["Quanto custa","Nada além do plano. Ele divide o limite com o resto do Claude. O resumo da manhã e as verificações contam no limite semanal, e não no de cinco horas."],
-["O que ele não faz","Não telefona nem manda mensagem de texto para outras pessoas. E pode demorar a ver algo urgente, porque confere os aplicativos a cada poucas horas."]],
+["O que ele não faz","Não telefona nem manda mensagem de texto para outras pessoas. E pode demorar a ver algo urgente, porque confere os aplicativos a cada poucas horas."],
+["Você escolhe modelo e esforço","Fica em Configurações e vale para a conversa e as tarefas que você pede. O resumo da manhã, as verificações e as tarefas agendadas seguem o padrão do Duet. Modelo maior e mais esforço gastam o limite mais depressa. Comece no padrão."]],
 quadro:{t:"Qual Claude chamar?",cab:["Você precisa de…","Use","Por quê"],lin:[
 ["Uma resposta ou um texto agora","Conversa","Você pergunta, ele responde e você segue."],
 ["O mesmo trabalho, no mesmo horário","Tarefa agendada","A instrução é sempre a mesma. O Duet também faz rotinas."],
