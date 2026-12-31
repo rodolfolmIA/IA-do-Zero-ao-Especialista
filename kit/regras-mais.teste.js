@@ -1,6 +1,6 @@
 // TESTES DAS OUTRAS FERRAMENTAS DA BANCADA. Rode: node kit/regras-mais.teste.js
 // Confere os exemplos, todas as combinações de resposta, a limpeza de dados, a conta da API e o arquivo da skill. Termina com erro se algo mudar sem querer.
-const M=require('../regras-mais.js'),F=require('../fatos.js');globalThis.CONTAS=require('../orcamento/contas.js');globalThis.LEITOR=require('../orcamento/leitor.js');require('../equipe.js');require('../rede.js');require('../lar.js'); // a equipe põe mais duas, o kit e a fábrica de agente. A rede, outras duas: o raio X e as peças da Cloudflare. O lar, mais duas: as dívidas e o que dá para resolver em casa
+const M=require('../regras-mais.js'),F=require('../fatos.js');globalThis.CONTAS=require('../orcamento/contas.js');globalThis.LEITOR=require('../orcamento/leitor.js');require('../equipe.js');require('../rede.js');require('../lar.js');require('../monte.js');require('../redes.js');require('../frete.js');require('../assistente.js'); // a equipe põe mais duas, o kit e a fábrica de agente. A rede, outras duas: o raio X e as peças da Cloudflare. O lar, mais duas: as dívidas e o que dá para resolver em casa
 let ok=0;const erros=[];const conf=(c,m)=>{if(c)ok++;else erros.push(m)};
 const fer=id=>M.FERRAS.find(f=>f.id===id),faz=(id,v)=>fer(id).faz(v);
 const BLOCOS=['p','l','n','tab','cp','ed','ck','ti','cm','nm','lk'];
@@ -17,7 +17,7 @@ for(const f of M.FERRAS){conf(!ids.has(f.id),'id repetido '+f.id);ids.add(f.id);
   for(const c of f.cp){conf(['texto','linha','escolha','marca','numero','lista'].includes(c.tp),f.id+': campo '+c.k);conf(c.t,f.id+': campo sem título '+c.k)}
   for(const[n,v]of f.ex){for(const k in v)conf(f.cp.some(c=>c.k===k),`${f.id}/${n}: o exemplo usa o campo ${k}, que não existe`);const r=f.faz(v);forma(r,f.id+' / '+n);conf(!r.falta,f.id+' / '+n+': o exemplo não chega ao fim')}
   forma(f.faz({}),f.id+' vazio')}
-conf(M.FERRAS.length===17,'são 17 ferramentas, além da de modelos');
+conf(M.FERRAS.length===22,'são 22 ferramentas, além da de modelos');
 
 // ---------- todas as combinações de escolhas, com e sem texto
 const combina=(f,textos)=>{const ch=f.cp.filter(c=>c.tp==='escolha'),l=[{}];for(const c of ch){const n=[];for(const b of l)for(let i=-1;i<c.op.length;i++)n.push(i<0?b:{...b,[c.k]:i});l.length=0;l.push(...n)}const s=[];for(const b of l)for(const t of textos)s.push({...b,...t});return s};

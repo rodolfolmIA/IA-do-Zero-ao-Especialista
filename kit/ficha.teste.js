@@ -60,7 +60,7 @@ for(const l of Object.values(F.fontes))for(const[t,u]of l)ok(t&&/^https:\/\/(sup
 /* ---------- dentro do curso: aviso em todo lugar e uma frase para cada aula ---------- */
 {for(const f of['regras','regras-mais','equipe','rede','lar'])require(`../${f}.js`);
   const antes={CURSO:globalThis.CURSO,DOCS:globalThis.DOCS,PLANILHAS:globalThis.PLANILHAS};
-  for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','familia','casa','bonus'])new Function('window',b.le(f+'.js'))(globalThis);
+  for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','autonomos','familia','casa','logistica','linkedin','instagram','jarvis','bonus'])new Function('window',b.le(f+'.js'))(globalThis);
   const C=globalThis.CURSO,casa=C.assuntos.find(x=>x.id==='casa').aulas;C.assuntos.forEach(s=>s.aulas.forEach(i=>{const a=C.aulas.find(x=>x.id===i);if(a)a.assunto=s.id}));
   globalThis.FICHA=F;globalThis.MARCA=MARCA;require('../aplicativo.js');
   const vistos=[],DOIS=['app-familia-instalar','app-familia-usar'];globalThis.VIDEOS=Object.fromEntries(DOIS.map(id=>[id,{dur:1}]));

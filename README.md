@@ -12,26 +12,28 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 
 ## O que tem aqui
 
-- **51 aulas em 8 assuntos** (as 8 extras levam o selo Bônus):
+- **65 aulas em 10 assuntos** (as 8 extras levam o selo Bônus):
   - **Primeiros passos:** Conheça o Claude; Modelos e esforço; Claude onde você está
   - **Pedir e conferir:** Pedir bem; Usar com juízo; Uma parte por vez; Boas práticas
   - **Ferramentas do dia a dia:** Projetos e memória; Criar com artifacts; Conectores e pesquisa; Skills; Delegar tarefas inteiras; Agentes
   - **Claude Duet:** Conheça o Claude Duet; Um dia com o Duet; O que pedir ao Duet; Duet com segurança
+  - **Assistentes autônomos:** O que é um assistente autônomo; Desenhe o seu assistente; A primeira semana no ar; Quando ele erra; O seu Jarvis, um assistente que ouve e fala; O resumo da manhã em meio minuto; Ele age, com o seu “sim”
   - **Sistemas e programação:** Claude Code (duas aulas); GitHub do zero; Todos os recursos do GitHub; Claude dentro do GitHub; O que fazer com GitHub e Claude; Cloudflare do zero; Cloudflare com o Claude; O que fazer com Cloudflare e Claude; API, agentes e MCP; Microsoft 365; Google Workspace; Apps para Android e iPhone
   - **Segurança:** Segurança no uso diário; Golpes e ordens escondidas; Segurança em projetos e código; Publicar na internet com segurança; Implantar com segurança na empresa
-  - **Claude na empresa:** Projetos de IA na empresa; Claude no Excel; Claude no Word e no PowerPoint; Outlook e os quatro juntos; Rotinas administrativas; Claude Duet no Office e no administrativo; Financeiro; Faturamento; Estoque
+  - **Claude na empresa:** Projetos de IA na empresa; Claude no Excel; Claude no Word e no PowerPoint; Outlook e os quatro juntos; Rotinas administrativas; Claude Duet no Office e no administrativo; Financeiro; Faturamento; Estoque; Logística, do pedido à entrega; Frete, rota e transportadora; O painel e o aviso de atraso
+  - **Redes sociais:** Agente de LinkedIn, a sua voz; Publicar no LinkedIn com aprovação; Agente de Instagram, uma ideia e cinco formatos; Publicar, responder e medir
   - **Claude em casa:** TV, som e internet; Computador e celular; Casa, carro e hobbies; O que já fizeram com o Claude; Orçamento da família; Sair das dívidas; O aplicativo da família
-- **111 vídeos curtos**, com transcrição e perguntas no meio: Stella apresenta a teoria, e Vasco mostra os exemplos
-- **18 ferramentas na Bancada:** a pessoa escreve o próprio caso e recebe a resposta na hora. Qual modelo e qual esforço usar, qual Claude abrir, o que falta no pedido, como repartir um projeto, que skills e agentes instalar, se um projeto do GitHub serve para o trabalho, que peças da Cloudflare usar, como escrever um agente, quanto conferir, o que pode colar, quanto a API custa por mês, que dívida pagar primeiro, se dá para consertar em casa e outras. Nada do que ela escreve é guardado
+- **139 vídeos curtos**, com transcrição e perguntas no meio: Stella apresenta a teoria, e Vasco mostra os exemplos
+- **23 ferramentas na Bancada:** a pessoa escreve o próprio caso e recebe a resposta na hora. Qual modelo e qual esforço usar, qual Claude abrir, o que falta no pedido, como repartir um projeto, que skills e agentes instalar, se um projeto do GitHub serve para o trabalho, que peças da Cloudflare usar, como escrever um agente, quanto conferir, o que pode colar, quanto a API custa por mês, que dívida pagar primeiro, se dá para consertar em casa, como desenhar um assistente que trabalha sozinho, qual transportadora escolher, se uma publicação está boa, como contar uma ideia em cinco formatos, como montar um assistente por voz e outras. Nada do que ela escreve é guardado
 - **Um aplicativo de verdade, o Orçamento da Família, que se instala no Android, no iPhone, no Windows e no Mac:** lê o cupom pela foto, o extrato e a fatura em PDF e o gasto falado, compara três jeitos de pagar as dívidas e põe os vencimentos na agenda. Abre sem internet e sem cadastro. Dois vídeos ensinam a instalar e a usar todos os recursos. Os dados não são monitorados: ficam no aparelho, e as regras da LGPD são respeitadas. O código está em `orcamento/`
 - **Doze histórias reais** do que já fizeram com o Claude, com a fonte, o que deu errado e como fazer a sua
 - **A lista do mês:** as melhores skills, os melhores agentes e os melhores projetos do GitHub no momento, por tipo de trabalho. Cada ficha diz quando usar, o cuidado, por onde começar, o primeiro pedido e como saber se valeu. Nos projetos, diz também o que a licença deixa fazer. A lista é revista todo mês
 - **Seis agentes prontos, em português,** que leem e apontam, sem a chave de mudar arquivo
 - **Um método próprio**, os cinco passos da bancada: riscar, separar, provar, medir e assinar
-- **Exercícios com gabarito**, quizzes, laboratórios interativos e um desafio final com 53 perguntas
+- **Exercícios com gabarito**, quizzes, laboratórios interativos e um desafio final com 67 perguntas
 - **Certificado de curso livre** para quem conclui as aulas e acerta metade do desafio final. A 2ª via sai na mesma página, para baixar ou imprimir
 - **Projeto final** opcional, avaliado por régua. Se a pessoa concluir, a nota entra no certificado, seja qual for
-- **58 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
+- **73 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
 - **Preços e limites** em uma página só, com data e fonte
 - **Convites com aprovação:** quem administra convida por nome e e-mail, cada aluno pode enviar 2 convites por mês, e a entrada só vale depois da aprovação
 - **Barra de progresso** em cada aula e a tela “Meu progresso”, com a opção de marcar a aula como assistida ou não assistida
@@ -75,11 +77,14 @@ O passo a passo está nas [instruções do kit](kit/LEIA.txt), em “A lista do 
 | `index.html` | a página |
 | `marca.js` | nome, autoria, subtítulo, avisos, personagens e endereços |
 | `fatos.js` | modelos, preços, planos, limites e prazos, com data e fonte |
-| `regras.js`, `regras-mais.js`, `equipe.js`, `rede.js`, `lar.js`, `bancada.js` | as 18 ferramentas da Bancada: as regras e a tela |
+| `regras.js`, `regras-mais.js`, `equipe.js`, `rede.js`, `lar.js`, `assistente.js`, `frete.js`, `redes.js`, `monte.js`, `bancada.js` | as 23 ferramentas da Bancada: as regras e a tela |
 | `vitrine.js`, `projetos.js`, `lista.js` | a lista do mês: os dados e a tela |
 | `agentes.js`, `equipe.js` | a aula de Agentes e os seis agentes prontos |
 | `curso.js` | as 13 aulas principais, o guia e o desafio |
 | `duet.js` | as 4 aulas do Claude Duet |
+| `autonomos.js`, `jarvis.js` | as 7 aulas de Assistentes autônomos |
+| `logistica.js` | as 3 aulas de logística, em Claude na empresa |
+| `linkedin.js`, `instagram.js` | as 4 aulas de Redes sociais |
 | `github.js` | as 4 aulas de GitHub |
 | `cloudflare.js` | as 3 aulas de Cloudflare com o Claude |
 | `seguranca.js` | as 5 aulas de Segurança |

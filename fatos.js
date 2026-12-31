@@ -29,7 +29,7 @@ fichas:{
   'id-opus':'claude-opus-5-6','id-fable':'claude-fable-5-2','id-sonnet':'claude-sonnet-5-6','id-haiku':'claude-haiku-5-5',
   ...Object.fromEntries(Object.entries(api).map(([m,[e,s]])=>['api-'+m,`${e} de entrada e ${s} de saída`])),
   'acesso-haiku':'Todos os planos, inclusive o gratuito','acesso-sonnet':'Todos os planos, inclusive o gratuito','acesso-opus':'Planos pagos. Em empresas, quem administra define os modelos liberados','acesso-fable':'Max, Ultra e assentos premium: até metade do limite semanal. Pro e assentos padrão: créditos à parte',
-  'play-conta':'US$ 25','apple-conta':'US$ 99','play-teste':'12 pessoas por 14 dias seguidos','gh-actions':'US$ 12','duet-paises':'153','anpd-prazo':'3 dias úteis'},
+  'play-conta':'US$ 25','apple-conta':'US$ 99','play-teste':'12 pessoas por 14 dias seguidos','gh-actions':'US$ 12','duet-paises':'153','anpd-prazo':'3 dias úteis','jv-plano':'nos planos pagos','jv-gratis':'um aplicativo só','li-max':'3.000','li-agenda':'de 10 minutos a 3 meses antes'},
 grupos:[
 {id:'planos-pessoa',t:'Planos para uma pessoa',visto:'24/12/2026',usa:['conheca','modelos','lugares'],procura:['plano gratuito','planos? pagos?','Pro, Max','no Pro\\b'],
   cab:['Plano','Preço por mês','O que acrescenta'],

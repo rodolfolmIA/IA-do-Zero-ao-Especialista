@@ -6,7 +6,7 @@ const b=require('./base.js'),fs=require('fs'),path=require('path'),vm=require('v
 for(const f of['regras','regras-mais','vitrine','equipe','rede','lar'])require(`../${f}.js`);
 const NOMES=['CURSO','DOCS','PLANILHAS','TRILHA','PAGINAS','MARCA','FATOS','document'],antes=Object.fromEntries(NOMES.map(k=>[k,globalThis[k]]));
 Object.assign(globalThis,{MARCA:b.MARCA,FATOS:b.FATOS,document:{addEventListener(){}}});
-for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','familia','casa','bonus','trilha','paginas'])new Function('window',b.le(f+'.js'))(globalThis);
+for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','autonomos','familia','casa','logistica','linkedin','instagram','jarvis','bonus','trilha','paginas'])new Function('window',b.le(f+'.js'))(globalThis);
 const C=b.MARCA.aplica(globalThis.CURSO),{TRILHA,PAGINAS}=globalThis;C.assuntos.forEach(s=>s.aulas.forEach(i=>{const a=C.aulas.find(x=>x.id===i);if(a)a.assunto=s.id}));
 let n=0;const ruim=[],ok=(c,m)=>{n++;if(!c)ruim.push(m)};
 const N=C.aulas.length,Q=C.desafio.length,E=s=>String(s),um=()=>[1,1,null,[]];

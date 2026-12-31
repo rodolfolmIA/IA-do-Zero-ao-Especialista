@@ -21,7 +21,9 @@ Mudou alguma coisa? O caminho é este
 O selo dos vídeos
   Cada vídeo tem um selo em selos.json: a marca do que entrou nele (fala, voz, nomes, desenho e cena).
   Quando uma dessas coisas muda, o selo deixa de bater, e o conferidor diz qual vídeo e qual cena refazer.
-  O palco.html entra em todos: mudou uma linha dele, todos os vídeos ficam para refazer.
+  O palco.html entra em todos os vídeos do estilo antigo: mudou uma linha dele, todos esses ficam para refazer.
+  Nos vídeos de papel, entram motor.js, sons.py, as cenas do vídeo e só os recortes que ele usa. Recorte novo na caixa
+  não pede a gravação de nenhum vídeo. Recorte mudado pede a dos vídeos em que ele aparece.
   Não dá para gravar agora? node conferir.js --marcar "motivo" põe um aviso na página, embaixo de cada
   vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
   A imagem de prévia do link, previa.png, e as quatro telas do aplicativo da família também têm selo.
@@ -84,6 +86,7 @@ Gravar vídeos
     SO=modelos-teoria node gerar.js PASTA_AUDIO                  imagem e capa. Sem SO=, grava todos
     node gerar.js indice PASTA_AUDIO                             atualiza selos.json e ../videos.js. Sempre no fim
     python voz.py fonemas "frase"                                mostra como uma frase vai ser lida
+  Vídeos de papel (papel:1 no roteiro). É o estilo do curso desde 31/12/2026. Veja "O estilo dos vídeos"
   Vídeos que mostram o aplicativo da família (app-familia-instalar e app-familia-usar):
     Os comandos são os mesmos. Antes de gravar, gerar.js chama filme.js, que abre o aplicativo com a família inventada,
     usa cada recurso e guarda a imagem das telas. palco-app.js desenha o celular, o computador e a lupa.
@@ -101,6 +104,41 @@ Gravar vídeos
     node previa.js                                               desenha ../previa.png e registra o selo
   Telas do aplicativo na aula "O aplicativo da família" (precisa de Node com Playwright):
     node telas.js                                                abre o aplicativo, fotografa e registra o selo
+
+O estilo dos vídeos
+  Principal: papel recortado, no espírito do jornalismo em vídeo. Uma pergunta puxa a história, a câmera nunca fica
+  parada, a palavra importante vira letra grande na hora em que é dita, e o gráfico se monta um número por vez.
+  Complementar: rabisco à mão, no máximo dois por cena, sempre junto da palavra falada.
+  É inspiração, e nunca cópia: sem marca, trilha, letra ou imagem de canal nenhum.
+  Vídeo novo já nasce assim. Os antigos são refeitos aos poucos, dez por semana, sempre com os da mesma aula juntos.
+  Onde fica cada coisa
+    roteiros.js                 papel:1 no vídeo; em cada cena, f são as falas e d são os textos que aparecem na tela
+    papel/cenas/<vídeo>.js      o desenho. Uma função por cena, que recebe a hora (t) e as marcas da fala (s)
+    papel/objetos.js            a caixa de recortes: gente, celular, planilha, casa, moto. Uma linha "O.nome=" para cada um
+    papel/motor.js              as regras do papel: corte, sombra, câmera, letra, rabisco, legenda e virada de página
+    palco-papel.html            a mesa onde tudo aparece
+    sons.py                     papel, lápis e clique, bem baixos
+  Como uma cena sabe a hora certa
+    s.q('palavra')              o segundo em que a palavra é dita. s.q('palavra',1) é a segunda vez. Palavra que não está
+                                na cena para tudo, com aviso
+    s.f(2) e s.ff(2)            o começo e o fim da frase 2, contando do zero. s.c e s.fim são os da cena
+    Nenhum segundo escrito à mão: a fala mudou, o desenho acompanha.
+    CENAS['id'].vira diz de que lado a página vira. CENAS['id'].capa diz que instante vira capa
+  O caminho, dentro de kit/
+    1. Roteiro novo em roteiros.js. Frase curta, uma ideia por cena, 6 a 8 cenas
+    2. SO=id OUVE=RECONHECEDOR python voz.py MODELOS AUDIO   a cena é falada de uma vez, em até três tomadas. Com o
+                                reconhecedor (Whisper small, em sherpa-onnx), fica a tomada que se entende melhor
+                                Muitos vídeos? Rode quatro partes ao mesmo tempo: voz.py MODELOS AUDIO 0 4, 1 4, 2 4 e 3 4
+                                papel:.97 no roteiro fala 3% mais devagar, se ouve.py disser que o ritmo passou
+    3. O desenho da cena, olhando quadros soltos antes de gravar: node provas.js AUDIO id folha.jpg "12.5,c3". Com capa no
+                                lugar dos tempos, a folha mostra as capas como ficam na página
+    4. SO=id PY=PYTHON node gerar.js AUDIO                   PY é o python em que voz.py funciona
+    5. OUVE=RECONHECEDOR python ouve.py AUDIO id             mede ritmo, pausas, silêncio, estalos, volume e pico
+    6. node gerar.js indice AUDIO, e node conferir.js
+  Antes de aprovar um vídeo, responda
+    Dá para entender sem som? Dá para ler no celular, com 360 pontos de largura? Alguma coisa ficou parada mais de três
+    segundos? Alguma letra encosta na borda ou fica embaixo da legenda? Algo pisca mais de três vezes por segundo?
+    A fala diz preço, plano, limite ou versão? Se diz, tire e aponte para a página "Preços e limites".
 
 Toda família cabe
   Nenhum texto, exemplo, tela ou vídeo supõe marido e esposa, nem que homem ou mulher tenha este ou aquele papel.
@@ -151,8 +189,13 @@ O certificado
 Arquivos do kit
   roteiros.js     fala e cenas dos vídeos. É o que se edita
   pronuncia.json  como nomes em inglês e siglas são lidos
-  palco.html      palco animado das cenas
+  palco.html      palco animado das cenas, no estilo antigo
+  palco-papel.html, papel/
+                  palco de papel recortado: motor.js, objetos.js e um arquivo de cenas por vídeo
   voz.py          narração
+  ouve.py         mede a narração: ritmo, pausas, silêncio, estalos, volume e pico
+  sons.py         papel, lápis e clique dos vídeos de papel
+  provas.js       folha com quadros soltos ou com as capas, para olhar antes de gravar
   gerar.js        vídeos, capas e índice
   filme.js        abre o aplicativo da família e guarda as telas que os vídeos dele mostram
   palco-app.js    cenas dos vídeos do aplicativo: aparelhos, lupa, toque e dica
@@ -170,13 +213,19 @@ Arquivos do kit
                   testes do dinheiro da família, dos números das 7 aulas de "Claude em casa" e da ponte com o Google.
   certificado.teste.js
                   regra do certificado, registro da emissão e 2ª via
-                  O conferidor roda os nove
+                  O conferidor roda todos estes
+  monte.teste.js  teste da ferramenta do assistente por voz. O conferidor roda este também
+  redes.teste.js  teste das duas ferramentas de redes sociais. O conferidor roda este também
+  frete.teste.js  teste da conta de frete. O conferidor roda este também
+  assistente.teste.js
+                  teste de "Monte o seu assistente". O conferidor roda este também
   google-falso.js planilha, Gmail e Agenda de mentira, para o teste da ponte
   radar.teste.js  teste do radar
   selos.json      selos. Gerado, não se edita
   base.js         o que os programas têm em comum
-  Se você baixou o kit pela página do Claude, palco, voz e planilhas vêm como .txt.
-  Salve como palco.html, voz.py e planilhas.py. Baixe também os arquivos da página, com a mesma organização.
+  Se você baixou o kit pela página do Claude, as páginas e os programas em Python vêm como .txt.
+  Salve como palco.html, palco-papel.html, voz.py, ouve.py, sons.py e planilhas.py. Baixe também os arquivos da página,
+  com a mesma organização.
 
 Onde fica cada aula
   curso.js       as 13 aulas principais, o guia e o desafio
@@ -188,6 +237,11 @@ Onde fica cada aula
   escritorio.js  as 5 aulas de Office, administrativo e Duet no escritório, os 78 pedidos e os 5 documentos delas
   familia.js     as 3 aulas do orçamento da família e os 7 documentos delas
   casa.js        as 4 aulas de curiosidades, as 12 histórias, os 48 pedidos da casa e os 6 documentos delas
+  jarvis.js      as 3 aulas do assistente por voz, no fim de Assistentes autônomos
+  instagram.js   as 2 aulas de Instagram: uma ideia em cinco formatos e os comentários
+  linkedin.js    as 2 aulas de LinkedIn: a sua voz, os fatos e a hora de publicar
+  logistica.js   as 3 aulas do projeto de Logística, os 3 laboratórios e os 3 documentos delas
+  autonomos.js   as 4 aulas de Assistentes autônomos, os 4 laboratórios e os 3 documentos delas
   dicas.js       a aula "Uma parte por vez", os 2 documentos de dicas e a tabela de bolso de modelo e esforço
   bonus.js       as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
   docs.js        os documentos e códigos da biblioteca
@@ -195,12 +249,16 @@ Onde fica cada aula
   labs.js        os laboratórios de Segurança e o prédio da aula "Cloudflare do zero"
   labs-casa.js   os 5 laboratórios de "Claude em casa"
 
-Onde ficam as 18 ferramentas da Bancada
+Onde ficam as 23 ferramentas da Bancada
   regras.js       modelo e esforço: as 38 tarefas, o mapa, as perguntas e o que fazer quando não fica bom
   regras-mais.js  outras 11: perguntas, contas e textos de cada uma
   equipe.js       "Monte o seu kit", "Fábrica de agente" e os seis agentes da equipe da casa
   rede.js         "Raio X do repositório" e "Que peças da Cloudflare usar?"
   lar.js          "Plano para sair das dívidas" e "Dá para resolver em casa?"
+  monte.js        "Monte o seu Jarvis"
+  redes.js        "Essa publicação está boa?" e "Uma ideia, cinco formatos"
+  frete.js        "Qual transportadora escolher?"
+  assistente.js   "Monte o seu assistente"
   bancada.js      a tela de todas, dentro das aulas e na página Bancada
   lista.js        a tela da lista do mês, dentro das aulas e na página dela
   A ferramenta errou com o pedido de alguém? Some a frase em regras.teste.js, corrija a regra e rode o teste.

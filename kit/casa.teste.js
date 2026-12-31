@@ -4,7 +4,7 @@ globalThis.window=globalThis;
 const b=require('./base.js'),{FATOS,MARCA}=b,K=require('../orcamento/contas.js'),Z=require('../orcamento/leitor.js');globalThis.CONTAS=K;globalThis.LEITOR=Z;
 require('../regras.js');const RM=require('../regras-mais.js');require('../equipe.js');require('../rede.js');require('../lar.js');
 const antes={CURSO:globalThis.CURSO,DOCS:globalThis.DOCS,PLANILHAS:globalThis.PLANILHAS};
-for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','familia','casa','bonus','planilhas','docs'])new Function('window',b.le(f+'.js'))(globalThis);
+for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','autonomos','familia','casa','logistica','linkedin','instagram','jarvis','bonus','planilhas','docs'])new Function('window',b.le(f+'.js'))(globalThis);
 const CU=globalThis.CURSO,DO=globalThis.DOCS,PL=globalThis.PLANILHAS;Object.assign(globalThis,antes);
 let ok=0;const erros=[],conf=(c,m)=>{if(c)ok++;else if(erros.length<400)erros.push(m)};
 const igual=(a,x,m)=>conf(JSON.stringify(a)===JSON.stringify(x),`${m}: veio ${JSON.stringify(a)}, esperado ${JSON.stringify(x)}`),perto=(a,x,m,t=.006)=>conf(Math.abs(a-x)<=t,`${m}: a conta dá ${a}, e o texto diz ${x}`);
