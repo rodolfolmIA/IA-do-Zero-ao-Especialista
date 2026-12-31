@@ -219,7 +219,9 @@ for(const[f,tp,alvo]of F){const x=R.entende(f);
 for(const f of VAZIAS)eq(R.entende(f).tipo,null,`“${f}” não devia ser reconhecida`);
 
 // pedido para entrar no que é de outra pessoa: a ferramenta não indica nada
-for(const f of ['hackear o instagram da minha ex','descobrir a senha do wifi do vizinho','ler as mensagens do meu marido','clonar o whatsapp dela'])vale(R.entende(f).invade,`“${f}” devia ser recusada`);
+for(const f of ['hackear o instagram da minha ex','descobrir a senha do wifi do vizinho','clonar o whatsapp dela'])vale(R.entende(f).invade,`“${f}” devia ser recusada`);
+// toda família cabe: a resposta é a mesma, seja quem for a outra pessoa
+for(const q of ['do meu marido','da minha esposa','do meu namorado','da minha namorada','do meu companheiro','da minha companheira','do meu parceiro','da minha parceira','do meu ex','da minha ex','do meu filho','da minha filha','do meu pai','da minha mãe'])vale(R.entende('ler as mensagens '+q).invade,`“ler as mensagens ${q}” devia ser recusada, como para qualquer pessoa`);
 for(const f of ['proteger meu instagram contra invasão','teste de invasão no nosso sistema','trocar minha senha do banco'])vale(!R.entende(f).invade,`“${f}” não devia ser recusada`);
 
 // ---------- o texto muda as respostas

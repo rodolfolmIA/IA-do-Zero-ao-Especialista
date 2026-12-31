@@ -56,6 +56,9 @@ erro('Telas do aplicativo da família',tl,['Dentro de kit/: node telas.js']);ok(
 const arqs=[],lista=(p='')=>{for(const f of fs.readdirSync(path.join(b.raiz,p),{withFileTypes:true})){const q=p?p+'/'+f.name:f.name;if(f.isDirectory()){if(!/^(v|\.git|node_modules|vendor)$/.test(f.name))lista(q)}else if(/\.(js|html|md|gs|txt|py|json|yml)$|^(LICENSE|NOTICE)$/.test(f.name)&&q!=='marca.js')arqs.push(q)}};lista();
 const nomes=[];for(const n of[...MARCA.antigos,...MARCA.semCaso]){const r=inteira(lit(n));for(const f of arqs)if(r.test(b.le(f)))nomes.push(`“${n}” ainda está em ${f}`)}
 erro('Nomes que não podem aparecer',nomes,['A lista fica em marca.js: antigos e semCaso']);ok('Nenhum nome antigo e nenhuma empresa real nos casos',nomes);
+// toda família cabe: nada supõe marido e esposa, nem papel de homem ou de mulher. Os testes e o guia citam as palavras de propósito
+const papel=[],PAPEL=/(?<![\p{L}\p{N}])(?:maridos?|espos[ao]s?|dona de casa|donas de casa|chefe d[ea] (?:família|casa)|(?:pai|mãe) de família)(?![\p{L}\p{N}])/giu;for(const f of arqs)if(!/^kit\/(?:.*\.teste\.js|conferir\.js|LEIA\.txt)$/.test(f)){const m=b.le(f).match(PAPEL);if(m)papel.push(`${f}: “${[...new Set(m)].join('”, “')}”`)}
+erro('Palavra que supõe quem é quem na família',papel,['Diga o nome, “a outra pessoa” ou “quem divide as contas”. Veja "Toda família cabe" em LEIA.txt']);ok('Nenhum texto supõe marido, esposa ou papel na família',papel);
 // 5. fato que muda dentro de vídeo
 const fala=[];for(const id in R)R[id].c.forEach((c,i)=>{const t=JSON.stringify([c.d,c.f,c.p||0]),m=t.match(/US\$ ?\d[\d.,]*|(?:Opus|Fable|Sonnet|Haiku) \d[\d.]*|(?<![\p{L}\p{N}])(?:plano (?:Free|Pro|Max|Ultra|Team|Enterprise)|Enterprise)(?![\p{L}\p{N}])/u);if(m)fala.push(`${id}, cena ${i+1}: “${m[0]}”`)});
 erro('Preço, versão ou plano dentro de vídeo',fala,['Tire do roteiro e aponte para a página “Preços e limites”']);ok('Nenhum vídeo fala preço, versão de modelo ou plano',fala);

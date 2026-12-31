@@ -55,7 +55,7 @@ C.aulas.push(
 resumo:"Enxergar para onde vai o dinheiro, combinar limites com quem mora junto e manter tudo em dez minutos por semana.",
 objetivos:["Montar o mês a partir do que entra e do que já tem data","Registrar gastos por foto, voz, PDF e texto, e conferir antes de gravar","Combinar limites por envelope com quem mora junto","Usar o Claude para achar o que vaza sem entregar dado que ele não precisa ver"],
 pontos:[
-["Orçamento é combinado","Planilha perfeita que só uma pessoa entende dura duas semanas. O que funciona é um acordo simples, que a casa inteira sabe repetir."],
+["Orçamento é combinado","Planilha perfeita que só uma pessoa entende dura duas semanas. O que funciona é um acordo simples, que a casa inteira sabe repetir. Família, aqui, é quem divide as contas: todo casal, quem cria os filhos sem par, avó e neto, amigos na mesma casa, ou só você."],
 ["Três perguntas","Quanto entra? O que já tem dono e data? Quanto sobra para viver até o próximo dinheiro entrar? O resto é detalhe."],
 ["Quatro portas de entrada","Foto do cupom, voz, PDF do extrato e texto. Use a que der menos trabalho na hora. Gasto que fica para anotar depois costuma sumir."],
 ["A máquina lê, você confere","Cupom amassado confunde 8 com 3. O programa sugere e mostra antes de gravar. Cinco segundos ali evitam um mês torto."],
@@ -85,7 +85,7 @@ etapas:{t:"O primeiro mês, uma semana de cada vez",lin:[
 nota:"O Banco Central ensina quatro passos parecidos: planejar, registrar, agrupar e avaliar."},
 fichas:[
 ["Renda que muda todo mês","Planeje com o menor mês dos últimos seis. O que vier a mais tem destino combinado antes de chegar.",[["Base do plano","O mês mais fraco"],["No mês bom","Primeiro a reserva, depois a dívida"]]],
-["Casal com contas separadas","Um envelope comum para a casa, e o resto é de cada um. A conversa fica só sobre o que é comum.",[["Comum","Moradia, mercado, filhos"],["De cada um","Sem prestar contas"]]],
+["Duas contas, uma casa","Vale para todo casal e para quem divide o aluguel. Um envelope comum para a casa, e o resto é de cada um. A conversa fica só sobre o que é comum.",[["Comum","Moradia, mercado, filhos"],["De cada um","Sem prestar contas"]]],
 ["Casa com adolescente","Mostre o total do envelope e deixe a escolha com a pessoa. Quem decide junto cuida junto.",[["Funciona","Um valor por semana"],["Atrapalha","Fiscalizar compra por compra"]]],
 ["Quem mora só","O perigo é o gasto que ninguém mais vê. Marque o encontro de domingo na agenda, com nome e hora.",[["Olhe primeiro","Assinatura e entrega"],["Ajuda","Aviso no celular"]]]],
 blocos:{s2:[{t:"O que dizer, e o que o aplicativo entende",cab:["Você diz","Ele anota"],lin:[

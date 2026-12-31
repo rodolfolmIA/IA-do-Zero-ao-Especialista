@@ -124,7 +124,7 @@ quadro:{t:"Oito situações para copiar",cab:["Quem","O que o Duet faz","A ideia
 ["Jurídico da Girassol","Põe os contratos da semana em ordem de prioridade, com o motivo","Pedir a ordem, e não só a lista"],
 ["Suporte da Girassol","Toda sexta, lista os chamados que ficaram sem retorno","Listar toda semana o que ficou parado"],
 ["Escola Horizonte","Junta em um resumo o que a secretaria via em cinco telas","Trocar cinco consultas por uma mensagem"],
-["Lia, que trabalha de casa","Entrega a lista antes de buscar os filhos e lê o relatório à noite","Delegar ao sair e ler na volta"],
+["Otávio, que trabalha de casa","Entrega a lista antes de buscar os filhos e lê o relatório à noite","Delegar ao sair e ler na volta"],
 ["Caio, representante comercial","Dita a lista de tarefas enquanto caminha entre dois clientes","Usar a voz longe da mesa"]],nota:"Empresas e pessoas inventadas para o curso, em situações que o Duet atende segundo o guia oficial. Valem como ideia, e não como promessa de resultado."},
 erro:["Ligar 48 pedidos de uma vez","Escolha um, use por uma semana e só depois some outro. Três pedidos que você confere valem mais que trinta que ninguém lê."],
 caso:{s:"A Distribuidora Girassol, empresa fictícia do curso, perde clientes por demora na resposta. Você vai subir os três degraus, uma semana em cada um.",p:[

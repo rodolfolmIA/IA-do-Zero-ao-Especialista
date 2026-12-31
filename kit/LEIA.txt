@@ -102,6 +102,15 @@ Gravar vídeos
   Telas do aplicativo na aula "O aplicativo da família" (precisa de Node com Playwright):
     node telas.js                                                abre o aplicativo, fotografa e registra o selo
 
+Toda família cabe
+  Nenhum texto, exemplo, tela ou vídeo supõe marido e esposa, nem que homem ou mulher tenha este ou aquele papel.
+  Diga o nome da pessoa, "a outra pessoa", "quem divide as contas" ou "quem mora junto".
+  Nos exemplos, varie com naturalidade e sem comentar: duas mulheres, dois homens, uma mulher e um homem, quem cria os
+  filhos sem par, avó e neto, amigos na mesma casa, quem mora só.
+  O aplicativo pergunta só o nome ou apelido: nunca sexo, gênero nem papel. Todo mundo tem os mesmos poderes nele.
+  O conferidor procura as palavras que não podem entrar. O regras.teste.js confere que a Bancada responde igual, seja
+  quem for a outra pessoa.
+
 O aplicativo da família
   Mora em ../orcamento/ e abre sozinho, no endereço do site com /orcamento/ no fim. Com ?demo=1, abre a Família Moreira.
   Não passa pela entrada por e-mail do curso, para funcionar na tela inicial do celular.
