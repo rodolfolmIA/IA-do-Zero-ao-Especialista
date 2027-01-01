@@ -44,7 +44,8 @@ As páginas abertas: o que a busca encontra
   a três blocos que a pessoa usa na hora, perguntas, fontes e apoio (o trecho da aula que sustenta o que a página diz).
   A data de cada página só muda quando o conteúdo dela muda: é o que a busca espera do mapa. Ela fica em apresenta.json.
   O que nunca entra: pergunta de quiz, gabarito, trecho inteiro de aula, e-mail, nota ou elogio inventado.
-  Código do Search Console: ENTRADA.verifica, em apresenta-textos.js.
+  Código do Search Console: ENTRADA.verifica, em apresenta-textos.js. Sai só na entrada do site. Não o apague: o Google volta
+  a procurar por ele, e sem ele a confirmação cai.
   O artefato não usa estas páginas. No site, as letras moram em ../assuntos/letras/, com a licença: abrir o curso não pede
   nada ao Google Fonts.
 

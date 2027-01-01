@@ -403,8 +403,9 @@ l:[['Ainda não tem convite?','Peça acesso com nome e e-mail. Quem administra o
 // A entrada do site: título e descrição para a busca
 const ENTRADA={titulo:'Curso de Claude em português, do zero ao especialista',
 desc:'Aprenda a usar o Claude no trabalho e em casa, com vídeo, prática, ferramentas e certificado de curso livre. Curso independente: peça o seu acesso.',
-// código do Search Console, quando quem administra o site mandar. Não é segredo: ele aparece na página
-verifica:''};
+// código do Search Console, enviado por quem administra o site em 01/01/2027. Não é segredo: ele aparece na página.
+// Não apague: o Google volta a procurar por ele, e sem ele a confirmação do site cai
+verifica:'t55bc6QATrAQPPSFrFD5xdkv67Miwlev0Ny9rOhC4BE'};
 
 const PERDIDA={titulo:'Página não encontrada',h1:'Esta página não está na parede',resposta:'O endereço mudou ou foi digitado com alguma letra trocada. As ferramentas continuam aqui: escolha um caminho.'};
 
