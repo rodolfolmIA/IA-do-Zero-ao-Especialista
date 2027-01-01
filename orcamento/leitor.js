@@ -4,7 +4,7 @@
 (raiz=>{
 'use strict';
 const C=raiz.CONTAS||(typeof require==='function'?require('./contas.js'):null);
-const{centavos,chao,soma,semana,existe,noMes,maisMes,dias,categoria,parecido}=C,p2=n=>String(n).padStart(2,'0');
+const{centavos,chao,soma,semana,existe,noMes,maisMes,dias,categoria,parecido,bonito}=C,p2=n=>String(n).padStart(2,'0');
 const VAL='(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)';
 
 /* ---------- números falados ---------- */
@@ -82,8 +82,6 @@ function forma(t,formas){
   if(m=/\b(?:n[oa] |com |por )?boleto\b/.exec(t))return{id:de('debito'),tira:m[0]};
   return null}
 const maiusc=s=>s?s[0].toUpperCase()+s.slice(1):s;
-// "MERCADO DO BAIRRO" vira "Mercado do Bairro": letra maiúscula em tudo cansa a leitura. sempre:1 arruma também o que veio misturado
-function bonito(s,sempre){s=s||'';if(!sempre&&(s!==s.toUpperCase()||!/[A-ZÀ-Ú]{3}/.test(s)))return s;return s.toLowerCase().replace(/[^\s\/*-]+/g,(w,i)=>/^(ted|doc|iof|tv|ipva|iptu|darf)$/.test(w)?w.toUpperCase():i&&/^(d[aeo]s?|e|em|com|n[ao])$/.test(w)?w:w.replace(/[a-zà-ú]/,x=>x.toUpperCase()))}
 // tira do texto original (com acento) os pedaços que já foram entendidos no texto sem acento
 function tiraPartes(orig,partes){let t=orig;for(const p of partes.filter(Boolean).sort((a,b)=>b.length-a.length)){const i=chao(t).indexOf(p);if(i>=0&&chao(t).length===t.length)t=t.slice(0,i)+' '+t.slice(i+p.length)}return t}
 const PONTAS=/^(?:(?:e|a|o|as|os|um|uma|no|na|nos|nas|em|de|do|da|dos|das|com|num|numa|pro|pra|para|ao|ate|por|pelo|pela|que|la|ali|foi|foram|deu|la no|la na)\s+)+|(?:\s+(?:e|a|o|no|na|em|de|do|da|com|pra|para|por|que|foi|vence|vencendo|todo|toda|mes|meses))+$/gi;
@@ -218,6 +216,9 @@ function extrato(linhas,ctx={}){
   // sem ano na linha, vale o ano do vencimento, do período ou da última data completa do documento
   const cheias=[...tudo.matchAll(/\b(\d{2})\/(\d{2})\/(\d{4})\b/g)].map(m=>monta(+m[3],+m[2],+m[1])).filter(s=>s&&Math.abs(dias(s,h))<1500).sort(),comNome=[...tudo.matchAll(new RegExp('\\b(\\d{1,2}) (?:de )?'+MESRE+' (?:de )?(20\\d\\d)\\b','g'))].map(m=>monta(+m[3],MES[m[2]],+m[1])).filter(Boolean).sort();
   const ref=r.vence||(doc==='extrato'?[...cheias,...comNome].sort().pop():null)||h;
+  // o período escrito no extrato. Nunca passa de hoje: o que ainda vai acontecer não está conferido
+  if(doc==='extrato'){const p=/\b(\d{2})\/(\d{2})\/(\d{4})\s*(?:a|ate|-)\s*(\d{2})\/(\d{2})\/(\d{4})\b/.exec(tudo),a=p&&monta(+p[3],+p[2],+p[1]),b=p&&monta(+p[6],+p[5],+p[4]);if(a&&b&&a<=b&&dias(a,b)<=370)Object.assign(r,{ini:a,fim:b>h?h:b})}
+  r.pista=Math.max(fat,ext);
   let grupo=null,sinalGrupo=0,futuro=false,saldoAntes=null;const comSaldo=[];
   for(let i=0;i<L.length;i++){let l=L[i],b=B[i];
     if(/(?:parcelas?|compras|lancamentos|proximas?) .{0,24}(?:futur|proxima|a vencer|vincend)|proximas faturas|compromissos futuros/.test(b)&&!new RegExp('^\\s*\\d{2}[/ ]').test(b)){futuro=true;grupo=null;continue}
@@ -266,7 +267,8 @@ function ofx(t,ctx={}){const um=(b,k)=>{const m=new RegExp('<'+k+'>([^<\\r\\n]*)
     const o={tipo:v>0?'entrada':'gasto',data,valor:Math.abs(v),desc,forma:'',cat:'',origem:'ofx',falta:[]},id=um(b,'FITID');if(id)o.ref=`ofx:${conta}:${id}`;
     const p=/(?:parc(?:ela)?\.?\s*)?(\d{1,2})\s*\/\s*(\d{1,2})\s*$/i.exec(desc);if(p&&+p[2]>=2&&+p[1]<=+p[2]&&+p[1]>0){o.parc={n:+p[1],de:+p[2]};o.desc=desc.slice(0,p.index).replace(/[-\s]+$/,'')}
     const x=chao(desc);if(cart&&v>0&&RECEBIDO.test(x)||!cart&&/pagamento (?:de |da )?fatura|pagto fatura|pgto fatura|aplicacao automatica|resgate automatico/.test(x))o.cat='fora';else if(v<0)o.cat=categoria(desc,ctx.regras)||'';if(o.tipo==='gasto'&&!o.cat)o.falta.push('cat');itens.push(o)}
-  const s=um(t.split(/<LEDGERBAL>/i)[1]||'','BALAMT');return{doc:cart?'fatura':'extrato',itens,futuras:[],saldoFim:s?centavos(s):null,bate:null,soma:itens.reduce((a,x)=>a+(x.tipo==='entrada'?1:-1)*x.valor,0)}}
+  const s=um(t.split(/<LEDGERBAL>/i)[1]||'','BALAMT'),dia=k=>{const d=um(t,k);return/^\d{8}/.test(d)?monta(+d.slice(0,4),+d.slice(4,6),+d.slice(6,8)):null},hj=ctx.hoje||C.hoje(),fim=dia('DTEND');
+  return{doc:cart?'fatura':'extrato',itens,futuras:[],ini:dia('DTSTART'),fim:fim&&fim>hj?hj:fim,banco:cart?'':BANCOS[um(t,'BANKID').padStart(3,'0').slice(-3)]||um(t,'ORG').slice(0,30),fim4:um(t,'ACCTID').replace(/\D/g,'').slice(-4),saldoFim:s?centavos(s):null,bate:null,soma:itens.reduce((a,x)=>a+(x.tipo==='entrada'?1:-1)*x.valor,0)}}
 function linhasCsv(t){t=t.replace(/^\uFEFF/,'');const p=t.split(/\r?\n/).slice(0,12).join('\n'),n=c=>p.split(c).length,sep=[';','\t',','].sort((a,b)=>n(b)-n(a))[0],s=[];let l=[],c='',q=false;
   for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===sep){l.push(c);c=''}else if(x==='\n'){l.push(c.replace(/\r$/,''));s.push(l);l=[];c=''}else c+=x}
   if(c||l.length){l.push(c);s.push(l)}return s.map(x=>x.map(y=>y.trim())).filter(x=>x.some(Boolean))}

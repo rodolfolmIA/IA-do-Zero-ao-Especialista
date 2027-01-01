@@ -50,14 +50,21 @@ async function codigos(i){const s=[];if('BarcodeDetector'in raiz)try{const f=awa
   if(s.length)return s;
   try{await script('jsqr.js');for(const[lado,partes]of[[900,1],[1500,1],[1500,3]]){const c=reduz(i,lado),x=c.getContext('2d',{willReadFrequently:true}),h=partes===1?c.height:Math.round(c.height/2);for(let k=0;k<partes;k++){const y=partes===1?0:Math.round((c.height-h)*k/(partes-1)),d=x.getImageData(0,y,c.width,h),r=raiz.jsQR(d.data,c.width,h,{inversionAttempts:'dontInvert'});if(r&&r.data)return[r.data]}await espera(0)}}catch(e){/* sem QR code, segue com as letras */}
   return s}
-async function foto(blob,aviso,modo){aviso?.({t:'Abrindo a foto',p:.02});const i=await abreImagem(blob),cod=await codigos(i);let c=limpa(reduz(i,1500));const g=angulo(c);if(g)c=gira(c,g);await espera(0);const texto=await letras(c,aviso,modo);return{texto,codigos:cod,angulo:g}}
+// apaga as linhas de quadro e de tabela: na leitura, letra que encosta em linha some. Só sai traço comprido e fino, e letra não tem traço assim
+function semLinhas(c){const l=c.width,a=c.height,x=c.getContext('2d',{willReadFrequently:true}),img=x.getImageData(0,0,l,a),d=img.data,E=new Uint8Array(l*a),fino=Math.max(7,l*.006|0),min=Math.max(60,l*.055|0);for(let i=0,j=0;i<E.length;i++,j+=4)E[i]=d[j]<150?1:0;
+  const passa=(n,m,anda,pula)=>{const L=new Uint8Array(l*a);for(let i=0;i<n;i++)for(let j=0;j<m;){if(!E[i*pula+j*anda]){j++;continue}const de=j;let ate=j;for(j++;j<m&&j-ate<4;j++)if(E[i*pula+j*anda])ate=j;if(ate-de>=min)for(let k=de;k<=ate;k++)L[i*pula+k*anda]=1;j=ate+1}
+    for(let j=0;j<m;j++)for(let i=0;i<n;){if(!L[i*pula+j*anda]){i++;continue}const de=i;while(i<n&&L[i*pula+j*anda])i++;if(i-de>fino)continue;for(let k=Math.max(0,de-2);k<Math.min(n,i+2);k++){const q=k*pula+j*anda;if(k>=de&&k<i||!E[q])d[q*4]=d[q*4+1]=d[q*4+2]=255}}};
+  passa(a,l,1,l);passa(l,a,l,1);x.putImageData(img,0,0);return c}
+async function foto(blob,aviso,modo){aviso?.({t:'Abrindo a foto',p:.02});const i=await abreImagem(blob),cod=await codigos(i);let c=limpa(reduz(i,1500));const g=angulo(c);if(g)c=gira(c,g);semLinhas(c);await espera(0);const texto=await letras(c,aviso,modo);return{texto,codigos:cod,angulo:g}}
 
 /* ---------- PDF ---------- */
 let pdfjs=null;
 const DATA=/^\s*(?:\d{2}[\/.]\d{2}(?:[\/.]\d{2,4})?|\d{1,2} ?(?:de )?(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez))(?:\s|$)/i,DIN=/\d,\d{2}(?!\d)/;
 // junta os pedacinhos de texto da página em linhas, da esquerda para a direita
-function emLinhas(it){const L=[];for(const i of it.slice().sort((a,b)=>b.y-a.y||a.x-b.x)){const l=L[L.length-1];if(l&&Math.abs(l.y-i.y)<=Math.max(1.5,.42*Math.min(l.h,i.h)))l.it.push(i);else L.push({y:i.y,h:i.h,it:[i]})}
-  return L.map(l=>{l.it.sort((a,b)=>a.x-b.x);let s='',fim=null;for(const i of l.it){if(fim!==null){const v=i.x-fim,k=i.h*.5;if(v>k*3)s+='   ';else if(v>k*.28&&!/\s$/.test(s)&&!/^\s/.test(i.s))s+=' '}s+=i.s;fim=i.x+i.w}return s.replace(/\s+$/,'')}).filter(l=>l.trim())}
+// cada linha em pedaços, com o lugar de cada um na página: é assim que o contracheque sabe em que coluna o valor está
+function emPecas(it){const L=[];for(const i of it.slice().sort((a,b)=>b.y-a.y||a.x-b.x)){const l=L[L.length-1];if(l&&Math.abs(l.y-i.y)<=Math.max(1.5,.42*Math.min(l.h,i.h)))l.it.push(i);else L.push({y:i.y,h:i.h,it:[i]})}
+  return L.map(l=>{l.it.sort((a,b)=>a.x-b.x);const P=[];let fim=0;for(const i of l.it){const p=P[P.length-1],v=i.x-fim,k=i.h*.5;if(!p||v>k*3)P.push({s:i.s,x:i.x,w:i.w});else{if(v>k*.28&&!/\s$/.test(p.s)&&!/^\s/.test(i.s))p.s+=' ';p.s+=i.s;p.w=i.x+i.w-p.x}fim=i.x+i.w}return P})}
+const junta=P=>P.map(p=>p.map(x=>x.s).join('   ').replace(/\s+$/,'')).filter(l=>l.trim()),emLinhas=it=>junta(emPecas(it));
 // fatura em duas colunas: há datas começando em dois lugares da página, e valores em dinheiro dos dois lados
 function emColunas(it,larg){const xs=it.filter(i=>DATA.test(i.s)).map(i=>i.x).sort((a,b)=>a-b);if(xs.length<6)return null;
   for(let k=1;k<xs.length;k++){const salto=xs[k]-xs[k-1];if(salto<larg*.2||k<3||xs.length-k<3)continue;const corte=xs[k]-3,din=it.filter(i=>DIN.test(i.s)),esq=din.filter(i=>i.x+i.w<=corte+2).length,dir=din.filter(i=>i.x>=corte).length;if(esq>=3&&dir>=3)return[it.filter(i=>i.x<corte),it.filter(i=>i.x>=corte)]}
@@ -66,13 +73,13 @@ async function pdf(dados,{senha,aviso}={}){aviso?.({t:'Abrindo o PDF',p:.05});
   if(!pdfjs)try{pdfjs=await import(BASE+'pdf.js');pdfjs.GlobalWorkerOptions.workerSrc=BASE+'pdf.worker.js'}catch(e){pdfjs=null;throw erro('Não deu para carregar o leitor de PDF. Confira a internet e tente de novo.')}
   let doc;const tarefa=pdfjs.getDocument({data:new Uint8Array(dados.slice(0)),password:senha||undefined,isEvalSupported:false,enableXfa:false,wasmUrl:BASE,verbosity:0});
   try{doc=await tarefa.promise}catch(e){if(e.name==='PasswordException')throw erro(senha?'A senha não abriu o arquivo. Tente de novo.':'Este PDF tem senha.',{senha:true});throw erro('Não consegui abrir este PDF. Ele pode estar incompleto: baixe de novo do banco.')}
-  const linhas=[],inteiras=[],n=Math.min(doc.numPages,MAXPAG);let dupla=false,letrasNo=0;
+  const linhas=[],inteiras=[],pecas=[],n=Math.min(doc.numPages,MAXPAG);let dupla=false,letrasNo=0;
   for(let p=1;p<=n;p++){aviso?.({t:`Lendo a página ${p} de ${n}`,p:.1+p/n*.8});const pg=await doc.getPage(p),t=await pg.getTextContent(),v=pg.view,larg=v[2]-v[0];
     const it=t.items.filter(i=>i.str&&i.str.trim()&&Math.abs(i.transform[1])<.2*Math.abs(i.transform[0]||1)).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:Math.abs(i.transform[3])||i.height||9}));letrasNo+=it.reduce((s,i)=>s+i.s.length,0);
-    const tudo=emLinhas(it),c=emColunas(it,larg);inteiras.push(...tudo);if(c){dupla=true;linhas.push(...emLinhas(c[0]),...emLinhas(c[1]))}else linhas.push(...tudo);pg.cleanup()}
+    const P=emPecas(it),tudo=junta(P),c=emColunas(it,larg);if(p<=6)pecas.push(...P);inteiras.push(...tudo);if(c){dupla=true;linhas.push(...emLinhas(c[0]),...emLinhas(c[1]))}else linhas.push(...tudo);pg.cleanup()}
   // sem letras dentro: é papel escaneado. Vira imagem e passa pelo leitor de fotos
-  let escaneado=false;if(letrasNo<40*n){escaneado=true;const m=Math.min(doc.numPages,MAXFOTO);linhas.length=0;for(let p=1;p<=m;p++){const pg=await doc.getPage(p),b=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(3,1500/Math.min(b.width,b.height))}),c=tela(vp.width,vp.height);await pg.render({canvas:c,canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport:vp}).promise;let k=limpa(c);const g=angulo(k);if(g)k=gira(k,g);const s=await letras(k,x=>aviso?.({t:`${x.t}, página ${p} de ${m}`,p:(p-1+x.p)/m}));linhas.push(...s.split('\n'));pg.cleanup()}}
-  const total=doc.numPages;await tarefa.destroy();return{linhas,inteiras:dupla?inteiras:null,texto:(dupla?inteiras:linhas).join('\n'),paginas:total,lidas:escaneado?Math.min(total,MAXFOTO):n,escaneado}}
+  let escaneado=false;if(letrasNo<40*n){escaneado=true;pecas.length=0;const m=Math.min(doc.numPages,MAXFOTO);linhas.length=0;for(let p=1;p<=m;p++){const pg=await doc.getPage(p),b=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(3,1500/Math.min(b.width,b.height))}),c=tela(vp.width,vp.height);await pg.render({canvas:c,canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport:vp}).promise;let k=limpa(c);const g=angulo(k);if(g)k=gira(k,g);semLinhas(k);const s=await letras(k,x=>aviso?.({t:`${x.t}, página ${p} de ${m}`,p:(p-1+x.p)/m}));linhas.push(...s.split('\n'));pg.cleanup()}}
+  const total=doc.numPages;await tarefa.destroy();return{linhas,pecas:pecas.length?pecas:null,inteiras:dupla?inteiras:null,texto:(dupla?inteiras:linhas).join('\n'),paginas:total,lidas:escaneado?Math.min(total,MAXFOTO):n,escaneado}}
 
 // tudo que o aplicativo precisa para ler sem internet
 const PECAS=['pdf.js','pdf.worker.js','openjpeg.wasm','jbig2.wasm','qcms_bg.wasm','tesseract.js','tesseract.worker.js','tesseract-core-simd-lstm.js','tesseract-core-simd-lstm.wasm','por.traineddata.gz','jsqr.js'];

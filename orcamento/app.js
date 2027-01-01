@@ -1,5 +1,6 @@
 // APP: o estado, os endereços das telas e as telas do dia a dia (início, contas, lançamentos e envelopes).
-// As contas ficam em contas.js, a leitura em leitor.js, os dados em guarda.js, a entrada em entrada.js, as dívidas em dividas.js e o resto em mais.js.
+// As contas ficam em contas.js, a leitura em leitor.js, os dados em guarda.js, a entrada em entrada.js, o banco em concilia.js e extrato.js,
+// as dívidas em dividas.js e o resto em mais.js.
 (raiz=>{
 'use strict';
 const C=CONTAS,G=GUARDA,A=AGENDA,$=(s,p=document)=>p.querySelector(s);
@@ -9,7 +10,7 @@ const R=C.reais,H=()=>raiz.HOJE_TESTE||C.hoje();
 
 /* ---------- desenhos ---------- */
 const TR={...FICHA.desenhos,
-  mais1:'M12 5v14M5 12h14',mais:'M5 12h.01M12 12h.01M19 12h.01',
+  recibo:'M5 3h14v18l-2.3-1.5-2.4 1.5-2.3-1.5L9.7 21l-2.4-1.5L5 21zM9 8h6M9 12h6M9 16h3', mais1:'M12 5v14M5 12h14',mais:'M5 12h.01M12 12h.01M19 12h.01',
   lapis:'M4 20l1-4L16.500 4.500l3 3L8 19zM14 7l3 3',
   email:'M3 6h18v12H3zM3 7l9 7 9-7',lixo:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5',
   cartao:'M3 6h18v12H3zM3 10h18M6 15h4',manda:'M12 15V4M8 8l4-4 4 4M5 13v7h14v-7',copia:'M9 9h11v11H9zM15 9V4H4v11h5',baixa:'M12 4v11M8 11l4 4 4-4M5 20h14',
@@ -21,14 +22,15 @@ const ic=(n,t=24)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="no
 const E={itens:new Map(),fila:[],mes:H().slice(0,7),exemplo:false,bateu:'',busca:'',filtro:'',v:0};
 let memo=null,memoV=-1;
 // os dados na forma que contas.js espera, refeitos só quando algo muda
-function D(){if(memoV===E.v)return memo;const v=[...E.itens.values()].filter(x=>!x.apagado),de=t=>v.filter(x=>x.t===t);memo={cfg:E.itens.get('cfg')||null,lanc:de('lanc'),contas:de('conta'),dividas:de('divida')};memoV=E.v;return memo}
+const dadosDe=itens=>{const v=[...itens.values()].filter(x=>!x.apagado),de=t=>v.filter(x=>x.t===t);return{cfg:itens.get('cfg')||null,lanc:de('lanc'),contas:de('conta'),dividas:de('divida'),extratos:de('extrato'),movs:de('mov')}};
+function D(){if(memoV!==E.v){memo=dadosDe(E.itens);memoV=E.v}return memo}
 const cfg=()=>D().cfg||{},ctx=()=>{const d=D(),c=cfg();return{hoje:H(),formas:c.formas||[],pessoas:c.pessoas||[],regras:c.regras||{},contas:d.contas,dividas:d.dividas.filter(x=>!x.quitada)}};
 // grava no aparelho e redesenha. No exemplo, fica só na memória: os dados inventados nunca se misturam com os da família
 async function salva(lista,quieto){const t=Date.now(),l=[].concat(lista).map((x,i)=>({...x,mudado:Math.max(t,(E.itens.get(x.id)?.mudado||0)+1)}));for(const x of l)E.itens.set(x.id,x);E.v++;
   if(!E.exemplo){try{await G.grava(l)}catch(e){avisa('Não deu para guardar: '+(e.name==='QuotaExceededError'?'o aparelho está sem espaço.':'o navegador recusou. Faça uma cópia de segurança.'));}raiz.PONTE?.sujar(l.map(x=>x.id))}
   if(!quieto)mostra();return l}
 // marca como paga. Na dívida, o que passou dos juros do mês diminui o saldo
-function carimba(x,mes,p){const n={...x,pagos:{...x.pagos,[mes]:{...p}}};if(x.t==='divida'&&!(x.pagos||{})[mes]){const j=Math.round(x.saldo*(+x.juros||0)/100),q=n.pagos[mes];q.baixa=Math.min(x.saldo,Math.max(0,p.valor-j));n.saldo=x.saldo-q.baixa;if(n.saldo<=0)n.quitada=mes}return n}
+const{carimba,descarimba}=C;
 // quem usa este celular fica só neste celular: não vai para a cópia nem para o outro aparelho
 const eu=()=>{try{const x=localStorage.getItem('orcamento.eu')||'';return(cfg().pessoas||[]).some(p=>p.id===x)?x:''}catch(e){return''}};
 const muda=(id,f)=>salva({...E.itens.get(id),...f}),salvaCfg=f=>salva({id:'cfg',t:'cfg',...cfg(),...f}),tira=id=>{const a=E.itens.get(id);return salva({...a,apagado:true}).then(()=>a)};
@@ -66,9 +68,10 @@ function mini(e){const f=e.limite>0?Math.max(0,Math.min(1,e.resta/e.limite)):0,y
 
 // o boleto de cada conta. O canhoto leva a data; pago, recebe o carimbo
 function boleto(c){const p=c.pago,a=C.dias(H(),c.data);return`<div class="bol${p?' pago':''}"><div class="canhoto"><b>${+c.data.slice(8)}</b><span>${C.nomeMes(c.data.slice(0,7),true)}</span></div><div class="meio"><h3>${h(c.nome)}<span>${c.valor?R(c.valor):'sem valor'}</span></h3>
-  <p class="peq ${p?'':a<0?'ruim':'suave'}">${p?`<span class="carimbo${E.bateu===c.id?' bate':''}">PAGO</span> dia ${C.dataBr(p.data)}`:C.prazo(c.data,H())+(!C.util(c.data)&&a>=0?`, ${C.feriado(c.data)?'feriado':C.SEMANA[C.semana(c.data)]}: pague até ${C.dataBr(C.utilAntes(c.data))}`:'')}${c.naoSoma?'. As compras já foram contadas':''}</p>
-  <div class="faz">${p?`<button class="leve" data-f="naoPago" data-id="${h(c.id)}" data-m="${c.data.slice(0,7)}" data-k="np${h(c.id)}">Desfazer</button>`:`<button data-f="paguei" data-id="${h(c.id)}" data-m="${c.data.slice(0,7)}" data-k="p${h(c.id)}">${ic('certo',18)} Paguei</button><button class="leve" data-f="agenda1" data-id="${h(c.id)}" data-m="${c.data.slice(0,7)}">Agenda</button>`}<a class="bt leve" href="#${c.tipo==='divida'?'divida':'conta'}/${h(c.id)}">Editar</a></div></div></div>`}
-const itemLanc=l=>`<li class="item"><span class="ico">${ic(l.tipo==='entrada'?'manda':l.cat||'outros',21)}</span><a class="d" href="#lanc/${h(l.id)}">${h(l.desc||C.nomeCat(l.cat))}<small class="suave" style="display:block;font-weight:400">${[l.tipo==='entrada'?'Entrada':l.cat?C.nomeCat(l.cat):'Sem categoria',nomeForma(l.forma),l.parc?`parcela ${l.parc.n} de ${l.parc.de}`:'',nomePessoa(l.pessoa)].filter(Boolean).map(h).join(', ')}</small></a><span class="v${l.tipo==='entrada'?' entra':''}">${l.tipo==='entrada'?'+ ':''}${R(l.valor)}</span></li>`;
+  <p class="peq ${p?'':a<0?'ruim':'suave'}">${p?`<span class="carimbo${E.bateu===c.id?' bate':''}">PAGO</span> dia ${C.dataBr(p.data)}${c.folha?', no salário':''}`:c.folha?'Vem descontada do salário. O contracheque põe o carimbo':C.prazo(c.data,H())+(!C.util(c.data)&&a>=0?`, ${C.feriado(c.data)?'feriado':C.SEMANA[C.semana(c.data)]}: pague até ${C.dataBr(C.utilAntes(c.data))}`:'')}${c.naoSoma&&!c.folha?'. As compras já foram contadas':''}</p>
+  <div class="faz">${p?`<button class="leve" data-f="naoPago" data-id="${h(c.id)}" data-m="${c.data.slice(0,7)}" data-k="np${h(c.id)}">Desfazer</button>`:c.folha?'':`<button data-f="paguei" data-id="${h(c.id)}" data-m="${c.data.slice(0,7)}" data-k="p${h(c.id)}">${ic('certo',18)} Paguei</button><button class="leve" data-f="agenda1" data-id="${h(c.id)}" data-m="${c.data.slice(0,7)}">Agenda</button>`}<a class="bt leve" href="#${c.tipo==='divida'?'divida':'conta'}/${h(c.id)}">Editar</a></div></div></div>`}
+// devolução: gasto com valor negativo, que desconta da categoria
+const itemLanc=l=>{const dev=l.valor<0,e=l.tipo==='entrada'||dev;return`<li class="item"><span class="ico">${ic(l.tipo==='entrada'?'manda':l.cat||'outros',21)}</span><a class="d" href="#lanc/${h(l.id)}">${h(l.desc||C.nomeCat(l.cat))}<small class="suave" style="display:block;font-weight:400">${[dev?'Devolução':'',l.tipo==='entrada'&&!l.cat?'Entrada':l.cat?C.nomeCat(l.cat):'Sem categoria',nomeForma(l.forma),l.parc?`parcela ${l.parc.n} de ${l.parc.de}`:'',nomePessoa(l.pessoa)].filter(Boolean).map(h).join(', ')}</small></a><span class="v${e?' entra':''}">${e?'+ ':''}${R(Math.abs(l.valor))}</span></li>`};
 
 /* ---------- início ---------- */
 const TELAS={};
@@ -80,11 +83,11 @@ function colunas(f){const max=Math.max(...f.map(x=>x.total),1),K=[['contas','con
   return`<ul class="cols" aria-label="Compromissos por mês">${f.map(x=>`<li><b>${x.total>=100000?(x.total/100000).toFixed(1).replace('.',',')+' mil':Math.round(x.total/100)}</b><span class="pilha">${K.filter(k=>x[k[1]]>0).map(k=>`<i class="k-${k[0]}" style="height:${(x[k[1]]/max*100).toFixed(1)}%"></i>`).join('')}</span>${C.nomeMes(x.mes,true)}</li>`).join('')}</ul><p class="leg">${K.map(k=>`<span><i class="k-${k[0]}"></i>${k[2]}</span>`).join('')}</p>
   <details><summary>Ver em tabela</summary><div class="rola"><table><thead><tr><th>Mês</th>${K.map(k=>`<th>${k[2]}</th>`).join('')}<th>Total</th></tr></thead><tbody>${f.map(x=>`<tr><td>${C.nomeMes(x.mes).replace(/ de \d+/,'')}</td>${K.map(k=>`<td>${R(x[k[1]],true)}</td>`).join('')}<td><b>${R(x.total,true)}</b></td></tr>`).join('')}</tbody></table></div></details>`}
 TELAS.inicio=()=>{const d=D();if(!d.cfg?.pronto)return raiz.COMECO();
-  const r=C.resumo(d,E.mes,H()),atual=H().slice(0,7),neste=E.mes===atual,frac=r.paraGastar>0?Math.max(0,Math.min(1,r.livre/r.paraGastar)):0,prox=neste?C.proximas(d,H(),7):r.abertas,n=E.fila.reduce((s,f)=>s+f.itens.length,0);
+  const r=C.resumo(d,E.mes,H()),atual=H().slice(0,7),neste=E.mes===atual,frac=r.paraGastar>0?Math.max(0,Math.min(1,r.livre/r.paraGastar)):0,prox=neste?C.proximas(d,H(),7):r.abertas,fila=raiz.ENTRADA.espera();
   const rot=E.mes<atual?(r.livre>=0?'Sobrou':'Faltou'):r.livre<0?'Passou do que entra':neste?'Ainda dá para gastar':'Vai dar para gastar',sub=E.mes<atual?`em ${C.nomeMes(E.mes)}`:r.livre<0?'Veja abaixo onde dá para cortar':`${R(r.porDia)} por dia${neste?` até dia ${C.ultimo(E.mes)}`:''}`;
   return`<div class="topo"><p><b>${h(d.cfg.familia||'Nossa família')}</b></p>${mesTopo()}</div><div class="duas"><div>
   ${envelope(frac,`<h1 class="so-leitor">Início</h1><p>${rot}</p><p class="num${r.livre<0?' ruim':''}">${R(Math.abs(r.livre))}</p><p class="suave">${sub}</p>`)}
-  ${n?`<a class="bt cheio gema" style="margin-top:16px" href="#conferir">${ic('certo')} ${n===1?'1 lançamento espera':n+' lançamentos esperam'} o seu OK</a>`:''}${raiz.PASSOS?.()||''}${recibo(r)}
+  ${fila?`<a class="bt cheio gema" style="margin-top:16px" href="#conferir">${ic('certo')} ${fila}</a>`:''}${raiz.EXTRATO.noInicio()}${raiz.PASSOS?.()||''}${recibo(r)}
   <div class="botoes"><a class="bt" href="#mes">Ver o mês por dentro</a></div></div><div>
   <section><div class="cab"><h2>${neste?'Contas da semana':'Contas em aberto'}</h2><a href="#contas">Ver todas</a></div>${prox.length?`<ul>${prox.slice(0,4).map(c=>`<li>${boleto(c)}</li>`).join('')}</ul>${prox.length>4?`<p style="margin-top:10px"><a href="#contas">Mais ${prox.length-4}</a></p>`:''}`:`<p>${neste?'Nada vence nos próximos 7 dias.':'Nenhuma conta em aberto.'}</p>`}</section>
   <section><div class="cab"><h2>Envelopes</h2><a href="#limites">Mudar limites</a></div>${r.envelopes.length?`<div class="envs">${r.envelopes.map(mini).join('')}</div>`:`<div class="papel vazio"><p>Diga quanto cada tipo de gasto pode levar por mês. A nota de cada envelope afunda conforme o dinheiro sai.</p><a class="bt forte" href="#limites">Encher os envelopes</a></div>`}</section>
@@ -107,28 +110,30 @@ TELAS.conta=id=>{const novo=id==='novo',c=novo?{repete:'mensal',dia:10,cat:'casa
 const sumiu=para=>`${volta(para,'Voltar')}<h1>Isto não está mais aqui</h1><p style="margin-top:10px">Foi apagado neste ou em outro celular da família.</p>`;
 
 /* ---------- lançamentos ---------- */
-function listaDias(l){let dia='',s='';for(const x of l){if(x.data!==dia){if(dia)s+='</ul>';dia=x.data;const t=l.filter(y=>y.data===dia&&y.tipo!=='entrada'&&y.cat!=='fora').reduce((a,y)=>a+y.valor,0);s+=`<p class="dia">${quando(dia)}${t?` <span class="suave" style="font-weight:400">gastou ${R(t)}</span>`:''}</p><ul class="papel" style="padding-block:4px">`}s+=itemLanc(x)}return s+(dia?'</ul>':'')}
+function listaDias(l){let dia='',s='';for(const x of l){if(x.data!==dia){if(dia)s+='</ul>';dia=x.data;const t=l.filter(y=>y.data===dia&&y.tipo!=='entrada'&&!['fora','guardar'].includes(y.cat)).reduce((a,y)=>a+y.valor,0);s+=`<p class="dia">${quando(dia)}${t>0?` <span class="suave" style="font-weight:400">gastou ${R(t)}</span>`:''}</p><ul class="papel" style="padding-block:4px">`}s+=itemLanc(x)}return s+(dia?'</ul>':'')}
 const ordena=l=>l.slice().sort((a,b)=>a.data<b.data?1:a.data>b.data?-1:(b.mudado||0)-(a.mudado||0));
 TELAS.lancamentos=()=>{const b=C.chao(E.busca).trim(),l=ordena(D().lanc.filter(x=>(b?true:x.data.slice(0,7)===E.mes)&&(!E.filtro||(E.filtro==='entrada'?x.tipo==='entrada':x.cat===E.filtro&&x.tipo!=='entrada'))&&(!b||C.chao([x.desc,C.nomeCat(x.cat),nomeForma(x.forma),nomePessoa(x.pessoa),R(x.valor,true)].join(' ')).includes(b))));
   return`${volta('mes','Mês')}<div class="topo"><h1>Lançamentos</h1>${b?'':mesTopo()}</div><div class="estreita"><div class="dois"><label>Procurar<input type="search" id="busca" data-k="busca" value="${h(E.busca)}" placeholder="padaria, Pix, 45,90"></label><label>Tipo<select data-ch="filtro" data-k="filtro"><option value="">Tudo</option>${opc([['entrada','Entradas'],...C.CATS.map(c=>[c.id,c.nome])],E.filtro)}</select></label></div>
   <p class="suave" style="margin-top:12px" role="status">${l.length===0?'Nada encontrado.':`${l.length} ${l.length===1?'lançamento':'lançamentos'}${b?' em todos os meses':''}.`}</p>${listaDias(l.slice(0,400))}</div>`};
 TELAS.envelope=id=>{const c=C.CATS.find(x=>x.id===id);if(!c)return sumiu('inicio');const r=C.resumo(D(),E.mes,H()),e=r.envelopes.find(x=>x.id===id)||{id,nome:c.nome,limite:0,gasto:0,resta:0},l=ordena(D().lanc.filter(x=>x.data.slice(0,7)===E.mes&&x.cat===id&&x.tipo!=='entrada')),m=C.media(D(),E.mes).cats[id];
   return`${volta('inicio','Início')}<div class="topo"><h1>${h(c.nome)}</h1>${mesTopo()}</div><div class="estreita"><p style="font-size:19px;margin-top:6px">${e.limite?e.resta>=0?`Ainda cabem <b>${R(e.resta)}</b> de ${R(e.limite)}.`:`<b class="ruim">Passou ${R(-e.resta)}</b> do limite de ${R(e.limite)}.`:`Gastou <b>${R(e.gasto)}</b>. Este envelope não tem limite.`}</p>${m?`<p class="suave">Nos últimos meses, a média foi ${R(m)}.</p>`:''}<div class="botoes"><a class="bt" href="#limites">Mudar o limite</a></div>${l.length?listaDias(l):'<p style="margin-top:18px">Nenhum gasto aqui neste mês.</p>'}</div>`};
-TELAS.lanc=id=>{const novo=id==='novo',l=novo?{tipo:'gasto',data:H(),pessoa:eu(),...E.rascunho}:E.itens.get(id);if(!l||l.apagado)return sumiu('lancamentos');E.rascunho=null;const ps=cfg().pessoas||[];
+TELAS.lanc=id=>{const novo=id==='novo',l=novo?{tipo:'gasto',data:H(),pessoa:eu(),...E.rascunho}:E.itens.get(id);if(!l||l.apagado)return sumiu('lancamentos');E.rascunho=null;const ps=cfg().pessoas||[],banco=novo?'':raiz.EXTRATO.noBanco(l),tira=`<button type="button" class="apaga" data-f="tira" data-id="${h(id)}" data-para="lancamentos">${ic('lixo',20)} Apagar</button>`;
+  if(l.valor<0)return`${volta('lancamentos','Lançamentos')}<h1>Devolução</h1><div class="estreita"><p style="margin-top:8px"><b>${h(l.desc)}</b>, ${R(-l.valor)}, no dia ${C.dataBr(l.data)}. Ela desconta de ${h(C.nomeCat(l.cat))}: o gasto do mês fica menor, e a renda não aumenta.</p>${banco}<div class="botoes">${tira}</div></div>`;
   return`${volta(novo?'lancar':'lancamentos',novo?'Lançar':'Lançamentos')}<h1>${novo?'Escrever à mão':'Lançamento'}</h1><form class="campos estreita" data-form="lanc" data-id="${novo?'':h(id)}">${lado('tipo',[['gasto','Gasto'],['entrada','Entrada']],l.tipo)}
   <div class="dois"><label>Valor${valorCampo('valor',l.valor,'required')}</label><label>Dia<input type="date" name="data" required value="${l.data}"></label></div><label>O que foi<input name="desc" maxlength="80" value="${h(l.desc||'')}" placeholder="Padaria, gasolina, farmácia"></label>
-  <label class="so-gasto">Categoria${selCat(l.cat)}</label><div class="dois"><label class="so-gasto">Como pagou${selForma(l.forma)}</label>${ps.length?`<label>De quem<select name="pessoa"><option value="">Da família</option>${opc(ps.map(p=>[p.id,p.nome]),l.pessoa||'')}</select></label>`:''}</div>
+  <label class="so-gasto">Categoria${selCat(l.cat)}</label><label class="so-entrada">De onde veio<select name="renda"><option value="">Não sei</option>${opc(C.RECEITAS.map(r=>[r.id,r.nome]),l.cat)}</select></label><div class="dois"><label class="so-gasto">Como pagou${selForma(l.forma)}</label>${ps.length?`<label>De quem<select name="pessoa"><option value="">Da família</option>${opc(ps.map(p=>[p.id,p.nome]),l.pessoa||'')}</select></label>`:''}</div>
   ${novo||l.parc?`<label class="so-gasto">Parcelas <small>${novo?'O valor acima é o da compra inteira. Uma vez só? Deixe 1.':`Esta é a parcela ${l.parc.n} de ${l.parc.de}.`}</small>${novo?`<input type="number" name="vezes" inputmode="numeric" min="1" max="60" value="${l.parc?.de||1}">`:''}</label>`:''}
-  ${l.foto?`<div id="lugarFoto" data-foto="${h(l.foto)}"></div>`:''}<div class="botoes"><button class="forte">Guardar</button>${novo?'':`<button type="button" class="apaga" data-f="tira" data-id="${h(id)}" data-para="lancamentos">${ic('lixo',20)} Apagar</button>`}</div></form>`};
+  ${l.foto?`<div id="lugarFoto" data-foto="${h(l.foto)}"></div>`:''}<div class="botoes"><button class="forte">Guardar</button>${novo?'':tira}</div></form><div class="estreita">${novo?'':raiz.HOLERITE.naEntrada(l)}${banco}</div>`};
 
 /* ---------- limites e o mês por dentro ---------- */
 TELAS.limites=()=>{const d=D(),r=C.resumo(d,E.mes,H()),m=C.media(d,E.mes),l=cfg().limites||{};
   return`${volta('inicio','Início')}<h1>Encher os envelopes</h1><div class="estreita"><p style="margin-top:8px">Depois das contas, das dívidas e do que vai guardar, sobram <b>${R(Math.max(0,r.paraGastar))}</b> por mês. Divida esse valor.</p>
   <form data-form="limites" class="campos" data-total="${r.paraGastar}"><p class="papel" id="faltaDividir" role="status"></p>${C.CATS.filter(c=>!c.fora&&!c.plano&&c.id!=='juros').map(c=>`<label style="display:grid;grid-template-columns:38px 1fr 132px;gap:10px;align-items:center"><span class="ico" style="display:grid;place-items:center">${ic(c.id)}</span><span>${c.nome}${m.cats[c.id]?`<small>média de ${R(m.cats[c.id])}</small>`:''}</span>${valorCampo('l_'+c.id,l[c.id],`aria-label="Limite de ${c.nome}"`)}</label>`).join('')}
   <div class="botoes"><button class="forte">Guardar limites</button>${m.meses?`<button type="button" data-f="usaMedia">Usar a média dos ${m.meses===1?'últimos 30 dias':`últimos ${m.meses} meses`}</button>`:''}</div></form></div>`};
-TELAS.mes=()=>{const d=D(),r=C.resumo(d,E.mes,H()),a=C.resumo(d,C.maisMes(E.mes,-1),H()),l=Object.entries(r.cats).sort((x,y)=>y[1]-x[1]),max=Math.max(...l.map(x=>x[1]),1),ant=C.nomeMes(C.maisMes(E.mes,-1)).replace(/ de \d+/,'');
+TELAS.mes=()=>{const d=D(),r=C.resumo(d,E.mes,H()),a=C.resumo(d,C.maisMes(E.mes,-1),H()),l=Object.entries(r.cats).sort((x,y)=>y[1]-x[1]),max=Math.max(...l.map(x=>x[1]),1),ant=C.nomeMes(C.maisMes(E.mes,-1)).replace(/ de \d+/,''),rec=Object.entries(r.receitas).sort((x,y)=>y[1]-x[1]);
   return`${volta('inicio','Início')}<div class="topo"><h1>O mês por dentro</h1>${mesTopo()}</div><div class="duas"><div>${recibo(r)}<div class="botoes"><button data-f="resumoMes">${ic('manda',20)} Enviar resumo</button><a class="bt" href="#claude/mes">${ic('balao',20)} Levar ao Claude</a></div></div>
-  <div><section><h2>Para onde foi o dinheiro</h2>${l.length?`<ul class="barras" style="margin-top:8px">${l.map(([k,v])=>{const x=a.cats[k]||0,df=v-x;return`<li><a href="#envelope/${k}" style="text-decoration:none;display:block"><span class="q"><b>${h(C.nomeCat(k))}</b><b>${R(v)}</b></span><span class="t" style="display:block"><i style="width:${(v/max*100).toFixed(1)}%"></i></span>${x&&E.mes<=H().slice(0,7)?`<small class="suave">${df===0?`igual a ${ant}`:`${R(Math.abs(df))} a ${df>0?'mais':'menos'} que em ${ant}`}</small>`:''}</a></li>`}).join('')}</ul>`:'<p>Nenhum gasto neste mês.</p>'}</section>
+  <div><section><h2>Para onde foi o dinheiro</h2>${l.length?`<ul class="barras" style="margin-top:8px">${l.map(([k,v])=>{const x=a.cats[k]||0,df=v-x;return`<li><a href="#envelope/${k}" style="text-decoration:none;display:block"><span class="q"><b>${h(C.nomeCat(k))}</b><b>${R(v)}</b></span><span class="t" style="display:block"><i style="width:${Math.max(0,v/max*100).toFixed(1)}%"></i></span>${x&&E.mes<=H().slice(0,7)?`<small class="suave">${df===0?`igual a ${ant}`:`${R(Math.abs(df))} a ${df>0?'mais':'menos'} que em ${ant}`}</small>`:''}</a></li>`}).join('')}</ul>`:'<p>Nenhum gasto neste mês.</p>'}</section>
+  ${rec.length?`<section><h2>De onde veio</h2><ul class="linhas papel" style="margin-top:10px">${rec.map(([k,v])=>`<li><span>${h(k?C.nomeCat(k):'Sem categoria')}</span><span class="v">${R(v)}</span></li>`).join('')}</ul></section>`:''}
   <section><h2>Tudo o que entrou e saiu</h2><div class="botoes"><a class="bt" href="#lancamentos">${ic('busca',20)} Ver lançamentos</a></div></section></div></div>`};
 function textoMes(m=E.mes){const d=D(),r=C.resumo(d,m,H()),l=Object.entries(r.cats).sort((x,y)=>y[1]-x[1]),n=t=>t.replace(/\u00a0/g,' ');
   return n(`${cfg().familia||'Nossa família'}: ${C.nomeMes(m)}\n\nEntra: ${R(r.entra)}\nContas da casa: ${R(r.fixas)}\nDívidas: ${R(r.parcelas+r.extra)}\nGuardar: ${R(r.guardar)}\nGastos: ${R(r.gasto)}\n${r.livre>=0?'Livre':'Passou'}: ${R(Math.abs(r.livre))}\n\nPara onde foi:\n${l.map(([k,v])=>`- ${C.nomeCat(k)}: ${R(v)}${(cfg().limites||{})[k]?` de ${R(cfg().limites[k])}`:''}`).join('\n')||'- nada anotado'}\n\nContas em aberto:\n${r.abertas.map(c=>`- ${C.dataBr(c.data)} ${c.nome}: ${R(c.valor)}`).join('\n')||'- nenhuma'}`)}
@@ -140,7 +145,7 @@ const FACA={
   async paguei(b){const x=E.itens.get(b.dataset.id),m=b.dataset.m,c=C.contasDoMes(D(),m).find(y=>y.id===x.id);
     // valor que muda todo mês: pergunta quanto foi antes de carimbar
     folha('Paguei '+x.nome,`<form data-form="pago" data-id="${h(x.id)}" data-m="${m}" class="campos"><div class="dois"><label>Quanto foi${valorCampo('valor',c.valor,'required')}</label><label>Que dia<input type="date" name="data" value="${H()}" required></label></div><button class="forte">Carimbar como paga</button></form>`)},
-  async naoPago(b){const x=E.itens.get(b.dataset.id),p={...x.pagos};delete p[b.dataset.m];const f={pagos:p};if(x.t==='divida'){const v=x.pagos[b.dataset.m];if(v?.baixa){f.saldo=x.saldo+v.baixa;f.quitada=''}}await muda(x.id,f)},
+  async naoPago(b){await salva(descarimba(E.itens.get(b.dataset.id),b.dataset.m))},
   agenda1(b){const c=C.contasDoMes(D(),b.dataset.m).find(y=>y.id===b.dataset.id);raiz.MAIS.folhaAgenda([c])},
   async tira(b){const a=await tira(b.dataset.id);location.hash=b.dataset.para;avisa(`${a.t==='lanc'?'Lançamento apagado':a.t==='conta'?'Conta apagada':'Dívida apagada'}.`,{r:'Desfazer',f:()=>salva({...a,apagado:undefined})})},
   usaMedia(){const m=C.media(D(),E.mes).cats;for(const i of document.querySelectorAll('[name^=l_]')){const v=m[i.name.slice(2)];if(v)i.value=R(Math.ceil(v/1000)*1000,true)}faltaDividir()},
@@ -153,7 +158,7 @@ const FORM={
   async pago(f,v){const x=E.itens.get(f.dataset.id),n=carimba(x,f.dataset.m,{data:v.data,valor:C.centavos(v.valor)||0});
     E.bateu=x.id;fecha();await salva(n);E.bateu='';if(n.quitada&&!x.quitada)avisa(`${x.nome} acabou. A parcela dela agora ajuda na próxima dívida.`)},
   async lanc(f,v){const id=f.dataset.id,a=id?E.itens.get(id):{id:C.novoId(),t:'lanc',origem:'mao',criado:H()},valor=C.centavos(v.valor);if(!valor||valor<0)return avisa('Escreva o valor. Exemplo: 45,90');
-    const n={...a,tipo:v.tipo,valor,data:v.data,desc:v.desc.trim(),cat:v.tipo==='entrada'?'':v.cat||'outros',forma:v.tipo==='entrada'?'':v.forma||'',pessoa:v.pessoa||''},k=+v.vezes||1;
+    const n={...a,tipo:v.tipo,valor,data:v.data,desc:v.desc.trim(),cat:v.tipo==='entrada'?a.cat==='fora'?'fora':v.renda||'':v.cat||'outros',forma:v.tipo==='entrada'?'':v.forma||'',pessoa:v.pessoa||''},k=+v.vezes||1;
     if(!id&&k>1&&v.tipo==='gasto'){n.parc={n:1,de:k,g:n.id};n.valor=Math.round(valor/k)}
     const c=ensina(n,a.cat);await salva(c?[n,c]:n,true);E.mes=n.data.slice(0,7);location.hash=id?'lancamentos':'inicio';avisa(id?'Lançamento guardado.':`Guardado: ${n.desc||C.nomeCat(n.cat)}, ${R(n.valor)}${n.parc?` por mês, em ${k} vezes`:''}.`)},
   async limites(f,v){const l={};for(const k in v)if(k.startsWith('l_')){const x=C.centavos(v[k]);if(x>0)l[k.slice(2)]=x}await salvaCfg({limites:l});location.hash='inicio';avisa('Limites guardados.')}};
@@ -169,11 +174,11 @@ function mostra(){const[t,arg]=rota(),m=$('#tela'),k=document.activeElement?.dat
   m.innerHTML=(E.exemplo?`<div class="faixa"><span>Família inventada</span><a href="#sair">Usar os meus dados</a></div>`:'')+(pronto||['sobre','copia','google','instalar','dados'].includes(t)?TELAS[t](arg):TELAS.inicio());
   const at=t==='lanc'&&arg==='novo'?'lancar':DE[t]||(BARRA.some(b=>b[0]===t)?t:'mais'),b=$('#barra');b.hidden=!pronto;b.innerHTML=`<ul>${BARRA.map(([r,n,i])=>`<li><a href="#${r}"${r==='lancar'?' class="mais"':''}${at===r?' aria-current="page"':''}>${r==='lancar'?`<span>${ic(i,30)}</span>`:ic(i)}${n}</a></li>`).join('')}</ul>`;
   document.title=(m.querySelector('h1')?.textContent||'Início')+' | Orçamento da Família';liga(m);
-  if(nova){ultima=t+'/'+arg;scrollTo(0,0);if(E.andou)(m.querySelector('h1')||m).setAttribute('tabindex','-1'),(m.querySelector('h1')||m).focus({preventScroll:true})}else if(k){const x=m.querySelector(`[data-k="${CSS.escape(k)}"]`);if(x){x.focus({preventScroll:true});if(pos!=null&&x.setSelectionRange)try{x.setSelectionRange(pos,pos)}catch(e){/* campo sem cursor */}}}
+  if(nova){ultima=t+'/'+arg;scrollTo(0,0);if(E.andou){const f=m.querySelector('#pergunta')||m.querySelector('h1')||m;f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}}else if(k){const x=m.querySelector(`[data-k="${CSS.escape(k)}"]`);if(x){x.focus({preventScroll:true});if(pos!=null&&x.setSelectionRange)try{x.setSelectionRange(pos,pos)}catch(e){/* campo sem cursor */}}}
   E.andou=true}
 // ligações que dependem do que está na tela: campos que aparecem conforme a escolha, foto guardada e soma dos limites
 function liga(m){m.querySelectorAll('form').forEach(f=>troca(f));faltaDividir();const lf=m.querySelector('#lugarFoto');if(lf)G.arquivos.le(lf.dataset.foto).then(x=>{if(!x)return;const u=URL.createObjectURL(x.blob);lf.innerHTML=`<img class="foto" alt="Foto da nota deste lançamento" src="${u}">`});raiz.ENTRADA?.liga(m);raiz.MAIS?.liga(m);raiz.DIVIDAS?.liga(m)}
-function troca(f){const r=f.elements.repete?.value,t=f.elements.tipo?.value;for(const[c,v]of[['.so-mensal',r==='mensal'],['.so-unica',r==='unica'],['.so-gasto',t!=='entrada']])if(c==='.so-gasto'?f.elements.tipo:f.elements.repete)f.querySelectorAll(c).forEach(e=>{e.hidden=!v})}
+function troca(f){const r=f.elements.repete?.value,t=f.elements.tipo?.value;for(const[c,v]of[['.so-mensal',r==='mensal'],['.so-unica',r==='unica'],['.so-gasto',t!=='entrada'],['.so-entrada',t==='entrada']])if(/-(gasto|entrada)$/.test(c)?f.elements.tipo:f.elements.repete)f.querySelectorAll(c).forEach(e=>{e.hidden=!v})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b&&!b.disabled){e.preventDefault();FACA[b.dataset.f]?.(b,e)}else if(e.target.id==='folha')fecha()});
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();FORM[f.dataset.form]?.(f,Object.fromEntries(new FormData(f)),e.submitter)});
 document.addEventListener('change',e=>{const f=e.target.closest('form');if(f)troca(f);const c=e.target.dataset?.ch;if(c==='filtro'){E.filtro=e.target.value;mostra()}else if(c)FACA[c]?.(e.target,e)});
@@ -181,5 +186,5 @@ document.addEventListener('input',e=>{if(e.target.id==='busca'){E.busca=e.target
 // o aviso da ação que acabou de acontecer fica; o de antes sai quando a pessoa muda de tela
 addEventListener('hashchange',()=>{fecha();if(Date.now()-desde>900)limpaAviso();mostra()});
 
-raiz.APP={E,D,H,h,ic,$,cfg,ctx,salva,muda,salvaCfg,tira,guardaFila,avisa,folha,fecha,copia,manda,baixa,TELAS,FACA,FORM,opc,selCat,selForma,valorCampo,lado,volta,quando,formas,nomeForma,nomePessoa,boleto,mostra,rota,ensina,carimba,eu,textoMes,envelope,listaDias};
+raiz.APP={E,D,dadosDe,H,h,ic,$,cfg,ctx,salva,muda,salvaCfg,tira,guardaFila,avisa,folha,fecha,copia,manda,baixa,TELAS,FACA,FORM,opc,selCat,selForma,valorCampo,lado,volta,sumiu,quando,formas,nomeForma,nomePessoa,boleto,mostra,rota,ensina,carimba,eu,textoMes,envelope,listaDias};
 })(window);

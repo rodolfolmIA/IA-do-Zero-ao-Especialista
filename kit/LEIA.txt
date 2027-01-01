@@ -154,13 +154,19 @@ O aplicativo da família
   Não passa pela entrada por e-mail do curso, para funcionar na tela inicial do celular.
     ficha.js                          o que ele faz, como instalar, o que acontece com os dados e a LGPD. Mude os textos aqui
     contas.js, leitor.js, agenda.js   dinheiro, leitura e datas, sem tela. É o que os testes conferem
-    app.js, entrada.js, dividas.js, mais.js, olho.js, guarda.js, ponte.js, inicio.js, app.css   as telas
+    concilia.js                       compara o extrato com o que está anotado. Também sem tela, e traz o extrato de treino
+    contracheque.js                   lê o contracheque, prova a conta e diz o que mudou. Sem tela, e traz o papel de treino
+    app.js, entrada.js, extrato.js, holerite.js, dividas.js, mais.js, olho.js, guarda.js, ponte.js, inicio.js, app.css   as telas
     sw.js                             faz abrir sem internet. A lista ARQ diz o que ele guarda: arquivo novo entra nela
     ponte/                            o código opcional que mora na planilha da família, e o guia de seis passos
     vendor/                           bibliotecas de outras pessoas, com as licenças em LICENCAS.txt. Não se edita
     telas/                            as quatro imagens, do celular e do computador. Geradas, não se editam
   As aulas "Orçamento da família" e "Sair das dívidas" e a ferramenta "Plano para sair das dívidas" usam o mesmo
   contas.js. Mudou uma conta? Rode node orcamento.teste.js e node casa.teste.js: eles comparam aulas, planilhas e motor.
+  Mudou a comparação com o banco? Rode node concilia.teste.js. O caso de treino aparece na tabela da aula e no vídeo.
+  Mudou a leitura do contracheque? Rode node contracheque.teste.js. Os quatro papéis inventados, em PDF, moram em
+  orcamento/treino e saem de node treino.js. Os contracheques ficam na gaveta "arquivos", só do aparelho: a ligação com
+  o Google lê só os itens, e por isso nunca recebe salário bruto nem desconto. Não mude isso sem avisar quem usa.
   Mudou a ponte? Rode node ponte.teste.js: ele executa o código dela em um Google de mentira. Depois, prove em uma conta
   de teste, porque a simulação não prova tudo.
   Em sw.js, a linha "const V=" muda a cada publicação: é ela que avisa os celulares de que há versão nova.
@@ -198,10 +204,13 @@ Arquivos do kit
   provas.js       folha com quadros soltos ou com as capas, para olhar antes de gravar
   gerar.js        vídeos, capas e índice
   filme.js        abre o aplicativo da família e guarda as telas que os vídeos dele mostram
+  leve.sh         faz a versão leve dos vídeos para o artefato, que aceita até 256 MB. O site usa os vídeos inteiros.
+                  bash leve.sh ../v <pasta de saída>. Só refaz o que mudou
   palco-app.js    cenas dos vídeos do aplicativo: aparelhos, lupa, toque e dica
   planilhas.py    dados e fórmulas das planilhas
   previa.js       imagem de prévia do link
   telas.js        fotos do aplicativo da família
+  treino.js       faz os contracheques inventados, em PDF, para treinar a leitura
   ficha.teste.js  confere o que o curso diz do aplicativo, o aviso de dados, a LGPD e o QR Code
   conferir.js     conferidor
   radar.js        visita as fontes da lista do mês e diz o que mudou
@@ -209,8 +218,9 @@ Arquivos do kit
   regras.teste.js, regras-mais.teste.js, vitrine.teste.js, rede.teste.js
                   testes das ferramentas, da lista e do laboratório do prédio
   marca.teste.js  prova que o selo das telas ignora o ruído do navegador e pega qualquer mudança de verdade
-  orcamento.teste.js, casa.teste.js, ponte.teste.js
-                  testes do dinheiro da família, dos números das 7 aulas de "Claude em casa" e da ponte com o Google.
+  orcamento.teste.js, concilia.teste.js, contracheque.teste.js, casa.teste.js, ponte.teste.js
+  google.teste.js        prova a conta Google (orcamento/google.js) com um Google de mentira, na memória (google-de-mentira.js)
+                  testes do dinheiro da família, da comparação com o banco, dos números das 7 aulas de "Claude em casa" e da ponte com o Google.
   certificado.teste.js
                   regra do certificado, registro da emissão e 2ª via
                   O conferidor roda todos estes

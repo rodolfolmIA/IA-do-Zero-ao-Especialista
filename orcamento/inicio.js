@@ -15,7 +15,7 @@ TELAS.receber=()=>{queueMicrotask(()=>recebidos().catch(e=>avisa('Não consegui 
 TELAS.falar=()=>{queueMicrotask(()=>{history.replaceState(null,'','#lancar');mostra();$('#frase')?.focus();if(MAIS.INSTALADO()&&!MAIS.IOS)FACA.falar()});return'<h1>Lançar</h1>'};
 
 async function abre(){const oferta=PONTE.doEndereco();
-  try{await G.abre();for(const x of await G.todos())E.itens.set(x.id,x);E.fila=(await G.arquivos.le('fila'))?.itens||[];E.v++}catch(e){avisa('Não consegui abrir os dados deste aparelho: '+e.message)}
+  try{await G.abre();for(const x of await G.todos())E.itens.set(x.id,x);E.fila=(await G.arquivos.le('fila'))?.itens||[];await HOLERITE.abre();E.v++}catch(e){avisa('Não consegui abrir os dados deste aparelho: '+e.message)}
   await PONTE.abre();
   if(new URLSearchParams(location.search).has('demo'))MAIS.entraExemplo(location.hash.slice(1));else{mostra();await parcelasDoMes().then(()=>mostra()).catch(()=>{});G.firma()}
   selo();if(oferta)PONTE.oferece(oferta);else PONTE.sincroniza();

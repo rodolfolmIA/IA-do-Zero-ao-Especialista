@@ -8,7 +8,7 @@
  *
  * O passo a passo está em ponte/guia.html. Não escreva senha aqui: as chaves ficam nas propriedades do script.
  */
-const VERSAO = 1;
+const VERSAO = 2;                       // 2: guarda também o extrato do banco e as parcelas das compras
 const APP = 'https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/orcamento/'; // copiou o aplicativo para outro endereço? Troque aqui
 const MARCADOR = 'Contas da casa';      // marcador do Gmail: só mensagens com ele são lidas
 const AGENDA_NOME = 'Contas da casa';   // agenda criada por este código
@@ -17,6 +17,7 @@ const LOTE = 300;                       // registros por vez
 const ABA = 'Dados', QUADRO = 'Mês a mês';
 const CAB = ['Data', 'O que é', 'Descrição', 'Valor', 'Categoria', 'De quem', 'Código', 'Mudado', 'Ordem', 'Registro'];
 const C_CODIGO = 7, C_REGISTRO = 10;    // a partir da coluna 7, é o que o aplicativo usa
+const TIPOS = { cfg: 'Ajustes', lanc: 'Gasto', conta: 'Conta', divida: 'Dívida', extrato: 'Extrato', mov: 'Linha do banco' }; // o que o aplicativo pode guardar aqui
 
 /* ================= menu da planilha ================= */
 
@@ -345,8 +346,8 @@ function aba_() {
 }
 /** Um registro do aplicativo vira uma linha que gente também entende. */
 function linha_(x, ordem, nomes) {
-  const vivo = !x.apagado, tipo = x.t === 'lanc' ? (x.tipo === 'entrada' ? 'Entrada' : 'Gasto') : { conta: 'Conta', divida: 'Dívida', cfg: 'Ajustes' }[x.t];
-  const data = x.t === 'lanc' || x.repete === 'unica' ? x.data : '', valor = x.t === 'divida' ? x.saldo : x.valor;
+  const vivo = !x.apagado, tipo = x.t === 'lanc' && x.tipo === 'entrada' ? 'Entrada' : x.t === 'lanc' && x.valor < 0 ? 'Estorno' : TIPOS[x.t];
+  const data = x.t === 'extrato' ? x.fim : ['lanc', 'mov'].indexOf(x.t) >= 0 || x.repete === 'unica' ? x.data : '', valor = x.t === 'divida' ? x.saldo : x.t === 'extrato' ? (x.tipo === 'cartao' ? x.total : x.saldoFim) : x.valor;
   return [vivo && /^\d{4}-\d\d-\d\d$/.test(data || '') ? dia_(data) : '', vivo ? tipo : 'Apagado', vivo ? texto_(x.desc || x.nome, 80) : '', vivo && Number.isFinite(valor) ? valor / 100 : '',
     vivo && x.cat && typeof CONTAS !== 'undefined' ? CONTAS.nomeCat(x.cat) : '', vivo ? texto_(nomes[x.pessoa], 40) : '', x.id, x.mudado, ordem, JSON.stringify(x)];
 }
@@ -357,7 +358,7 @@ function nomes_(chegou) {
   return n;
 }
 function vale_(x) {
-  return !!x && typeof x === 'object' && /^[\w-]{1,59}$/.test(x.id || '') && ['cfg', 'lanc', 'conta', 'divida'].indexOf(x.t) >= 0 &&
+  return !!x && typeof x === 'object' && /^[\w-][\w.-]{0,58}$/.test(x.id || '') && Object.keys(TIPOS).indexOf(x.t) >= 0 && // o ponto aparece no código das parcelas
     Number.isFinite(x.mudado) && x.mudado > 0 && JSON.stringify(x).length < 20000;
 }
 

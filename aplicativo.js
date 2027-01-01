@@ -8,7 +8,7 @@ const neg=s=>E(s).replace(/\*([^*]+)\*/g,'<b>$1</b>'),icone=t=>`<img src="orcame
 const tr=(n,t=24)=>`<svg class="apl-d" width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${F.desenhos[n]}"/></svg>`;
 // o que o aplicativo tem a ver com cada aula do assunto: [frase, tela que o exemplo abre]. Aula nova no assunto precisa de uma linha aqui
 const NAS_AULAS={
-orcamento:['Pratique esta aula nele: fale um gasto, fotografe uma nota ou traga o PDF do banco e veja os envelopes se encherem.','lancar'],
+orcamento:['Pratique esta aula nele: fale um gasto, fotografe uma nota e feche o mês com o extrato de treino, até o carimbo.','extratos'],
 dividas:['Monte nele a sua fila. Ele mostra em que mês cada dívida acaba e quanto de juro você deixa de pagar.','dividas'],
 'app-familia':['Abra em outra aba e acompanhe esta aula passo a passo.','inicio'],
 tv:['A TV foi parcelada? Anote a compra uma vez, e as parcelas entram sozinhas nos outros meses.','lancar'],

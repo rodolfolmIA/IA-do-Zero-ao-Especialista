@@ -8,7 +8,7 @@ const LARG=390,ALT=780,PC={width:1200,height:750},TELAS=['inicio','conferir','di
 const CUPOM=`<body style="margin:0;background:#8a7f70;padding:26px 60px"><div style="width:560px;background:#fffdf6;padding:20px 30px;font:26px/1.42 'DejaVu Sans Mono',monospace;color:#1c1c1c;box-shadow:0 10px 34px #0006;transform:rotate(-1.2deg)"><div style="text-align:center"><b style="font-size:34px">MERCADO AURORA</b><br>Rua das Acácias, 120<br>14/01/2027 18:42</div><hr><pre style="margin:0;font:inherit">ARROZ 5KG         28,90
 CAFÉ 500G         21,50
 FRANGO KG         31,15</pre><hr><b style="font-size:32px"><pre style="margin:0;font:inherit">TOTAL R$     81,55</pre></b><pre style="margin:0;font:inherit">DÉBITO            81,55</pre></div></body>`;
-const FONTE=['index.html','app.css','ficha.js','app.js','inicio.js','entrada.js','dividas.js','mais.js','olho.js','contas.js','leitor.js'];
+const FONTE=['index.html','app.css','ficha.js','app.js','inicio.js','entrada.js','extrato.js','dividas.js','mais.js','olho.js','contas.js','leitor.js','concilia.js','contracheque.js','holerite.js'];
 const fonte=()=>b.resumo([b.le('kit/telas.js'),...FONTE.map(f=>b.le('orcamento/'+f))]);
 const saida=()=>b.resumo(TELAS.map(t=>b.arquivo(`orcamento/telas/${t}.webp`)));
 // abre ../orcamento/ em um endereço só desta máquina. Também serve ao filme.js

@@ -22,7 +22,13 @@ const aula=i=>CU.aulas.find(a=>a.id===i),R=c=>K.reais(c).replace(/\u00a0/g,' '),
   {const x=fr(4);conf(x.tipo==='conta'&&!x.valor,`${T[4][0]}: ${tudo(x)}`)}
   igual(fr(5).tipo,'pergunta',T[5][0]);
   // exercício: fechar a semana
-  const e=a.ex.campos.map(c=>c[1]),vida=6550-2166.20-983.03-150-200,saiu=1060+410+390+120+330;igual(saiu,2310,'exercício do orçamento, soma do que saiu');perto(vida,e[0],'exercício do orçamento, dinheiro para viver');perto(vida-saiu,e[1],'exercício do orçamento, quanto cabe');perto((vida-saiu)/10,e[2],'exercício do orçamento, por dia')}
+  const e=a.ex.campos.map(c=>c[1]),vida=6550-2166.20-983.03-150-200,saiu=1060+410+390+120+330;igual(saiu,2310,'exercício do orçamento, soma do que saiu');perto(vida,e[0],'exercício do orçamento, dinheiro para viver');perto(vida-saiu,e[1],'exercício do orçamento, quanto cabe');perto((vida-saiu)/10,e[2],'exercício do orçamento, por dia');
+  // a tabela "linha por linha" é o extrato de treino do aplicativo: mesmos nomes, mesmos valores e a mesma contagem
+  const E=require('./concilia.teste.js').treino,X=a.blocos.s2.find(x=>x.t?.includes('linha por linha')),limpo=s=>s.replace(/\u00a0/g,' '),num=['zero','uma','duas','três','quatro','cinco','seis','sete','oito','nove','dez'];
+  for(const l of X.lin){const m=/^([A-Z ]+), (\+ )?R\$ ([\d.,]+)$/.exec(limpo(l[0]));if(m)conf(E.linhas.some(t=>t.includes(m[1])&&t.endsWith(`${m[3]} ${m[2]?'C':'D'}`)),`aula do orçamento: “${l[0]}” não está no extrato de treino`);else conf(E.anotado.some(y=>limpo(l[1]).includes(R(y.valor))),`aula do orçamento: “${l[1]}” não está no que a família anotou no treino`)}
+  const nota=limpo(X.nota).toLowerCase();conf(nota.includes(`são ${E.n} linhas`)&&nota.includes(`de ${R(E.ini).toLowerCase()} a ${R(E.fim).toLowerCase()}`),'aula do orçamento: total de linhas ou saldos diferentes do treino');
+  conf(nota.includes(`${num[E.quantos[0]]} combinaram sozinhas, ${num[E.quantos[1]]} viraram pergunta, ${num[E.quantos[2]]} eram gasto novo e ${num[E.quantos[3]]} só mudaram de lugar`),`aula do orçamento: a contagem devia ser ${E.quantos.join(', ')}`);
+  const tarifa=X.lin.find(l=>/^TARIFA/.test(l[0]));conf(limpo(tarifa[2]).includes(R(3290*12)),`aula do orçamento: a tarifa em um ano dá ${R(3290*12)}`)}
 
 /* ================= dívidas: tabela, exercício e planilhas contra o motor ================= */
 const MOREIRA=[{id:'cartao',nome:'Cartão Jatobá atrasado',saldo:285000,juros:11.5,parcela:46000},{id:'emprestimo',nome:'Empréstimo do banco',saldo:620000,juros:3.2,parcela:37403},{id:'carne',nome:'Carnê da máquina de lavar',saldo:89400,juros:0,parcela:14900}];
@@ -76,7 +82,7 @@ const MOREIRA=[{id:'cartao',nome:'Cartão Jatobá atrasado',saldo:285000,juros:1
 
 /* ================= o que o assunto promete ================= */
 {const s=CU.assuntos.find(x=>x.id==='casa');igual(s.aulas,['tv','computador','casa-carro','curiosidades','orcamento','dividas','app-familia'],'ordem das aulas');
-  for(const i of s.aulas){const a=aula(i);conf(a.objetivos.length===4&&a.pontos.length===8&&a.quadro&&a.etapas&&a.erro&&a.caso.p.length===3&&a.lab&&a.lab2&&a.pratica&&a.docs.length,`aula ${i}: falta uma parte da metodologia`);conf(a.docs.every(d=>DO[d]&&(DO[d].aula===i)),`aula ${i}: documento de outra aula`);
+  for(const i of s.aulas){const a=aula(i);conf(a.objetivos.length===4&&a.pontos.length===8&&a.quadro&&a.etapas&&a.erro&&a.caso.p.length>=3&&a.lab&&a.lab2&&a.pratica&&a.docs.length,`aula ${i}: falta uma parte da metodologia`);conf(a.docs.every(d=>DO[d]&&(DO[d].aula===i)),`aula ${i}: documento de outra aula`);
     conf(CU.desafio.some(d=>d[2]===i)&&CU.guia.some(g=>g[2]===i)&&CU.glossario.some(g=>g[2]===i),`aula ${i}: falta no desafio, no guia ou no glossário`)}
   // endereço do aplicativo: um só, e no site do curso
   for(const f of['lar.js','bancada.js','familia.js','orcamento/ponte/Codigo.gs']){const m=/const (?:C=window\.CURSO,)?APP ?= ?'([^']+)'/.exec(b.le(f));igual(m?.[1],MARCA.site+'orcamento/',f+': endereço do aplicativo')}

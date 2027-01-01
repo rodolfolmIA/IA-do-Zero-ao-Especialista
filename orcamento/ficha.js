@@ -17,8 +17,8 @@ visto:'26/12/2026', // dia em que os passos de instalar e as frases da lei foram
 // [desenho, chamada, recurso que explica]
 destaques:[
 ['voz','Fale o gasto','anotar'],['foto','Fotografe a nota','anotar'],['pdf','Traga o PDF do banco','anotar'],
-['certo','Confira antes de guardar','conferir'],['inicio','Veja quanto dá por dia','gastar'],['agenda','Receba avisos na agenda','contas'],
-['dividas','Saia das dívidas com plano','dividas'],['juros','Descubra o juro escondido','dividas'],['gente','Junte os aparelhos da casa','familia'],
+['banco','Confira com o banco','conferir'],['inicio','Veja quanto dá por dia','gastar'],['agenda','Receba avisos na agenda','contas'],
+['recibo','Leia o contracheque','contracheque'],['dividas','Saia das dívidas com plano','dividas'],['gente','Junte os aparelhos da casa','familia'],
 ['balao','Peça ajuda ao Claude','claude'],['cadeado','Guarde cópia com senha','dados'],['semrede','Use sem internet','dados']],
 // telas: os endereços do aplicativo que o recurso cobre. ver: [o que o link diz, tela que ele abre no exemplo]
 recursos:[
@@ -29,12 +29,22 @@ recursos:[
 'Cole o aviso do banco, a linha do boleto ou o Pix copia e cola.',
 'No Android, mande o arquivo de outro aplicativo pelo botão Compartilhar.',
 'Com ele instalado, segure o ícone no Android, ou clique com o botão direito no Windows, e vá direto para “Falar um gasto”.']},
-{id:'conferir',ic:'certo',t:'Conferir antes de guardar',telas:['conferir'],ver:['Testar com uma frase','lancar'],l:[
-'Nada entra no orçamento sem o seu OK.',
-'A foto da nota fica ao lado do que foi lido.',
-'O que já está anotado vem desmarcado, para não entrar duas vezes.',
+{id:'conferir',ic:'certo',t:'Conferir, inclusive com o banco',telas:['conferir','extratos','extrato'],ver:['Treinar com um extrato pronto','extratos'],l:[
+'Nada entra no orçamento sem o seu OK. A foto da nota fica ao lado do que foi lido.',
+'O extrato e a fatura são comparados, linha por linha, com o que vocês anotaram.',
+'O que combina sai da frente. O que falta vira pergunta, uma de cada vez.',
+'Ele prova a soma, do saldo do começo ao do fim, e carimba até que dia está conferido.',
+'Mostra o que foi anotado e não apareceu no banco. E não conta a mesma compra duas vezes.',
 'Você corrige a categoria de uma loja uma vez, e ele aprende.',
 'Apagou sem querer? O botão Desfazer traz de volta.']},
+{id:'contracheque',ic:'recibo',t:'Ler o contracheque',telas:['contracheques','contracheque'],ver:['Treinar com um contracheque','contracheques'],l:[
+'Traga o PDF ou a foto do contracheque, do adiantamento, do 13º, das férias ou do extrato do INSS.',
+'Ele prova a conta: o que entrou menos o que saiu precisa dar o que chegou.',
+'Só o líquido entra no orçamento da casa. O que saiu antes fica com quem trouxe o papel.',
+'Mostra o que mudou desde o mês anterior: desconto novo, menos dinheiro ou hora extra.',
+'Empréstimo descontado vira pergunta: foi você que pediu? Se não foi, ele diz por onde começar.',
+'A parcela que já sai do salário não conta duas vezes no mês.',
+'Renda que varia? Ele sugere planejar pelo menor mês.']},
 {id:'gastar',ic:'inicio',t:'Saber quanto ainda dá para gastar',telas:['inicio','envelope','limites','mes','lancamentos','lanc'],ver:['Ver a tela Início','inicio'],l:[
 'O que sobra no mês, já sem as contas, as dívidas e o que vai guardar. E quanto isso é por dia.',
 'Um envelope para cada tipo de gasto, com o limite que vocês combinarem.',
@@ -103,12 +113,14 @@ dois:['Vai usar no celular e no computador?','Cada aparelho guarda os próprios 
 dados:[
 ['Gastos, rendas, contas e dívidas','No próprio aparelho','Só se você mandar uma cópia, um resumo ou um aviso'],
 ['Foto do cupom, PDF do banco, boleto e Pix','São lidos dentro do aparelho','Só se você levar o arquivo para o Claude'],
+['Linhas do extrato e da fatura','No próprio aparelho, sem CPF. Da conta, só os quatro últimos números. O arquivo do banco não fica guardado','Só na sua cópia ou na planilha do Google da família, se você ligar'],
+['Contracheque','Só neste aparelho, sem CPF, matrícula nem nome da empresa. O PDF não fica guardado','Só o líquido segue com as outras entradas. Os descontos vão apenas na sua cópia, se você marcar. Nem a planilha da família recebe'],
 ['O que você fala','Vira texto. O aplicativo não guarda o som','O navegador manda o som para o serviço de voz dele, do Google, da Apple ou da Microsoft'],
 ['A ligação com o Google da família, se você ligar','Em uma planilha da sua conta Google','Vai para a sua conta, e não para o curso'],
 ['A visita à página do aplicativo','No GitHub, que hospeda a página','Como toda hospedagem, ele registra o endereço de internet de quem abre, por segurança. O que você anota não vai para lá']],
 // [o que a lei pede, como o aplicativo faz, onde está na lei]
 lgpd:[
-['Usar só o necessário','Não há cadastro. O aplicativo não pede CPF, senha de banco nem número de cartão.','Art. 6º, III'],
+['Usar só o necessário','Não há cadastro. O aplicativo não pede CPF, senha de banco nem número de cartão. Do extrato, ele guarda as linhas sem CPF. Do contracheque, também sem matrícula nem empresa.','Art. 6º, III'],
 ['Contar o que acontece com os dados','Esta página diz o que fica no aparelho e o que pode sair dele. O código é aberto para quem quiser conferir.','Art. 6º, VI'],
 ['Proteger','O navegador só deixa o aplicativo falar com a própria página e, se você ligar, com o Google da família. A cópia de segurança pode ter senha.','Art. 6º, VII'],
 ['Deixar ver e corrigir','Cada lançamento abre com um toque, e você muda na hora.','Art. 18, II e III'],
@@ -131,7 +143,7 @@ FICHA.desenhos={
   inicio:'M3 11 12 4l9 7v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 11l9 6 9-6',contas:'M4 4h16v16H4zM9 4v16M12.500 9h4.500M12.500 13h4.500',dividas:'M4 6h5v4h5v4h5v4',
   foto:'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',pdf:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',voz:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21',
   certo:'M5 12.500l4.500 4.500L19 7',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v3l2 1',gente:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M17 14.500c2.500.500 4 2.500 4 5.500',
-  cadeado:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',balao:'M4 5h16v11H11l-5 4v-4H4z',juros:'M6 18L18 6M8 9a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM16 18a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z',
+  cadeado:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',balao:'M4 5h16v11H11l-5 4v-4H4z',banco:'M4 9l8-5 8 5zM6 12v5M10 12v5M14 12v5M18 12v5M4 20h16',recibo:'M5 3h14v18l-2.3-1.5-2.4 1.5-2.3-1.5L9.7 21l-2.4-1.5L5 21zM9 8h6M9 12h6M9 16h3',juros:'M6 18L18 6M8 9a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM16 18a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z',
   celular:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',computador:'M5 5h14v10H5zM2 19h20',semrede:'M3 9a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M12 18h.01M4 4l16 16'};
 // em que aparelho a página está aberta: escolhe que passos mostrar primeiro
 FICHA.aparelho=(n=raiz.navigator)=>{const u=n?.userAgent||'';return/android/i.test(u)?'android':/iPad|iPhone|iPod/.test(u)||n?.platform==='MacIntel'&&n.maxTouchPoints>1?'iphone':/Macintosh/.test(u)?'mac':'windows'};

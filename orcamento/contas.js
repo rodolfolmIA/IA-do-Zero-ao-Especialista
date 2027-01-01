@@ -77,12 +77,32 @@ CATS.forEach(c=>{c.lista=[]});
 // frases de mais de uma palavra ficam inteiras
 const FRASES=['compras do mes','aplicativo de comida','plano do celular','material de construcao','seguro do carro','bilhete unico','plano de saude','material escolar','loja de departamento','pet shop','banho e tosa','cesta de servicos','pagamento de fatura','pagamento fatura','pagamento recebido','pagto fatura','transferencia entre contas','mesma titularidade','aplicacao automatica'];
 for(const c of CATS){let r=c.pal;for(const f of FRASES)if(r.includes(f)){c.lista.push(f);r=r.replace(f,' ')}c.lista.push(...r.split(/\s+/).filter(Boolean));delete c.pal}
-const nomeCat=id=>(CATS.find(c=>c.id===id)||CATS.find(c=>c.id==='outros')).nome;
+// a que parte do dinheiro cada gasto pertence: necessidade, desejo, futuro ou fora da conta. Outros fica sem parte, e a pessoa escolhe
+const PARTE={mercado:'nec',casa:'nec',transporte:'nec',saude:'nec',escola:'nec',bichos:'nec',comer:'des',lazer:'des',pessoal:'des',presentes:'des',juros:'fut',guardar:'fut',fora:'x'};
+CATS.forEach(c=>{c.parte=PARTE[c.id]||''});
+// de onde vem o dinheiro que entra. re: o que o banco costuma escrever
+const RECEITAS=[
+  {id:'salario',nome:'Salário',re:/salario|\bfolha\b|provento|ordenado|decimo terceiro|pro.?labore|\btrabalho\b(?! extra)/},
+  {id:'extra',nome:'Trabalho extra',re:/trabalho extra|comissao|diaria|freela|servico prestado|hora extra/},
+  {id:'beneficio',nome:'Benefício',re:/aposentadoria|pensao|auxilio|\binss\b|beneficio|bolsa familia|seguro desemprego|\bfgts\b/},
+  {id:'venda',nome:'Venda',re:/\bvendas?\b|marketplace/},
+  {id:'presente',nome:'Presente',re:/presente|\bajuda\b/},
+  {id:'rendimento',nome:'Rendimento',re:/rendimento|\brend\b|juros|remuneracao|dividendo/},
+  {id:'receita',nome:'Outras receitas',re:null}];
+const nomeCat=id=>(CATS.find(c=>c.id===id)||RECEITAS.find(c=>c.id===id)||CATS.find(c=>c.id==='outros')).nome;
+const chaveLimpa=k=>chao(k).replace(/[^a-z0-9]+/g,' ').trim();
+// procura em um quadro {'padaria sol':'comer'} a chave mais comprida que aparece inteira no nome
+function regraDe(desc,quadro){const t=' '+chaveLimpa(desc)+' ';let melhor='',tam=0;for(const k in quadro||{}){const kk=chaveLimpa(k);if(kk&&kk.length>tam&&t.includes(' '+kk+' ')){melhor=quadro[k];tam=kk.length}}return melhor}
+// regras: o que a família já ensinou sobre quem paga, no formato {'davi moreira':'extra'}
+const receita=(desc,regras)=>{const a=regraDe(desc,regras);if(a==='fora'||RECEITAS.some(r=>r.id===a))return a;const c=chao(desc);return(RECEITAS.find(r=>r.re&&r.re.test(c))||RECEITAS[6]).id};
+// "MERCADO DO BAIRRO" vira "Mercado do Bairro": letra maiúscula em tudo cansa a leitura. sempre:1 arruma também o que veio misturado
+function bonito(s,sempre){s=s||'';if(!sempre&&(s!==s.toUpperCase()||!/[A-ZÀ-Ú]{3}/.test(s)))return s;return s.toLowerCase().replace(/[^\s\/*-]+/g,(w,i)=>/^(ted|doc|iof|tv|ipva|iptu|darf)$/.test(w)?w.toUpperCase():i&&/^(d[aeo]s?|e|em|com|n[ao])$/.test(w)?w:w.replace(/[a-zà-ú]/,x=>x.toUpperCase()))}
+// a linha do banco sem CPF, CNPJ, agência, conta nem número comprido. Sobra o nome de quem recebeu ou pagou
+const limpa=d=>String(d||'').replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b|\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g,' ').replace(/\b(?:ag|agencia|agência|cc|c\/c|conta|cpf|cnpj)\b\.?:?\s*[\d*][\d.*\/-]*/gi,' ').replace(/[\d.*-]{5,}/g,' ').replace(/\s+(?:cpf|cnpj|ag|agencia|agência|cc|c\/c|conta)\.?:?\s*$/i,'').replace(/\s{2,}/g,' ').trim();
 // regras: o que a família já ensinou, no formato {'padaria sol':'comer'}. Vence o dicionário
 function categoria(desc,regras){
   const t=' '+chao(desc).replace(/[^a-z0-9]+/g,' ').trim()+' ';if(t.trim()==='')return'';
-  let melhor='',tam=0;for(const k in regras||{}){const kk=chao(k).replace(/[^a-z0-9]+/g,' ').trim();if(kk&&kk.length>tam&&t.includes(' '+kk+' ')){melhor=regras[k];tam=kk.length}}
-  if(melhor)return melhor;
+  let melhor=regraDe(desc,regras),tam=0;if(melhor)return melhor;
   for(const c of CATS)for(const p of c.lista){
     // raiz curta só vale como palavra inteira ("bar" não é "barbeiro"); raiz comprida aceita o fim da palavra ("lanch" pega "lanchonete")
     if(p.length>tam&&(p.length<5||p.includes(' ')?t.includes(' '+p+' ')||t.includes(' '+p+'s '):t.includes(' '+p)))melhor=c.id,tam=p.length}
@@ -108,28 +128,38 @@ function contasDoMes(dados,mes){
     if(d.apagado||d.quitada&&d.quitada<=mes&&!(d.pagos||{})[mes]||!d.parcela)continue;if(d.desde&&mes<d.desde)continue;
     if(d.restam&&d.desdeRestam&&entreMeses(d.desdeRestam,mes)>=d.restam)continue;
     const pg=(d.pagos||{})[mes];
-    saida.push({id:d.id,nome:d.nome,data:noMes(mes,d.dia||10),valor:pg?pg.valor:Math.min(d.parcela,d.saldo||d.parcela),previsto:d.parcela,pago:pg||null,tipo:'divida',cat:'juros',forma:'',essencial:!!d.essencial,repete:'mensal',naoSoma:false})}
+    saida.push({id:d.id,nome:d.nome,data:noMes(mes,d.dia||10),valor:pg?pg.valor:Math.min(d.parcela,d.saldo||d.parcela),previsto:d.parcela,pago:pg||null,tipo:'divida',cat:'juros',forma:'',essencial:!!d.essencial,repete:'mensal',
+      // parcela descontada do salário: o líquido já chega sem ela. Somar de novo tiraria o mesmo dinheiro duas vezes
+      naoSoma:!!d.folha,folha:!!d.folha})}
   return saida.sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:a.nome.localeCompare(b.nome))}
+
+// marca a conta do mês como paga. Na dívida, desce do saldo o que sobrou depois dos juros, uma vez só por mês
+function carimba(x,mes,p){const n={...x,pagos:{...x.pagos,[mes]:{...p}}};if(x.t==='divida'&&!(x.pagos||{})[mes]){const j=Math.round(x.saldo*(+x.juros||0)/100),q=n.pagos[mes];q.baixa=Math.min(x.saldo,Math.max(0,p.valor-j));n.saldo=x.saldo-q.baixa;if(n.saldo<=0)n.quitada=mes}return n}
+// tira o carimbo e devolve ao saldo da dívida o que tinha descido
+function descarimba(x,mes){const q=(x.pagos||{})[mes];if(!q)return x;const pagos={...x.pagos};delete pagos[mes];const n={...x,pagos};if(x.t==='divida'){n.saldo=x.saldo+(q.baixa||0);if(n.quitada===mes)delete n.quitada}return n}
 
 const conta1=l=>!l.apagado&&!l.conta&&l.cat!=='fora';
 function resumo(dados,mes,h=hoje()){
   const cfg=dados.cfg||{},lanc=(dados.lanc||[]).filter(l=>!l.apagado&&l.data&&l.data.slice(0,7)===mes);
   const planejado=(cfg.entradas||[]).reduce((s,e)=>s+(e.valor||0),0),recebido=lanc.filter(l=>l.tipo==='entrada'&&l.cat!=='fora').reduce((s,l)=>s+l.valor,0);
-  const entra=Math.max(planejado,recebido),contas=contasDoMes(dados,mes),vale=contas.filter(c=>!c.naoSoma);
+  // com contracheque, vale a renda que chegou de verdade no lugar da prevista. 13º e bônus somam por fora
+  const cheio=id=>lanc.reduce((m,l)=>l.tipo==='entrada'&&l.renda===id&&l.inteira?Math.max(m,l.valor+(l.adiant||0)):m,0),certo=(cfg.entradas||[]).reduce((s,e)=>s+(cheio(e.id)||e.valor||0),0)+lanc.reduce((s,l)=>s+(l.tipo==='entrada'&&l.extra&&l.cat!=='fora'?l.valor:0),0);
+  const entra=Math.max(certo,recebido),contas=contasDoMes(dados,mes),vale=contas.filter(c=>!c.naoSoma);
   const fixas=vale.filter(c=>c.tipo!=='divida').reduce((s,c)=>s+c.valor,0),parcelas=vale.filter(c=>c.tipo==='divida').reduce((s,c)=>s+c.valor,0);
   const extra=(dados.dividas||[]).some(d=>!d.apagado&&!d.quitada)?cfg.extra||0:0;
   const gastos=lanc.filter(l=>l.tipo!=='entrada'&&conta1(l)),guardado=gastos.filter(l=>l.cat==='guardar').reduce((s,l)=>s+l.valor,0);
   const guardar=Math.max(cfg.guardar||0,guardado),cats={};let gasto=0;
   for(const l of gastos){if(l.cat==='guardar')continue;const k=CATS.some(c=>c.id===l.cat)?l.cat:'outros';cats[k]=(cats[k]||0)+l.valor;gasto+=l.valor}
+  const receitas={};for(const l of lanc)if(l.tipo==='entrada'&&l.cat!=='fora'){const k=RECEITAS.some(c=>c.id===l.cat)?l.cat:'receita';receitas[k]=(receitas[k]||0)+l.valor}
   const paraGastar=entra-fixas-parcelas-extra-guardar,livre=paraGastar-gasto,atual=h.slice(0,7);
   const resta=mes===atual?ultimo(mes)-+h.slice(8)+1:mes>atual?ultimo(mes):0;
   const limites=cfg.limites||{},env=CATS.filter(c=>!c.fora&&!c.plano&&(limites[c.id]>0||cats[c.id])).map(c=>({id:c.id,nome:c.nome,limite:limites[c.id]||0,gasto:cats[c.id]||0,resta:(limites[c.id]||0)-(cats[c.id]||0)}));
   const somaLimites=Object.keys(limites).reduce((s,k)=>s+(limites[k]||0),0);
-  return{mes,planejado,recebido,entra,fixas,parcelas,extra,guardar,guardado,paraGastar,gasto,livre,resta,porDia:livre>0&&resta?Math.floor(livre/resta):0,cats,envelopes:env,somaLimites,semEnvelope:paraGastar-somaLimites,contas,
-    abertas:contas.filter(c=>!c.pago),falta:contas.filter(c=>!c.pago).reduce((s,c)=>s+c.valor,0)}}
+  return{mes,planejado,recebido,entra,fixas,parcelas,extra,guardar,guardado,paraGastar,gasto,livre,resta,porDia:livre>0&&resta?Math.floor(livre/resta):0,cats,receitas,envelopes:env,somaLimites,semEnvelope:paraGastar-somaLimites,contas,
+    abertas:contas.filter(c=>!c.pago&&!c.folha),falta:contas.filter(c=>!c.pago&&!c.folha).reduce((s,c)=>s+c.valor,0)}}
 // contas em aberto que venceram ou vencem nos próximos n dias, olhando também o mês seguinte
 function proximas(dados,h=hoje(),n=7){const m=h.slice(0,7),fim=soma(h,n);
-  return[maisMes(m,-1),m,maisMes(m,1)].flatMap(x=>contasDoMes(dados,x)).filter(c=>!c.pago&&c.data<=fim&&c.data>=soma(h,-20)).sort((a,b)=>a.data<b.data?-1:1)}
+  return[maisMes(m,-1),m,maisMes(m,1)].flatMap(x=>contasDoMes(dados,x)).filter(c=>!c.pago&&!c.folha&&c.data<=fim&&c.data>=soma(h,-20)).sort((a,b)=>a.data<b.data?-1:1)}
 // média dos últimos meses fechados que têm algum gasto: base honesta para o tamanho de cada envelope
 function media(dados,mes,n=3){const s={},tem=[];
   for(let i=1;i<=n;i++){const r=resumo(dados,maisMes(mes,-i));if(!r.gasto)continue;tem.push(r.mes);for(const k in r.cats)s[k]=(s[k]||0)+r.cats[k]}
@@ -241,7 +271,7 @@ function resposta(f,dados,h=hoje()){
   const cfg=dados.cfg||{},v=(dados.dividas||[]).filter(x=>!x.quitada);if(!v.length)return'Nenhuma dívida anotada.';const p=plano(v,{extra:cfg.extra||0,ordem:cfg.estrategia||'avalanche'});
   return n(`Faltam ${R(v.reduce((s,x)=>s+x.saldo,0))} em ${v.length===1?'uma dívida':v.length+' dívidas'}. ${p.fechou?`No plano de hoje, a última acaba em ${nomeMes(maisMes(h.slice(0,7),p.meses-1))}.`:'Do jeito que está, a dívida não acaba: a parcela não cobre os juros.'}`)}
 
-raiz.CONTAS={resposta,centavos,reais,redondo,hoje,soma,dias,semana,existe,ultimo,noMes,maisMes,entreMeses,MESES,SEMANA,nomeMes,dataBr,pascoa,feriado,util,utilAntes,prazo,chao,palavras,parecido,novoId,
-  CATS,nomeCat,categoria,chaveRegra,contasDoMes,resumo,proximas,media,chaveParc,parcelasFaltando,futuro,repetido,contaPaga,ORDENS,plano,comparar,naoAnda,aperto,parcelaDe,trazHoje,taxa,aoAno,troca,tetoCartao};
+raiz.CONTAS={resposta,bonito,centavos,reais,redondo,hoje,soma,dias,semana,existe,ultimo,noMes,maisMes,entreMeses,MESES,SEMANA,nomeMes,dataBr,pascoa,feriado,util,utilAntes,prazo,chao,palavras,parecido,novoId,
+  CATS,RECEITAS,PARTE,nomeCat,categoria,receita,regraDe,limpa,chaveRegra,carimba,descarimba,contasDoMes,resumo,proximas,media,chaveParc,parcelasFaltando,futuro,repetido,contaPaga,ORDENS,plano,comparar,naoAnda,aperto,parcelaDe,trazHoje,taxa,aoAno,troca,tetoCartao};
 if(typeof module==='object')module.exports=raiz.CONTAS;
 })(typeof window==='object'?window:globalThis);
