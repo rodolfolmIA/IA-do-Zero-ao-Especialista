@@ -40,7 +40,7 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 - **Convites com aprovação:** quem administra convida por nome e e-mail, cada aluno pode enviar 2 convites por mês, e a entrada só vale depois da aprovação
 - **Barra de progresso** em cada aula e a tela “Meu progresso”, com a opção de marcar a aula como assistida ou não assistida. Depois de mais da metade do tempo previsto na página, a aula se marca sozinha, com um aviso e o botão Desfazer
 - **Cada assunto com a sua cor**, na entrada, em “Meu progresso” e no alto da aula
-- **14 páginas abertas**, sem convite: o programa, uma por assunto, com pedido pronto, tabela ou lista para usar na hora, o vídeo de apresentação, o aplicativo e o método 50/30/20, com a conta que funciona ali mesmo
+- **15 páginas abertas**, sem convite: o programa, uma por assunto, com pedido pronto, tabela ou lista para usar na hora, o vídeo de apresentação, o aplicativo, o método 50/30/20 e o MiniERP em planilha, com as contas que funcionam ali mesmo
 
 ## Como abrir
 
