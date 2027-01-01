@@ -44,7 +44,7 @@ const nomeCt=c=>`ct-${c.em.replace(/-/g,'')}-${c.a}-${c.h}-${c.s}-${c.d}${c.p==n
 // de dois registros, vale a emissão mais nova; se empatar, a data mais antiga, que é a da 1ª via
 const maisNovo=(x,y)=>!x?y:!y?x:y.k>x.k||y.k===x.k&&nomeCt(y)<nomeCt(x)?y:x;
 const leCt=v=>Object.entries(v||{}).map(([n,m])=>{const x=CT.exec(n);return x&&Array.isArray(m)&&m[1]>0?{k:m[1],em:`${x[1]}-${x[2]}-${x[3]}`,a:+x[4],h:+x[5],s:+x[6],d:+x[7],p:x[8]==null?null:+x[8],por:QUEM[x[9]]||'eu'}:null}).reduce(maisNovo,null);
-const dia=s=>new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+const dia=s=>new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1º ');
 
 // próxima aula: a do perfil escolhido, se esta aula faz parte dele; senão, a ordem do curso
 const depois=a=>{const e=C.trilhas[P._t],i=e?e[2].indexOf(a.id):-1;if(i>=0&&e[2][i+1])return{a:acha(e[2][i+1]),como:'Próxima da sua trilha'};const n=C.aulas[C.aulas.indexOf(a)+1];return n?{a:n,como:n.assunto===a.assunto?'Próxima':'Próximo assunto, '+trilhaDe(n).nome}:null};

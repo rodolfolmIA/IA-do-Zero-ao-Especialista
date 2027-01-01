@@ -31,7 +31,7 @@ O selo dos vídeos
   Documentos do Word e o certificado são montados na hora, com o texto atual. Não têm como ficar para trás.
 
 As páginas abertas: o que a busca encontra
-  As aulas abrem só para quem tem convite. Para a busca e para quem ainda não entrou, o site tem quinze páginas abertas:
+  As aulas abrem só para quem foi aprovado. Para a busca e para quem ainda não entrou, o site tem quinze páginas abertas:
   ../assuntos/ (o programa), uma por assunto, ../boas-vindas/ (o vídeo), ../aplicativo-orcamento-da-familia/ e
   ../metodo-50-30-20/, com uma conta que funciona ali mesmo. Ela usa os limites de ../orcamento/regua.js.
   A página do MiniERP mora em ../minierp-para-pequeno-negocio/ (MINI, em apresenta-textos.js). Os números dela são os da aula.
@@ -212,7 +212,7 @@ O certificado
   aula nova, ou regra nova, não tira o certificado de quem já emitiu.
   Na conta, o registro viaja no meio das marcas de aula, com um nome que começa com "ct-". O serviço da planilha já guardava
   marcas assim: não é preciso colar código novo. ../trilha.js explica o formato.
-  A conta guarda 80 marcas por pessoa. O teste avisa antes de o curso chegar perto disso.
+  A conta guarda 200 marcas por pessoa. O teste avisa antes de o curso chegar perto disso.
   Mudou a regra ou o registro? Rode node certificado.teste.js e conte em "novidades", em ../bonus.js.
   O que ele não prova é o papel: imprima uma folha em cada navegador que puder.
 
@@ -309,14 +309,17 @@ Onde ficam as 26 ferramentas da Bancada
   lista.js        a tela da lista do mês, dentro das aulas e na página dela
   A ferramenta errou com o pedido de alguém? Some a frase em regras.teste.js, corrija a regra e rode o teste.
 
-Onde ficam a entrada por e-mail e os convites
+Onde ficam a entrada por e-mail, os convites e os pedidos de acesso
   acesso.js         a entrada, a conta de cada pessoa e o painel de quem administra
-  convites.js       convidar, aceitar, aprovar e a página "Convidar para o curso"
+  convites.js       convidar, aceitar, pedir acesso sem convite, aprovar e a página "Convidar para o curso"
   acesso/Codigo.gs  o serviço que mora na planilha do Google. As regras que valem, como o limite por mês, estão nele
-  acesso/LEIA.md    como ligar, atualizar e usar. Este e o Codigo.gs só existem no GitHub
-  Mudou o Codigo.gs? Some 1 em VERSAO e troque "Versão N." no guia. A planilha só muda quando quem administra
+  acesso/LEIA.md    como ligar, atualizar e usar
+  acesso/servico.teste.js, acesso/google-simulado.js
+                    a prova do Codigo.gs, em um Google simulado. O conferidor também roda. A pasta acesso/ só existe no GitHub
+  Mudou o Codigo.gs? Rode node servico.teste.js, dentro de acesso/.
+  Depois some 1 em VERSAO e troque "Versão N." no guia. A planilha só muda quando quem administra
   cola o código novo e publica uma "Nova versão". Até lá, a página precisa funcionar com o código anterior.
-  Para testar, use uma planilha de teste: convite e código de entrada chegam a pessoas de verdade.
+  Para testar de verdade, use uma planilha de teste: convite e código de entrada chegam a pessoas de verdade.
 
 Regras
   - Vídeo não fala preço, plano nem versão de modelo. Isso fica em fatos.js, com data, na página "Preços e limites".

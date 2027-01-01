@@ -54,7 +54,7 @@ ok(t0.leCt({})===null&&t0.leCt(null)===null&&t0.leCt({'ct-1':[0,1,null,[]],conve
  const y=com(N,Q,{_ct:antes,_pj:{n:[1,1,1,1,1],por:'pessoa'}}),k=y.G._t.deHoje();ok(k.a===N&&k.d===100&&k.p===5&&y.G._t.mudou(antes,k).length===3,'com tudo novo concluído, são três mudanças');
  const z=com(3,2,{_ct:{...antes,d:80}}).G._t.deHoje();ok(z.d===80&&z.a===N-4,'o resultado que já estava no certificado não pode cair');
  ok(x.G.situacao()==='Emitido em 03/11/2026'&&com(N,K).G.situacao()==='2 de 2 partes'&&com(0).G.situacao()==='0 de 2 partes','o cartão do início conta só as partes obrigatórias')}
-{const g=com(N,K).G._t,d=g.deHoje(),v1=g.dizer('Ana',d,''),v2=g.dizer('Ana',d,'2027-02-01');ok(!/2ª/.test(v1)&&/^2ª.via do certificado de Ana/.test(v2)&&/2ª.via emitida em 1 de fevereiro de 2027\.$/.test(v2)&&v2.includes(b.MARCA.curso),'a 2ª via diz que é 2ª via e em que dia saiu')}
+{const g=com(N,K).G._t,d=g.deHoje(),v1=g.dizer('Ana',d,''),v2=g.dizer('Ana',d,'2027-02-01');ok(!/2ª/.test(v1)&&/^2ª.via do certificado de Ana/.test(v2)&&/2ª.via emitida em 1º de fevereiro de 2027\.$/.test(v2)&&v2.includes(b.MARCA.curso),'a 2ª via diz que é 2ª via e em que dia saiu')}
 
 /* ---------- a conta guarda 200 marcas: aulas e certificados dividem esse espaço (código da planilha versão 4) ---------- */
 ok(N<=190,`o curso tem ${N} aulas, e a conta guarda 200 marcas. Aumente MAX_AULAS, em acesso/Codigo.gs, antes de passar disso`);

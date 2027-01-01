@@ -1,4 +1,4 @@
-// TEXTOS DAS PÁGINAS PÚBLICAS: o que a busca encontra e o que a pessoa lê antes de ter um convite.
+// TEXTOS DAS PÁGINAS PÚBLICAS: o que a busca encontra e o que a pessoa lê antes de ter acesso.
 // Uma página por assunto, mais o programa, o vídeo, o aplicativo e o método 50/30/20. Quem monta tudo é apresenta.js.
 // Regras: resposta direta no primeiro parágrafo; algo que serve sozinho, sem pedir nada em troca; nenhuma aula, resposta de quiz ou documento fechado.
 // Título até 60 letras e descrição até 155, sem repetir entre as páginas. Sem preço, versão nem limite: isso muda.
@@ -290,6 +290,7 @@ perguntas:[
 ['Preciso seguir a ordem?','Não. Comece pelo assunto que resolve um problema de hoje. Se nunca usou o Claude, comece por “Primeiros passos”.'],
 ['Quanto tempo leva?','As aulas têm de {menor} a {maior} minutos. O curso inteiro soma {horas}. Com uma aula por dia, são {aulas} dias.'],
 ['Tem certificado?','Tem um certificado de curso livre, emitido pelo próprio curso. Ele sai quando você conclui as aulas e acerta metade do desafio final. Não é uma certificação profissional nem é da Anthropic.'],
+['Como faço para entrar?','Peça acesso pelo site, com nome e e-mail. Quem administra o curso aprova cada entrada, e a pessoa aprovada recebe um e-mail com o endereço. Quem recebeu um convite entra com o e-mail dele.'],
 ['O curso é da Anthropic?','Não. É um curso independente. A Anthropic, dona do Claude, não produz, não patrocina e não certifica este curso.']]};
 
 // O vídeo de boas-vindas, em página só dele
@@ -395,13 +396,13 @@ perguntas:[
 fontes:[['Claude no Excel, na documentação oficial','https://claude.com/docs/office-agents/excel'],['Código de Defesa do Consumidor, artigo 42','https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm'],['Lei Geral de Proteção de Dados','https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm']],
 apoio:[['minierp','ERP é o sistema que junta vendas, compras, estoque e dinheiro de uma empresa'],['minierp','CPF, endereço e número de cartão ficam de fora'],['minierp-vendas','Com custo de 4,10, taxa de 3,5% e margem de 50%, dá 8,82'],['minierp-estoque','A contagem de dez minutos']]};
 
-// O convite que fecha todas as páginas. O número de convites por mês é uma opção da planilha: não o escreva aqui
+// O convite que fecha todas as páginas. Receber ou não pedidos é uma opção da planilha: a página do pedido avisa quando estão fechados
 const CONVITE={t:'Quero fazer o curso',s:'{aulas} aulas curtas em português, com vídeo, exemplo, prática e certificado de curso livre.',
-l:[['Recebeu um convite?','Entre com o e-mail dele.'],['Conhece alguém que faz o curso?','Peça um convite. Quem participa pode convidar outras pessoas.'],['Ainda não?','Estas páginas, o vídeo e o aplicativo são abertos. Use à vontade.']],b:'Entrar com o meu convite'};
+l:[['Ainda não tem convite?','Peça acesso com nome e e-mail. Quem administra o curso aprova a entrada.'],['Recebeu um convite?','Entre com o e-mail dele.'],['Só quer olhar?','Estas páginas, o vídeo e o aplicativo são abertos. Use à vontade.']],b:['Pedir acesso','Já tenho acesso']};
 
-// A entrada do site: título e descrição para a busca, e o que aparece para quem chega sem convite
+// A entrada do site: título e descrição para a busca
 const ENTRADA={titulo:'Curso de Claude em português, do zero ao especialista',
-desc:'Aprenda a usar o Claude no trabalho e em casa, com vídeo, prática, ferramentas e certificado de curso livre. Curso independente, por convite.',
+desc:'Aprenda a usar o Claude no trabalho e em casa, com vídeo, prática, ferramentas e certificado de curso livre. Curso independente: peça o seu acesso.',
 // código do Search Console, quando quem administra o site mandar. Não é segredo: ele aparece na página
 verifica:''};
 

@@ -1,15 +1,15 @@
 /**
- * IA DO ZERO AO ESPECIALISTA: entrada por e-mail, convites e acompanhamento do progresso.
+ * IA DO ZERO AO ESPECIALISTA: entrada por e-mail, convites, pedidos de acesso e acompanhamento do progresso.
  *
  * Este código mora dentro de uma planilha do Google, na conta de quem administra o curso.
- * A planilha guarda quem pode entrar, os convites e o progresso de cada pessoa. O passo a passo está em acesso/LEIA.md.
+ * A planilha guarda quem pode entrar, os convites, os pedidos e o progresso de cada pessoa. O passo a passo está em acesso/LEIA.md.
  *
  * Primeira vez: cole, salve, escolha a função "preparar" e clique em Executar.
  * Já usa e quer atualizar: troque o código todo, salve e abra Implantar, Gerenciar implantações, lápis, Versão: Nova versão, Implantar.
  * Não escreva senhas aqui. As chaves são criadas sozinhas e ficam nas propriedades do script.
  */
 
-const VERSAO = 4; // aparece quando alguém abre o endereço /exec. O painel avisa quando o código da planilha é mais antigo que a página
+const VERSAO = 5; // aparece quando alguém abre o endereço /exec. O painel avisa quando o código da planilha é mais antigo que a página
 const SITE = 'https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/'; // para onde os convites levam. O conferidor compara com marca.js
 const ABAS = {
   acessos: { nome: 'Acessos', cab: ['E-mail', 'Nome', 'Situação', 'Papel', 'Liberado em'] },
@@ -20,16 +20,21 @@ const ABAS = {
 const CURSO = 'IA do Zero ao Especialista';
 const MAX_AULAS = 200; // quantas aulas e certificados a conta de cada pessoa guarda
 const MAX_CELULA = 45000; // o Google aceita 50.000 letras em uma célula. A folga evita perder o progresso de quem fez tudo
-const OP_CODIGO = 'Pedir código por e-mail', OP_CONVITES = 'Convites por mês de cada aluno';
+const OP_CODIGO = 'Pedir código por e-mail', OP_CONVITES = 'Convites por mês de cada aluno', OP_PEDIDOS = 'Receber pedidos de acesso pelo site';
 const DIAS_ALUNO = 90, DIAS_ADM = 7;
 const CONVITES_MES = 2;  // convites por mês de cada aluno, enquanto a opção não estiver em Configurações
 const HORAS_ZAP = 24;    // prazo do código que quem administra manda pelo WhatsApp
 const DIAS_CONVITE = 30; // prazo para a pessoa convidada responder
-const DIAS_GUARDA = 90;  // depois disso, convite que não deu em nada some da planilha
-const RESERVA = 10;      // e-mails do dia que convite de aluno não gasta: ficam para os códigos de entrada
+const DIAS_GUARDA = 90;  // depois disso, convite ou pedido que não deu em nada some da planilha
+const RESERVA = 10;      // e-mails do dia que convite de aluno e aviso de pedido não gastam: ficam para os códigos de entrada
+const PEDIDO = 'pediu pelo site'; // fica em "Convidado por" quando a pessoa chegou sem convite
+const PEDIDOS_DIA = 100; // pedidos que o site recebe em um dia
+const PEDIDOS_FILA = 300; // pedidos esperando resposta ao mesmo tempo
+const AVISOS_DIA = 10;   // avisos de pedido por e-mail em um dia. Os outros aparecem só no painel
 const OPCOES = [
   [OP_CODIGO, 'sim', 'Com "sim", cada pessoa confirma um código de 6 números recebido por e-mail. Com "não", basta digitar um e-mail da lista. O painel do administrador sempre pede código.'],
-  [OP_CONVITES, CONVITES_MES, 'Quantos convites cada aluno pode enviar por mês. Com 0, só quem administra convida. Todo convite aceito espera a sua aprovação.']
+  [OP_CONVITES, CONVITES_MES, 'Quantos convites cada aluno pode enviar por mês. Com 0, só quem administra convida. Todo convite aceito espera a sua aprovação.'],
+  [OP_PEDIDOS, 'sim', 'Com "sim", quem chega sem convite deixa nome e e-mail no site, e a entrada espera a sua aprovação. Com "não", o site diz que os pedidos estão fechados.']
 ];
 
 /* ================= instalação ================= */
@@ -189,6 +194,13 @@ const ACOES = {
   'convite.ver': function (d) { return verConvite_(doLink_('convite', d.t)); },
   'convite.responder': function (d) { return responder_(d); },
 
+  // quem chega sem convite deixa nome e e-mail, e espera a decisão de quem administra
+  'acesso.ver': function () { return { aberto: recebePedidos_() }; },
+  'acesso.pedir': function (d) { return pedir_(d); },
+  // o navegador que fez o pedido guarda um link assinado: com ele, e só com ele, a pessoa acompanha ou desiste
+  'acesso.meu': function (d) { const c = doLink_('meu', d.t); return { sit: c.sit, email: c.email, em: c.em, dec: c.dec }; },
+  'acesso.desistir': function (d) { return desistir_(d.t); },
+
   // quem administra, pelo link do e-mail de aviso
   'pedido.ver': function (d) { return verPedido_(doLink_('pedido', d.t)); },
   'pedido.decidir': function (d) { return decidir_(doLink_('pedido', d.t).id, d.sim === true, false); },
@@ -234,9 +246,9 @@ const ACOES = {
         novos++;
       });
       if (linhas.length) s.getRange(s.getLastRow() + 1, 1, linhas.length, 5).setValues(linhas);
-      // liberar direto resolve o convite que estava no meio do caminho
+      // liberar direto resolve o convite ou o pedido que estava no meio do caminho
       convites_().forEach(function (c) {
-        if (['enviado', 'vencido', 'aceito'].indexOf(c.sit) >= 0 && atuais.some(function (q) { return q.email === c.email; })) marcarConvite_(c, 'aprovado', 7);
+        if (['enviado', 'vencido', 'aceito', 'pediu'].indexOf(c.sit) >= 0 && atuais.some(function (q) { return q.email === c.email; })) marcarConvite_(c, 'aprovado', 7);
       });
       SpreadsheetApp.flush();
       return juntarObj_({ novos: novos, ja: ja, ruins: ruins }, painel_());
@@ -297,6 +309,7 @@ const ACOES = {
       const s = aba_('config'), v = colunaA_(s), grava = function (op, valor) { s.getRange(v.indexOf(op) + 2, 2).setValue(valor); };
       if (d.codigo !== undefined) grava(OP_CODIGO, d.codigo === true ? 'sim' : 'não');
       if (n !== undefined) grava(OP_CONVITES, n);
+      if (d.pedidos !== undefined) grava(OP_PEDIDOS, d.pedidos === true ? 'sim' : 'não');
       SpreadsheetApp.flush();
       return { conf: conf_() };
     });
@@ -368,25 +381,28 @@ function painel_() {
     lista.push({ email: q.email, nome: q.nome, pausado: q.pausado, adm: q.adm, dono: q.dono, primeiro: l ? ms_(l[6]) : null, ultimo: l ? ms_(l[7]) : null, prog: l ? ler_(l[8]) : null });
   });
   lista.sort(function (a, b) { return (b.ultimo || 0) - (a.ultimo || 0) || (a.nome || a.email).localeCompare(b.nome || b.email); });
-  const temChave = !!chaveConvites_(false), convites = convites_().map(function (c) {
-    return { id: c.id, email: c.email, nome: c.nome, sit: c.sit, por: c.por, em: c.em, resp: c.resp, dec: c.dec, ate: ate_(c), link: temChave && c.sit === 'enviado' ? link_('convite', c.id) : '' };
+  const temChave = !!chaveConvites_(false), todos = convites_(), convites = todos.map(function (c) {
+    return { id: c.id, email: c.email, nome: c.nome, sit: c.sit, por: c.por, site: c.site, antes: jaRecusou_(c, todos), em: c.em, resp: c.resp, dec: c.dec, ate: ate_(c), link: temChave && c.sit === 'enviado' ? link_('convite', c.id) : '' };
   });
   return { v: VERSAO, pessoas: lista, convites: convites, conf: conf_(), cota: MailApp.getRemainingDailyQuota(), planilha: planilha_().getUrl() };
 }
-function conf_() { return { codigo: pedeCodigo_(), convites: limite_() }; }
-/** Só deixa de pedir código quando a opção diz "não". Linha apagada ou valor estranho vale "sim". */
-function pedeCodigo_() {
-  const l = linhas_('config').filter(function (x) { return String(x[0]) === OP_CODIGO; })[0];
+function conf_() { return { codigo: pedeCodigo_(), convites: limite_(), pedidos: recebePedidos_() }; }
+/** A opção só desliga quando diz "não". Linha apagada ou valor estranho vale "sim". */
+function ligada_(op) {
+  const l = linhas_('config').filter(function (x) { return String(x[0]) === op; })[0];
   return !l || !/^n[ãa]o$/.test(String(l[1]).trim().toLowerCase());
 }
+function pedeCodigo_() { return ligada_(OP_CODIGO); }
+function recebePedidos_() { return ligada_(OP_PEDIDOS); }
 /** Convites por mês de cada aluno. Linha apagada, vazia ou com texto vale o número de fábrica. */
 function limite_() {
   const l = linhas_('config').filter(function (x) { return String(x[0]) === OP_CONVITES; })[0], n = l && String(l[1]).trim() !== '' ? Math.floor(Number(l[1])) : -1;
   return n >= 0 ? Math.min(n, 50) : CONVITES_MES;
 }
 
-/* ================= convites =================
+/* ================= convites e pedidos =================
    enviado    a pessoa recebeu o e-mail e ainda não respondeu. Passou o prazo, vale "vencido"
+   pediu      a pessoa chegou sem convite, deixou nome e e-mail no site e espera a decisão de quem administra
    aceito     a pessoa aceitou e espera a decisão de quem administra
    aprovado   entrou na aba Acessos e recebeu o endereço do curso
    recusado   a pessoa não quis: o e-mail dela é apagado, e fica só uma marca que impede outro convite
@@ -399,13 +415,17 @@ function convites_() {
     if (!/^[0-9a-f]{20}$/.test(cod[0])) return; // linha escrita à mão não vale como convite
     const em = ms_(l[4]) || 0, sit = String(l[2]).trim().toLowerCase();
     v.push({
-      linha: i + 2, id: cod[0], marca: cod[1] || '', email: email_(l[0]), nome: nome_(l[1]), por: email_(l[3]), em: em, resp: ms_(l[5]), dec: ms_(l[6]),
+      linha: i + 2, id: cod[0], marca: cod[1] || '', email: email_(l[0]), nome: nome_(l[1]), por: email_(l[3]), site: String(l[3]).trim() === PEDIDO, em: em, resp: ms_(l[5]), dec: ms_(l[6]),
       sit: sit === 'enviado' && agora > em + DIAS_CONVITE * 864e5 ? 'vencido' : sit
     });
   });
   return v;
 }
 function ate_(c) { return c.em + DIAS_CONVITE * 864e5; }
+/** Aceitou o convite ou pediu pelo site: falta a decisão de quem administra. */
+function espera_(c) { return c.sit === 'aceito' || c.sit === 'pediu'; }
+/** Pedido de um e-mail que já tinha recusado um convite: quem administra confirma com a pessoa antes de aprovar. */
+function jaRecusou_(c, lista) { return c.site && lista.some(function (x) { return x.sit === 'recusado' && x.marca === c.marca; }); }
 /** Os convites de um e-mail. A marca encontra também o de quem recusou, que já não tem o e-mail escrito. */
 function convitesDe_(email, lista) {
   const v = lista || convites_();
@@ -420,10 +440,10 @@ function marcarConvite_(c, sit, coluna) {
   s.getRange(c.linha, coluna).setValue(new Date());
   c.sit = sit;
 }
-/** Quem ainda não está na lista pode ter um convite no meio do caminho. A tela de entrada diz o que falta. */
+/** Quem ainda não está na lista pode ter um convite ou um pedido no meio do caminho. A tela de entrada diz o que falta. */
 function porQueNaoEntra_(email) {
   const v = convitesDe_(email).map(function (c) { return c.sit; });
-  return v.indexOf('aceito') >= 0 ? 'aguarda' : v.indexOf('enviado') >= 0 ? 'aceite' : 'naoLiberado';
+  return v.indexOf('aceito') >= 0 ? 'aguarda' : v.indexOf('pediu') >= 0 ? 'pedido' : v.indexOf('enviado') >= 0 ? 'aceite' : 'naoLiberado';
 }
 function mes_(d) { return Utilities.formatDate(d, planilha_().getSpreadsheetTimeZone(), 'yyyy-MM'); }
 function dia_(t) { return Utilities.formatDate(new Date(t), planilha_().getSpreadsheetTimeZone(), 'dd/MM/yyyy'); }
@@ -438,6 +458,13 @@ function meus_(p) {
     nome: p.nome, limite: limite, resta: Math.max(0, limite - usados_(p.email, lista)), mes: mes_(new Date()),
     lista: lista.filter(function (c) { return c.por === p.email; }).map(function (c) { return { nome: c.nome, email: c.email, sit: c.sit, em: c.em, resp: c.resp, dec: c.dec, ate: ate_(c) }; }).reverse()
   };
+}
+
+/** Escreve uma linha na aba Convites. O código dela é ao acaso e leva a marca do e-mail. */
+function novaLinha_(email, nome, sit, por) {
+  const id = Utilities.getUuid().replace(/-/g, '').slice(0, 20), em = new Date();
+  aba_('convites').appendRow([email, nome, sit, por, em, '', '', id + ':' + marca_(email)]);
+  return { id: id, email: email, nome: nome, em: em.getTime(), site: por === PEDIDO };
 }
 
 /** Registra o convite e manda o e-mail. Aluno tem limite por mês; quem administra, não. */
@@ -455,6 +482,7 @@ function convidar_(p, adm, d) {
     if (!adm && usados_(p.email, lista) >= limite) throw erro_('limite');
     const q = achar_(email);
     if (q) throw erro_(adm && q.pausado ? 'temPausado' : 'jaTem');
+    if (tem(['pediu'])) throw erro_(adm ? 'jaPediu' : 'jaConvidado');
     if (tem(['enviado', 'aceito'])) throw erro_('jaConvidado');
     if (tem(['recusado'])) throw erro_(adm ? 'recusou' : 'jaConvidado');
     if (!adm && tem(['não aprovado', 'cancelado'])) throw erro_('jaConvidado');
@@ -465,10 +493,9 @@ function convidar_(p, adm, d) {
       if (!meu && !adm) throw erro_('seuNome');
       if (meu) { aba_('acessos').getRange(eu.linha, 2).setValue(meu); p.nome = meu; }
     }
-    const id = Utilities.getUuid().replace(/-/g, '').slice(0, 20), em = new Date();
-    aba_('convites').appendRow([email, nome, 'enviado', p.email, em, '', '', id + ':' + marca_(email)]);
+    const c = novaLinha_(email, nome, 'enviado', p.email);
     SpreadsheetApp.flush();
-    return { id: id, email: email, nome: nome, em: em.getTime() };
+    return c;
   });
   try {
     const de = p.nome, quem = adm ? (de ? de + ', que administra o curso ' + CURSO + ',' : 'Quem administra o curso ' + CURSO) : de + ' faz o curso ' + CURSO + ' e';
@@ -492,6 +519,59 @@ function convidar_(p, adm, d) {
     throw erro_('envio');
   }
   return c;
+}
+
+/**
+ * Pedido de quem chega sem convite. Nenhum e-mail sai para quem pediu, porque o endereço ainda não foi conferido:
+ * só o aviso para quem administra. Quem já pediu recebe a mesma resposta, esteja o pedido na fila ou não aprovado.
+ * Assim, quem digita o e-mail de outra pessoa não descobre a decisão.
+ */
+function pedir_(d) {
+  const email = email_(d.email), nome = nomeSeguro_(d.nome);
+  if (d.recado) throw erro_('dados'); // campo escondido na página: gente não vê, robô preenche
+  if (!nome) throw erro_('nome');
+  if (!email) throw erro_('email');
+  let vez = 0;
+  const c = comTrava_(function () {
+    if (!recebePedidos_()) throw erro_('fechado');
+    const p = achar_(email);
+    if (p) throw erro_(p.pausado ? 'pausado' : 'jaEntra');
+    chaveConvites_(true);
+    limpar_();
+    const lista = convites_(), dele = convitesDe_(email, lista).map(function (x) { return x.sit; }), tem = function (sit) { return dele.indexOf(sit) >= 0; };
+    if (tem('enviado')) throw erro_('aceite');
+    if (tem('aceito')) throw erro_('aguarda');
+    if (tem('pediu') || tem('não aprovado')) return null;
+    if (lista.filter(function (x) { return x.sit === 'pediu'; }).length >= PEDIDOS_FILA) throw erro_('cheio');
+    vez = contarPedido_();
+    const novo = novaLinha_(email, nome, 'pediu', PEDIDO);
+    novo.antes = tem('recusado');
+    opcoes_(); // a opção de fechar os pedidos aparece em Configurações
+    SpreadsheetApp.flush();
+    return novo;
+  });
+  if (!c) return { ja: true };
+  if (vez <= AVISOS_DIA && MailApp.getRemainingDailyQuota() > RESERVA) tenta_(function () { avisarAdm_(c, vez === AVISOS_DIA); });
+  return { t: c.id + '.' + selo_('meu:' + c.id), em: c.em };
+}
+/** Diz qual é a vez deste pedido no dia. Conta também os que a pessoa apagou depois. */
+function contarPedido_() {
+  const ps = PropertiesService.getScriptProperties(), hoje = dia_(Date.now()), v = String(ps.getProperty('PEDIDOS') || '').split(' ');
+  const n = v[0] === hoje ? Number(v[1]) || 0 : 0;
+  if (n >= PEDIDOS_DIA) throw erro_('cheio');
+  ps.setProperty('PEDIDOS', hoje + ' ' + (n + 1));
+  return n + 1;
+}
+/** Desistir apaga o pedido na hora. Do que não foi aprovado saem o nome e o e-mail, e fica só a marca, até o prazo de DIAS_GUARDA. */
+function desistir_(t) {
+  return comTrava_(function () {
+    const c = doLink_('meu', t), s = aba_('convites');
+    if (c.sit === 'pediu') s.deleteRow(c.linha);
+    else if (c.sit === 'não aprovado') s.getRange(c.linha, 1, 1, 2).setValues([['(apagado a pedido)', '']]);
+    else return { sit: c.sit };
+    SpreadsheetApp.flush();
+    return { sit: 'apagado' };
+  });
 }
 
 /** O que a pessoa convidada vê. Convite encerrado mostra só a situação. */
@@ -520,15 +600,20 @@ function responder_(d) {
   if (aceitou) tenta_(function () { avisarAdm_(c); }); // se o aviso não sair, o pedido aparece no painel do mesmo jeito
   return verConvite_(c);
 }
-function avisarAdm_(c) {
+/** Avisa quem administra de um aceite ou de um pedido. ultimo: os próximos pedidos do dia não mandam aviso. */
+function avisarAdm_(c, ultimo) {
   const adms = pessoas_().filter(function (p) { return p.adm && !p.pausado; }).map(function (p) { return p.email; })
     .filter(function (m, i, v) { return v.indexOf(m) === i; }).slice(0, Math.min(MailApp.getRemainingDailyQuota(), 20));
-  if (!adms.length) throw new Error('Os e-mails de hoje acabaram: o aviso do aceite não saiu. O pedido está no painel.');
-  carta_(adms.join(','), c.nome + ' aceitou o convite e espera a sua aprovação', [
+  if (!adms.length) throw new Error('Os e-mails de hoje acabaram: o aviso não saiu. O pedido está no painel.');
+  carta_(adms.join(','), c.nome + (c.site ? ' pediu acesso ao curso' : ' aceitou o convite') + ' e espera a sua aprovação', (c.site ? [
+    c.nome + ' (' + c.email + ') pediu acesso ao curso ' + CURSO + ' pelo site.',
+    'O e-mail ainda não foi conferido' + (pedeCodigo_() ? ': isso acontece na entrada, com o código de 6 números.' : '.')
+  ] : [
     c.nome + ' (' + c.email + ') aceitou o convite para o curso ' + CURSO + '.',
-    'Quem convidou: ' + quemConvidou_(c) + '.',
+    'Quem convidou: ' + quemConvidou_(c) + '.'
+  ]).concat(c.antes ? ['Este e-mail já recusou um convite. Confirme com a pessoa antes de aprovar.'] : [], [
     'Abra o pedido para aprovar ou não. Se você aprovar, a pessoa recebe um e-mail com o endereço do curso.'
-  ], ['Abrir o pedido', link_('pedido', c.id)], [
+  ], ultimo ? ['Este é o último aviso de pedido de hoje. Se chegarem outros, eles aparecem só no painel.'] : []), ['Abrir o pedido', link_('pedido', c.id)], [
     'Prefere decidir no painel? Ele fica em ' + SITE + '#admin',
     'Não encaminhe esta mensagem: quem tem o botão pode aprovar este pedido.'
   ]);
@@ -540,7 +625,8 @@ function quemConvidou_(c) {
 
 /** O que quem administra vê ao abrir o link do e-mail de aviso. */
 function verPedido_(c) {
-  return c.sit === 'recusado' ? { sit: c.sit } : { sit: c.sit, nome: c.nome, email: c.email, de: quemConvidou_(c), resp: c.resp, dec: c.dec };
+  if (c.sit === 'recusado' || !c.email) return { sit: c.sit };
+  return { sit: c.sit, nome: c.nome, email: c.email, site: c.site, antes: jaRecusou_(c, convites_()), de: c.site ? '' : quemConvidou_(c), em: c.em, resp: c.resp, dec: c.dec };
 }
 /** Aprovar põe a pessoa na aba Acessos e avisa por e-mail. No painel dá para aprovar quem não tinha sido aprovado. */
 function decidir_(id, sim, painel) {
@@ -548,14 +634,14 @@ function decidir_(id, sim, painel) {
   const c = comTrava_(function () {
     const x = convites_().filter(function (y) { return y.id === id; })[0];
     if (!x) throw erro_('convite');
-    if (sim && x.email && (x.sit === 'aceito' || painel && x.sit === 'não aprovado')) {
+    if (sim && x.email && (espera_(x) || painel && x.sit === 'não aprovado')) {
       const s = aba_('acessos'), p = pessoas_().filter(function (q) { return q.email === x.email; });
       if (!p.length) s.appendRow([x.email, x.nome, 'liberado', 'aluno', new Date()]);
       p.forEach(function (q) { if (q.pausado) s.getRange(q.linha, 3).setValue('liberado'); });
       marcarConvite_(x, 'aprovado', 7);
       fez = true;
     }
-    if (!sim && x.sit === 'aceito') { marcarConvite_(x, 'não aprovado', 7); fez = true; }
+    if (!sim && espera_(x)) { marcarConvite_(x, 'não aprovado', 7); fez = true; }
     SpreadsheetApp.flush();
     return x;
   });
@@ -564,16 +650,16 @@ function decidir_(id, sim, painel) {
   if (sim && fez) r.avisou = tenta_(function () {
     carta_(c.email, 'Sua entrada no curso ' + CURSO + ' foi liberada', [
       'Olá, ' + primeiro_(c.nome) + '!',
-      'Sua entrada no curso ' + CURSO + ' foi aprovada. Boas-vindas!',
+      (c.site ? 'O seu pedido de acesso ao' : 'Sua entrada no') + ' curso ' + CURSO + (c.site ? ' foi aprovado' : ' foi aprovada') + '. Boas-vindas!',
       'Abra o curso e informe este e-mail: ' + c.email + '.' + (pedeCodigo_() ? ' Um código de 6 números chega aqui para confirmar que ele é seu.' : '')
     ], ['Entrar no curso', SITE], [
       'O seu progresso fica salvo na conta, e quem administra o curso acompanha. Os detalhes estão em ' + SITE + '#privacidade'
-    ]);
+    ].concat(c.site ? ['Não foi você que pediu? Ignore esta mensagem. Para sair da lista, responda a este e-mail: a resposta chega a quem administra o curso.'] : []));
   });
   return r;
 }
 
-/** Convite que não deu em nada some depois de DIAS_GUARDA. De quem recusou, o nome some também e fica só a marca. */
+/** Convite ou pedido que não deu em nada some depois de DIAS_GUARDA. De quem recusou, o nome some também e fica só a marca. */
 function limpar_() {
   const corte = Date.now() - DIAS_GUARDA * 864e5;
   convites_().reverse().forEach(function (c) {
@@ -600,7 +686,7 @@ function chaveConvites_(criar) {
 function selo_(t) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(t, chaveConvites_(false), Utilities.Charset.UTF_8)).replace(/=+$/, ''); }
 function marca_(email) { return selo_('email:' + email).slice(0, 22); }
 function link_(tipo, id) { return SITE + '#' + tipo + '=' + id + '.' + selo_(tipo + ':' + id); }
-/** Só quem recebeu a mensagem tem o link: o número do convite vai com uma assinatura. Tipo "convite" responde, tipo "pedido" aprova. */
+/** Só quem recebeu a mensagem tem o link: o número do convite vai com uma assinatura. Tipo "convite" responde, "pedido" aprova e "meu" acompanha o próprio pedido. */
 function doLink_(tipo, t) {
   const v = String(t || '').split('.');
   if (v.length !== 2 || !chaveConvites_(false) || !igual_(v[1], selo_(tipo + ':' + v[0]))) throw erro_('convite');
@@ -720,10 +806,10 @@ function sessao_(p, provou) {
   const adm = provou && p.adm;
   return juntarObj_({ token: assinar_({ e: p.email, m: adm ? 1 : 0, x: Date.now() + (adm ? DIAS_ADM : DIAS_ALUNO) * 864e5 }) }, conta_(p, adm));
 }
-/** O que a página recebe ao entrar. conv: convites por mês de cada aluno. pend: aceites que esperam a decisão de quem administra. */
+/** O que a página recebe ao entrar. v: versão deste código. conv: convites por mês de cada aluno. pend: aceites e pedidos que esperam a decisão de quem administra. */
 function conta_(p, adm) {
-  const pend = adm ? convites_().filter(function (c) { return c.sit === 'aceito'; }).length : 0;
-  return { email: p.email, nome: p.nome, adm: adm, conv: limite_(), pend: pend, prog: marcarVisita_(p) };
+  const pend = adm ? convites_().filter(espera_).length : 0;
+  return { v: VERSAO, email: p.email, nome: p.nome, adm: adm, conv: limite_(), pend: pend, prog: marcarVisita_(p) };
 }
 function assinar_(o) {
   const corpo = Utilities.base64EncodeWebSafe(JSON.stringify(o), Utilities.Charset.UTF_8);
@@ -819,7 +905,7 @@ function email_(x) {
 }
 /** Nome vira texto simples: tira o que a planilha entenderia como fórmula. */
 function nome_(x) { return String(x === null || x === undefined ? '' : x).replace(/[\u0000-\u001f<>]/g, ' ').replace(/^[\s=+\-@']+/, '').trim().slice(0, 80); }
-/** Nome escrito por quem convida: letras, espaço, ponto, hífen e apóstrofo. Assim ninguém manda link nem recado dentro do convite. */
+/** Nome escrito por quem convida ou pede acesso: letras, espaço, ponto, hífen e apóstrofo. Assim ninguém manda link nem recado no lugar do nome. */
 const LETRAS = 'A-Za-z\\u00c0-\\u00d6\\u00d8-\\u00f6\\u00f8-\\u024f\\u0300-\\u036f\\u0370-\\u052f\\u0590-\\u06ff\\u3040-\\u30ff\\u4e00-\\u9fff\\uac00-\\ud7af';
 function nomeSeguro_(x) {
   const n = String(x === null || x === undefined ? '' : x).slice(0, 200).normalize('NFC').replace(new RegExp('[^' + LETRAS + "\\s.'\\u2019-]", 'g'), ' ')

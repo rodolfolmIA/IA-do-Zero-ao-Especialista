@@ -86,7 +86,7 @@ O que já foi baixado ou copiado enquanto o curso estava aberto não volta.
 
 O Cloudflare cuida da porta, mas não sabe quem estudou o quê. Para ver o progresso de cada pessoa, ligue também a [entrada por e-mail](LEIA.md), que grava em uma planilha sua. A pessoa informa o e-mail duas vezes no primeiro dia: uma na porta e outra no curso.
 
-**Convites.** O convite por e-mail abre uma página do curso, e a porta do Cloudflare vem antes dela. Acrescente o e-mail da pessoa na política **Turma** antes de convidar. E desligue os convites dos alunos no painel do curso, em **Configurações**, com 0: quem eles convidassem ficaria parado na porta.
+**Convites e pedidos.** O convite por e-mail abre uma página do curso, e a porta do Cloudflare vem antes dela. Acrescente o e-mail da pessoa na política **Turma** antes de convidar. No painel do curso, em **Configurações**, desligue os convites dos alunos, com 0, e os pedidos de acesso pelo site: quem viesse por eles ficaria parado na porta.
 
 ## No dia a dia
 

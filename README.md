@@ -8,7 +8,9 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 
 **Endereço curto:** https://bit.ly/ia-do-zero-ao-especialista
 
-**Ver sem convite:** [o que você aprende](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/assuntos/), [o vídeo de apresentação](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/boas-vindas/), [o aplicativo por dentro](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/aplicativo-orcamento-da-familia/), [a conta do método 50/30/20](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/metodo-50-30-20/) e [o MiniERP em planilha](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/minierp-para-pequeno-negocio/)
+**Pedir acesso:** quem ainda não tem convite [deixa nome e e-mail no site](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/#pedir-acesso), e quem administra o curso aprova cada entrada
+
+**Ver sem entrar:** [o que você aprende](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/assuntos/), [o vídeo de apresentação](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/boas-vindas/), [o aplicativo por dentro](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/aplicativo-orcamento-da-familia/), [a conta do método 50/30/20](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/metodo-50-30-20/) e [o MiniERP em planilha](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/minierp-para-pequeno-negocio/)
 
 **Aplicativo Orçamento da Família, para celular e computador:** https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/orcamento/ (com [dados inventados para experimentar](https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/orcamento/?demo=1)). Os dados de quem usa não são monitorados: ficam no aparelho, e as regras da LGPD são respeitadas
 
@@ -37,18 +39,18 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 - **Projeto final** opcional, avaliado por régua. Se a pessoa concluir, a nota entra no certificado, seja qual for
 - **82 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
 - **Preços e limites** em uma página só, com data e fonte
-- **Convites com aprovação:** quem administra convida por nome e e-mail, cada aluno pode enviar 2 convites por mês, e a entrada só vale depois da aprovação
+- **Entrada com aprovação:** quem administra convida por nome e e-mail, cada aluno pode enviar 2 convites por mês, e quem chega sem convite pede acesso pelo site. A entrada só vale depois da aprovação
 - **Barra de progresso** em cada aula e a tela “Meu progresso”, com a opção de marcar a aula como assistida ou não assistida. Depois de mais da metade do tempo previsto na página, a aula se marca sozinha, com um aviso e o botão Desfazer
 - **Cada assunto com a sua cor**, na entrada, em “Meu progresso” e no alto da aula
-- **15 páginas abertas**, sem convite: o programa, uma por assunto, com pedido pronto, tabela ou lista para usar na hora, o vídeo de apresentação, o aplicativo, o método 50/30/20 e o MiniERP em planilha, com as contas que funcionam ali mesmo
+- **15 páginas abertas**, sem precisar entrar: o programa, uma por assunto, com pedido pronto, tabela ou lista para usar na hora, o vídeo de apresentação, o aplicativo, o método 50/30/20 e o MiniERP em planilha, com as contas que funcionam ali mesmo
 
 ## Como abrir
 
-**No navegador:** pelo link do alto desta página. O site pede o e-mail do convite: só entra quem foi aprovado por quem administra o curso.
+**No navegador:** pelo link do alto desta página. O site pede o e-mail, e só entra quem foi aprovado por quem administra o curso. Sem convite, toque em **Pedir acesso**.
 
 **No computador:** baixe o repositório em **Code, Download ZIP**, descompacte e abra o `index.html`. Não precisa instalar nada. A internet é usada para conferir o e-mail e para gerar os arquivos de Excel e Word. As letras já vêm junto.
 
-**Progresso:** etapas, aulas marcadas e notas ficam no navegador e em uma planilha de quem administra o curso. O texto dos exercícios continua só no navegador. O guia da [entrada por e-mail e dos convites](acesso/LEIA.md) explica como funciona.
+**Progresso:** etapas, aulas marcadas e notas ficam no navegador e em uma planilha de quem administra o curso. O texto dos exercícios continua só no navegador. O guia da [entrada por e-mail, dos convites e dos pedidos de acesso](acesso/LEIA.md) explica como funciona.
 
 **Curso fechado:** este repositório e o site são públicos. Para só a sua turma entrar, siga o guia da [entrada protegida com o Cloudflare](acesso/CLOUDFLARE.md).
 
@@ -107,8 +109,8 @@ O passo a passo está nas [instruções do kit](kit/LEIA.txt), em “A lista do 
 | `trilha.js` | barra de progresso, trilhas e “Meu progresso” |
 | `relogio.js` | conta o tempo de estudo de cada aula, só neste navegador, e marca a aula como assistida |
 | `acesso.js`, `config.js` | entrada por e-mail e painel do administrador |
-| `convites.js` | convites: enviar, aceitar, aprovar e acompanhar |
-| `acesso/` | o código da planilha do Google e os guias |
+| `convites.js` | convites e pedidos de acesso: enviar, aceitar, pedir, aprovar e acompanhar |
+| `acesso/` | o código da planilha do Google, a prova dele em um Google simulado e os guias |
 | `videos.js`, `v/` | falas, tempos, capas e vídeos |
 | `previa.png` | imagem que aparece quando alguém recebe o link |
 | `assuntos/`, `boas-vindas/`, `aplicativo-orcamento-da-familia/`, `metodo-50-30-20/`, `minierp-para-pequeno-negocio/`, `404.html`, `sitemap.xml` | as páginas abertas, que a busca encontra. Quem monta é `kit/apresenta.js`: não edite à mão |
@@ -123,7 +125,7 @@ O passo a passo está nas [instruções do kit](kit/LEIA.txt), em “A lista do 
 - As pessoas, as empresas e os números dos casos são inventados. As histórias da aula “O que já fizeram com o Claude” são reais, e cada uma aponta para a fonte. A narração usa voz sintética.
 - Preços, planos e regras mudam. O conteúdo foi conferido em 26/12/2026.
 - O certificado é de curso livre. O curso não promete emprego, renda nem certificação oficial, e não substitui orientação contábil, fiscal, jurídica ou de segurança da informação.
-- O código do Google que aparece na aula foi testado só em simulação, e a fórmula do Power Apps não foi executada. A receita do GitHub Actions teve só a sintaxe conferida. Teste com dados fictícios antes de usar. O conector de consulta das aulas de Cloudflare foi testado em um simulador, no computador, e não em uma conta de verdade. O código da entrada por e-mail já roda no site, e o dos convites foi testado em simulação.
+- O código do Google que aparece na aula foi testado só em simulação, e a fórmula do Power Apps não foi executada. A receita do GitHub Actions teve só a sintaxe conferida. Teste com dados fictícios antes de usar. O conector de consulta das aulas de Cloudflare foi testado em um simulador, no computador, e não em uma conta de verdade. O código da entrada por e-mail já roda no site, e o dos convites e dos pedidos de acesso foi testado em simulação.
 - O aplicativo Orçamento da Família foi testado com celulares e computadores simulados, notas, extratos e contracheques inventados e um Google de mentira. A leitura de foto e de PDF erra às vezes: por isso, ele mostra tudo antes de gravar. Ele ajuda a fazer conta, e não substitui o banco, o Procon nem um advogado.
 
 ## Direitos e créditos
