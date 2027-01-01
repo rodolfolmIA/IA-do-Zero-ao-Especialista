@@ -17,11 +17,11 @@ TELAS.falar=()=>{queueMicrotask(()=>{history.replaceState(null,'','#lancar');mos
 async function abre(){const oferta=PONTE.doEndereco();
   try{await G.abre();for(const x of await G.todos())E.itens.set(x.id,x);E.fila=(await G.arquivos.le('fila'))?.itens||[];await HOLERITE.abre();E.v++}catch(e){avisa('Não consegui abrir os dados deste aparelho: '+e.message)}
   await PONTE.abre();
-  if(new URLSearchParams(location.search).has('demo'))MAIS.entraExemplo(location.hash.slice(1));else{mostra();await parcelasDoMes().then(()=>mostra()).catch(()=>{});G.firma()}
+  if(new URLSearchParams(location.search).has('demo'))MAIS.entraExemplo(location.hash.slice(1));else{mostra();await DIVISAO.virou().catch(()=>{});await parcelasDoMes().then(()=>mostra()).catch(()=>{});G.firma()}
   selo();if(oferta)PONTE.oferece(oferta);else PONTE.sincroniza();
   if(G.semBanco()&&!E.exemplo)avisa('Este navegador não deixa guardar dados. O que você anotar some ao fechar. Saia da janela anônima.')}
 // o dia virou com o aplicativo aberto: refaz a tela
-let dia=H();document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(H()!==dia){dia=H();E.mes=dia.slice(0,7);if(!E.exemplo)parcelasDoMes().catch(()=>{});mostra()}selo()});
+let dia=H();document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(H()!==dia){dia=H();E.mes=dia.slice(0,7);if(!E.exemplo){parcelasDoMes().catch(()=>{});DIVISAO.virou().catch(()=>{})}mostra()}selo()});
 
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(r=>{const oferece=w=>{if(navigator.serviceWorker.controller)avisa('Há uma versão nova do aplicativo.',{r:'Atualizar',f:()=>{w.postMessage('assume')}})},nova=w=>w?.addEventListener('statechange',()=>{if(w.state==='installed')oferece(w)});if(r.waiting)oferece(r.waiting);nova(r.installing);r.addEventListener('updatefound',()=>nova(r.installing));let troca=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(troca||!raiz.TINHA_SW)return;troca=true;location.reload()});raiz.TINHA_SW=!!navigator.serviceWorker.controller;caches.keys().then(k=>{const v=k.find(x=>x.startsWith('orcamento-casca-'));if(v)raiz.VERSAO=v.slice(16)}).catch(()=>{})}).catch(()=>{/* sem funcionamento sem internet, o resto funciona */});
 raiz.PRONTO=abre();

@@ -6,7 +6,7 @@ const b=require('./base.js'),fs=require('fs'),path=require('path'),vm=require('v
 for(const f of['regras','regras-mais','vitrine','equipe','rede','lar'])require(`../${f}.js`);
 const NOMES=['CURSO','DOCS','PLANILHAS','TRILHA','PAGINAS','MARCA','FATOS','document'],antes=Object.fromEntries(NOMES.map(k=>[k,globalThis[k]]));
 Object.assign(globalThis,{MARCA:b.MARCA,FATOS:b.FATOS,document:{addEventListener(){}}});
-for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','autonomos','familia','casa','logistica','linkedin','instagram','jarvis','bonus','trilha','paginas'])new Function('window',b.le(f+'.js'))(globalThis);
+for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','autonomos','familia','casa','logistica','minierp','linkedin','instagram','jarvis','investir','bonus','trilha','paginas'])new Function('window',b.le(f+'.js'))(globalThis);
 const C=b.MARCA.aplica(globalThis.CURSO),{TRILHA,PAGINAS}=globalThis;C.assuntos.forEach(s=>s.aulas.forEach(i=>{const a=C.aulas.find(x=>x.id===i);if(a)a.assunto=s.id}));
 let n=0;const ruim=[],ok=(c,m)=>{n++;if(!c)ruim.push(m)};
 const N=C.aulas.length,Q=C.desafio.length,E=s=>String(s),um=()=>[1,1,null,[]];
@@ -56,11 +56,11 @@ ok(t0.leCt({})===null&&t0.leCt(null)===null&&t0.leCt({'ct-1':[0,1,null,[]],conve
  ok(x.G.situacao()==='Emitido em 03/11/2026'&&com(N,K).G.situacao()==='2 de 2 partes'&&com(0).G.situacao()==='0 de 2 partes','o cartão do início conta só as partes obrigatórias')}
 {const g=com(N,K).G._t,d=g.deHoje(),v1=g.dizer('Ana',d,''),v2=g.dizer('Ana',d,'2027-02-01');ok(!/2ª/.test(v1)&&/^2ª.via do certificado de Ana/.test(v2)&&/2ª.via emitida em 1 de fevereiro de 2027\.$/.test(v2)&&v2.includes(b.MARCA.curso),'a 2ª via diz que é 2ª via e em que dia saiu')}
 
-/* ---------- a conta guarda 80 marcas: aulas e certificados dividem esse espaço ---------- */
-ok(N<=72,`o curso tem ${N} aulas, e a conta guarda 80 marcas. Aumente os três slice(0, 80) de pacote_, em acesso/Codigo.gs, antes de passar disso`);
+/* ---------- a conta guarda 200 marcas: aulas e certificados dividem esse espaço (código da planilha versão 4) ---------- */
+ok(N<=190,`o curso tem ${N} aulas, e a conta guarda 200 marcas. Aumente MAX_AULAS, em acesso/Codigo.gs, antes de passar disso`);
 /* ---------- na planilha de verdade: só no repositório, onde o serviço mora ---------- */
 const cod=path.join(b.raiz,'acesso','Codigo.gs');
-if(fs.existsSync(cod)){const s=vm.createContext({});vm.runInContext(b.le('acesso/Codigo.gs'),s);const lim=x=>JSON.parse(JSON.stringify(x)),guarda=x=>lim(s.pacote_(lim(x)));
+if(fs.existsSync(cod)){const s=vm.createContext({});vm.runInContext(b.le('acesso/Codigo.gs')+';this.MAX=typeof MAX_AULAS==="number"?MAX_AULAS:80',s);ok(s.MAX>=N+8,`a planilha guarda ${s.MAX} marcas, e o curso tem ${N} aulas: cole o código novo antes de publicar`);const lim=x=>JSON.parse(JSON.stringify(x)),guarda=x=>lim(s.pacote_(lim(x)));
  const v={};C.aulas.forEach(a=>{v[a.id]=um()});
  for(const c of casos.filter((_,i)=>i%5===0)){const m=t0.nomeCt(c),p=guarda({n:{},s:{},v:{...v,[m]:[0,c.k,null,[]]},e:[],d:K,dn:Q,u:C.aulas[0].id,tt:300});
   ok(JSON.stringify(t0.leCt(p.v))===JSON.stringify(c),`a planilha não guardou o certificado ${m}`);ok(Object.values(p.v).filter(x=>x[0]===1).length===N,'o certificado virou aula concluída na planilha')}

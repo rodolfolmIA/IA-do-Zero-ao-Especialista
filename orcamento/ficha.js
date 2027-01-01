@@ -16,8 +16,8 @@ visto:'26/12/2026', // dia em que os passos de instalar e as frases da lei foram
 /* ---------- o que ele faz ---------- */
 // [desenho, chamada, recurso que explica]
 destaques:[
-['voz','Fale o gasto','anotar'],['foto','Fotografe a nota','anotar'],['pdf','Traga o PDF do banco','anotar'],
-['banco','Confira com o banco','conferir'],['inicio','Veja quanto dá por dia','gastar'],['agenda','Receba avisos na agenda','contas'],
+['voz','Fale ou fotografe o gasto','anotar'],['pdf','Traga o PDF do banco','anotar'],
+['banco','Confira com o banco','conferir'],['inicio','Veja quanto dá por dia','gastar'],['regua','Divida o mês em três','regua'],['agenda','Receba avisos na agenda','contas'],
 ['recibo','Leia o contracheque','contracheque'],['dividas','Saia das dívidas com plano','dividas'],['gente','Junte os aparelhos da casa','familia'],
 ['balao','Peça ajuda ao Claude','claude'],['cadeado','Guarde cópia com senha','dados'],['semrede','Use sem internet','dados']],
 // telas: os endereços do aplicativo que o recurso cobre. ver: [o que o link diz, tela que ele abre no exemplo]
@@ -51,6 +51,14 @@ recursos:[
 'A compra em 10 vezes é anotada uma vez. As parcelas entram sozinhas nos outros meses.',
 'Pergunte falando: “quanto ainda posso gastar no mercado?”.',
 'Compare com o mês passado e procure qualquer lançamento.']},
+{id:'regua',ic:'regua',t:'Dividir o mês em três partes',telas:['regua'],ver:['Ver como o mês se divide','regua'],l:[
+'Necessidades, desejos e futuro, com o valor de cada parte e o que ainda está sem dono.',
+'A régua 50/30/20 já vem pronta. Não coube? Troque por 60/20/20, por 70/20/10 ou pelos três números de vocês.',
+'Tem dúvida em um gasto? Um toque leva o envelope, ou só aquela conta, para outra parte.',
+'Um passo por mês, o de maior efeito, sem bronca.',
+'O dinheiro sem dono ganha destino ali mesmo: dívida, Guardar ou um envelope.',
+'Renda que muda todo mês? A conta pode partir do menor dos últimos seis.',
+'A última dívida acabou? Ele pergunta se a parcela passa para Guardar.']},
 {id:'contas',ic:'contas',t:'Não esquecer nenhuma conta',telas:['contas','conta','agenda'],ver:['Ver a tela Contas','contas'],l:[
 'Contas fixas, faturas e contas de uma vez só, com a data de cada uma.',
 'Avisos no calendário do aparelho ou no Google Agenda, que tocam com o aplicativo fechado.',
@@ -142,7 +150,7 @@ FICHA.qr={n:37,d:'M0 0h7v1H0zM8 0h1v1H8zM10 0h2v1H10zM14 0h3v1H14zM19 0h2v1H19zM
 FICHA.desenhos={
   inicio:'M3 11 12 4l9 7v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 11l9 6 9-6',contas:'M4 4h16v16H4zM9 4v16M12.500 9h4.500M12.500 13h4.500',dividas:'M4 6h5v4h5v4h5v4',
   foto:'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',pdf:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',voz:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21',
-  certo:'M5 12.500l4.500 4.500L19 7',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v3l2 1',gente:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M17 14.500c2.500.500 4 2.500 4 5.500',
+  regua:'M3 15.500L15.500 3 21 8.500 8.500 21zM6.500 12l2 2M9.500 9l3 3M12.500 6l2 2',certo:'M5 12.500l4.500 4.500L19 7',agenda:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v3l2 1',gente:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M17 14.500c2.500.500 4 2.500 4 5.500',
   cadeado:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',balao:'M4 5h16v11H11l-5 4v-4H4z',banco:'M4 9l8-5 8 5zM6 12v5M10 12v5M14 12v5M18 12v5M4 20h16',recibo:'M5 3h14v18l-2.3-1.5-2.4 1.5-2.3-1.5L9.7 21l-2.4-1.5L5 21zM9 8h6M9 12h6M9 16h3',juros:'M6 18L18 6M8 9a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM16 18a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z',
   celular:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',computador:'M5 5h14v10H5zM2 19h20',semrede:'M3 9a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M12 18h.01M4 4l16 16'};
 // em que aparelho a página está aberta: escolhe que passos mostrar primeiro

@@ -12,7 +12,7 @@ O curso usa trabalho de outras pessoas. Obrigado a elas.
 | [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk) | Letra dos títulos | © 2021 The Familjen Grotesk Project Authors | SIL Open Font License 1.1 |
 | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | Letra dos códigos, nos vídeos | © 2020 The JetBrains Mono Project Authors | SIL Open Font License 1.1 |
 
-**Nenhum dos componentes acima está copiado neste repositório.** As fontes vêm do Google Fonts, e as bibliotecas vêm de um endereço público (jsDelivr ou unpkg) quando a pessoa baixa um arquivo. As vozes foram usadas para gerar os vídeos. O texto completo de cada licença está no endereço do componente.
+**Dos componentes acima, só as letras dos textos e dos títulos estão copiadas neste repositório,** em `assuntos/letras/`, com as [licenças](assuntos/letras/OFL.txt). As bibliotecas vêm de um endereço público (jsDelivr ou unpkg) quando a pessoa baixa um arquivo. As vozes foram usadas para gerar os vídeos. O texto completo de cada licença está no endereço do componente.
 
 ## No aplicativo Orçamento da Família
 

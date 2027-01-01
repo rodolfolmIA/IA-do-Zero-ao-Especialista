@@ -14,6 +14,7 @@ Mudou alguma coisa? O caminho é este
      o aplicativo Orçamento da Família                 ../orcamento/. Veja "O aplicativo da família"
      regra do certificado                              ../paginas.js, em CORTE. Veja "O certificado"
      números de uma planilha                           planilhas.py
+     texto de uma página aberta, que a busca encontra  apresenta-textos.js. Veja "As páginas abertas"
   2. Dentro de kit/, rode:  node conferir.js
      Ele lista cada vídeo, capa, planilha, imagem e texto que ficou para trás e dá o comando para refazer.
   3. Refaça o que ele listou e rode de novo, até aparecer "Tudo em dia".
@@ -28,6 +29,24 @@ O selo dos vídeos
   vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
   A imagem de prévia do link, previa.png, e as quatro telas do aplicativo da família também têm selo.
   Documentos do Word e o certificado são montados na hora, com o texto atual. Não têm como ficar para trás.
+
+As páginas abertas: o que a busca encontra
+  As aulas abrem só para quem tem convite. Para a busca e para quem ainda não entrou, o site tem treze páginas abertas:
+  ../assuntos/ (o programa), uma por assunto, ../boas-vindas/ (o vídeo), ../aplicativo-orcamento-da-familia/ e
+  ../metodo-50-30-20/, com uma conta que funciona ali mesmo. Ela usa os limites de ../orcamento/regua.js.
+  A página do MiniERP mora em ../minierp-para-pequeno-negocio/ (MINI, em apresenta-textos.js). Os números dela são os da aula.
+  Ninguém edita essas páginas à mão. Os textos moram em apresenta-textos.js; aulas, minutos, cores e desenhos vêm do curso.
+    node apresenta.js            monta as páginas, o mapa do site (../sitemap.xml), ../404.html e a legenda do vídeo
+    node apresenta.js imagens    desenha a prévia do link das que mudaram. Precisa de Node com Playwright
+    node apresenta.js cabeca     mostra o que entra a mais no index.html do site: título, descrição, letras e a entrada já desenhada
+  Mudou aula, tempo, assunto ou texto? O conferidor pede para montar de novo.
+  Assunto novo precisa de uma ficha em ASSUNTOS: título de até 60 letras, descrição de até 155, a resposta direta, de um
+  a três blocos que a pessoa usa na hora, perguntas, fontes e apoio (o trecho da aula que sustenta o que a página diz).
+  A data de cada página só muda quando o conteúdo dela muda: é o que a busca espera do mapa. Ela fica em apresenta.json.
+  O que nunca entra: pergunta de quiz, gabarito, trecho inteiro de aula, e-mail, nota ou elogio inventado.
+  Código do Search Console: ENTRADA.verifica, em apresenta-textos.js.
+  O artefato não usa estas páginas. No site, as letras moram em ../assuntos/letras/, com a licença: abrir o curso não pede
+  nada ao Google Fonts.
 
 A lista do mês: skills, conjuntos, agentes, times e projetos do GitHub
   Skills e agentes ficam em ../vitrine.js, com a data da revisão da lista inteira. Projetos do GitHub ficam em
@@ -115,6 +134,8 @@ O estilo dos vídeos
     roteiros.js                 papel:1 no vídeo; em cada cena, f são as falas e d são os textos que aparecem na tela
     papel/cenas/<vídeo>.js      o desenho. Uma função por cena, que recebe a hora (t) e as marcas da fala (s)
     papel/objetos.js            a caixa de recortes: gente, celular, planilha, casa, moto. Uma linha "O.nome=" para cada um
+                                Recorte novo entra no fim. Uma linha "const" só depois do primeiro "O.nome=" novo: antes dele, ela
+                                conta como parte do recorte de cima, e os vídeos que usam aquele recorte pedem nova gravação
     papel/motor.js              as regras do papel: corte, sombra, câmera, letra, rabisco, legenda e virada de página
     palco-papel.html            a mesa onde tudo aparece
     sons.py                     papel, lápis e clique, bem baixos
@@ -156,13 +177,16 @@ O aplicativo da família
     contas.js, leitor.js, agenda.js   dinheiro, leitura e datas, sem tela. É o que os testes conferem
     concilia.js                       compara o extrato com o que está anotado. Também sem tela, e traz o extrato de treino
     contracheque.js                   lê o contracheque, prova a conta e diz o que mudou. Sem tela, e traz o papel de treino
-    app.js, entrada.js, extrato.js, holerite.js, dividas.js, mais.js, olho.js, guarda.js, ponte.js, inicio.js, app.css   as telas
+    regua.js                          divide o mês em necessidades, desejos e futuro e escolhe um passo. Sem tela: a aula "A régua
+                                      50/30/20", a ferramenta "A minha régua" e a página aberta do método usam a mesma conta
+    app.js, entrada.js, extrato.js, holerite.js, dividas.js, divisao.js, mais.js, olho.js, guarda.js, ponte.js, inicio.js, app.css
+                                      as telas. divisao.js desenha a régua do mês
     sw.js                             faz abrir sem internet. A lista ARQ diz o que ele guarda: arquivo novo entra nela
     ponte/                            o código opcional que mora na planilha da família, e o guia de seis passos
     vendor/                           bibliotecas de outras pessoas, com as licenças em LICENCAS.txt. Não se edita
-    telas/                            as quatro imagens, do celular e do computador. Geradas, não se editam
+    telas/                            as cinco imagens, do celular e do computador. Geradas, não se editam
   As aulas "Orçamento da família" e "Sair das dívidas" e a ferramenta "Plano para sair das dívidas" usam o mesmo
-  contas.js. Mudou uma conta? Rode node orcamento.teste.js e node casa.teste.js: eles comparam aulas, planilhas e motor.
+  contas.js. Mudou uma conta? Rode node orcamento.teste.js, node casa.teste.js, node regua.teste.js e node regua-aula.teste.js: eles comparam aulas, planilhas e motor.
   Mudou a comparação com o banco? Rode node concilia.teste.js. O caso de treino aparece na tabela da aula e no vídeo.
   Mudou a leitura do contracheque? Rode node contracheque.teste.js. Os quatro papéis inventados, em PDF, moram em
   orcamento/treino e saem de node treino.js. Os contracheques ficam na gaveta "arquivos", só do aparelho: a ligação com
@@ -210,6 +234,10 @@ Arquivos do kit
   planilhas.py    dados e fórmulas das planilhas
   previa.js       imagem de prévia do link
   telas.js        fotos do aplicativo da família
+  apresenta.js    páginas abertas, mapa do site, prévias do link e a entrada já desenhada do site
+  apresenta-textos.js
+                  os textos dessas páginas
+  apresenta.json  a marca e a data de cada uma. Gerado, não se edita
   treino.js       faz os contracheques inventados, em PDF, para treinar a leitura
   ficha.teste.js  confere o que o curso diz do aplicativo, o aviso de dados, a LGPD e o QR Code
   conferir.js     conferidor
@@ -218,9 +246,13 @@ Arquivos do kit
   regras.teste.js, regras-mais.teste.js, vitrine.teste.js, rede.teste.js
                   testes das ferramentas, da lista e do laboratório do prédio
   marca.teste.js  prova que o selo das telas ignora o ruído do navegador e pega qualquer mudança de verdade
-  orcamento.teste.js, concilia.teste.js, contracheque.teste.js, casa.teste.js, ponte.teste.js
+  orcamento.teste.js, concilia.teste.js, contracheque.teste.js, regua.teste.js, regua-aula.teste.js, passo.teste.js, minierp.teste.js, casa.teste.js,
+  ponte.teste.js  testes do dinheiro da família, da comparação com o banco, da régua do mês, do primeiro passo para investir, das 11 aulas de
+                  "Claude em casa" e da ponte com o Google.
+  apresenta.teste.js     prova as páginas abertas: títulos, links, números, dados para a busca e o que não pode sair
+  relogio.teste.js       prova o relógio da aula (relogio.js, na pasta do curso; a tela dele fica no fim de trilha.js)
+  faixas.teste.js        prova as cores dos assuntos (campo cor, em bonus.js): todas diferentes e com texto legível, na parede e na página
   google.teste.js        prova a conta Google (orcamento/google.js) com um Google de mentira, na memória (google-de-mentira.js)
-                  testes do dinheiro da família, da comparação com o banco, dos números das 7 aulas de "Claude em casa" e da ponte com o Google.
   certificado.teste.js
                   regra do certificado, registro da emissão e 2ª via
                   O conferidor roda todos estes
@@ -245,12 +277,14 @@ Onde fica cada aula
   cloudflare.js  as 3 aulas de Cloudflare, os casos do prédio, os 36 pedidos e os 5 documentos delas
   seguranca.js   as 5 aulas de Segurança, os laboratórios e os 6 documentos delas
   escritorio.js  as 5 aulas de Office, administrativo e Duet no escritório, os 78 pedidos e os 5 documentos delas
-  familia.js     as 3 aulas do orçamento da família e os 7 documentos delas
+  familia.js     as 4 aulas do dinheiro da família, com a régua 50/30/20, e os 8 documentos delas
+  investir.js    as 3 aulas de Investir com pouco, os 6 laboratórios e os 4 documentos delas. É educação: não indica produto nem banco
   casa.js        as 4 aulas de curiosidades, as 12 histórias, os 48 pedidos da casa e os 6 documentos delas
   jarvis.js      as 3 aulas do assistente por voz, no fim de Assistentes autônomos
   instagram.js   as 2 aulas de Instagram: uma ideia em cinco formatos e os comentários
   linkedin.js    as 2 aulas de LinkedIn: a sua voz, os fatos e a hora de publicar
   logistica.js   as 3 aulas do projeto de Logística, os 3 laboratórios e os 3 documentos delas
+  minierp.js     as 4 aulas do projeto de MiniERP, com os laboratórios e os 4 arquivos delas
   autonomos.js   as 4 aulas de Assistentes autônomos, os 4 laboratórios e os 3 documentos delas
   dicas.js       a aula "Uma parte por vez", os 2 documentos de dicas e a tabela de bolso de modelo e esforço
   bonus.js       as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
@@ -259,12 +293,14 @@ Onde fica cada aula
   labs.js        os laboratórios de Segurança e o prédio da aula "Cloudflare do zero"
   labs-casa.js   os 5 laboratórios de "Claude em casa"
 
-Onde ficam as 23 ferramentas da Bancada
+Onde ficam as 26 ferramentas da Bancada
   regras.js       modelo e esforço: as 38 tarefas, o mapa, as perguntas e o que fazer quando não fica bom
   regras-mais.js  outras 11: perguntas, contas e textos de cada uma
   equipe.js       "Monte o seu kit", "Fábrica de agente" e os seis agentes da equipe da casa
   rede.js         "Raio X do repositório" e "Que peças da Cloudflare usar?"
-  lar.js          "Plano para sair das dívidas" e "Dá para resolver em casa?"
+  lar.js          "Plano para sair das dívidas", "A minha régua" e "Dá para resolver em casa?"
+  erp.js          "Preciso de um MiniERP?": cinco caminhos, do caderno ao sistema de mercado. Não cita marca
+  passo.js        "O meu primeiro passo": o degrau, a reserva e as seis perguntas. Não indica produto, banco nem aplicação
   monte.js        "Monte o seu Jarvis"
   redes.js        "Essa publicação está boa?" e "Uma ideia, cinco formatos"
   frete.js        "Qual transportadora escolher?"

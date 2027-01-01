@@ -2,11 +2,11 @@
    boleto para conta, nota para lançamento, carnê para dívida. Um amarelo só, para o dinheiro que ainda está livre. */
 @font-face{font-family:Atkinson;src:url(letra.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:light;--esmalte:#d3e8df;--friso:#a9cbbf;--papel:#fff;--papel2:#eef6f2;--tinta:#10302a;--tinta2:#3a574f;--linha:#6b867d;--gema:#ffc825;--gema2:#e0a800;--tomate:#b4321a;--folha:#14633f;
-  --c-contas:#2563a8;--c-dividas:#c23a1e;--c-gasto:#d99a00;--c-guardar:#0f8a6d;--claro:#fff;--sombra:0 1px 0 #0002,0 6px 14px -8px #10302a55}
+  --c-contas:#2563a8;--c-dividas:#c23a1e;--c-gasto:#d99a00;--c-guardar:#0f8a6d;--claro:#fff;--sombra:0 1px 0 #0002,0 6px 14px -8px #10302a55;--pau:#f3e6c4}
 :root[data-tema=escuro]{color-scheme:dark;--esmalte:#0e211c;--friso:#29443c;--papel:#193029;--papel2:#213b33;--tinta:#e9f3ee;--tinta2:#a7bfb6;--linha:#7d988e;--gema:#f2b91a;--gema2:#c99508;--tomate:#ff8f70;--folha:#7fd3a4;
-  --c-contas:#4a8ad0;--c-dividas:#cf4b2c;--c-gasto:#bd9114;--c-guardar:#1f9a80;--claro:#0e211c;--sombra:none}
+  --c-contas:#4a8ad0;--c-dividas:#cf4b2c;--c-gasto:#bd9114;--c-guardar:#1f9a80;--claro:#0e211c;--sombra:none;--pau:#3c3a26}
 @media (prefers-color-scheme:dark){:root:not([data-tema]){color-scheme:dark;--esmalte:#0e211c;--friso:#29443c;--papel:#193029;--papel2:#213b33;--tinta:#e9f3ee;--tinta2:#a7bfb6;--linha:#7d988e;--gema:#f2b91a;--gema2:#c99508;--tomate:#ff8f70;--folha:#7fd3a4;
-  --c-contas:#4a8ad0;--c-dividas:#cf4b2c;--c-gasto:#bd9114;--c-guardar:#1f9a80;--claro:#0e211c;--sombra:none}}
+  --c-contas:#4a8ad0;--c-dividas:#cf4b2c;--c-gasto:#bd9114;--c-guardar:#1f9a80;--claro:#0e211c;--sombra:none;--pau:#3c3a26}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--esmalte);color:var(--tinta);font:17px/1.45 Atkinson,system-ui,sans-serif;font-feature-settings:"tnum";overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
@@ -162,3 +162,23 @@ dialog[open]{animation:sobe .22s ease-out}@keyframes sobe{from{transform:transla
 .mudou li{padding:8px 0;border-top:1px solid var(--friso)}.mudou li:first-child{border:0}.chegada .papel+.papel,.chegada .recibo,.chegada .mudou{margin-top:0}.chegada .recibo{margin-bottom:8px}.emp legend{font-weight:700;float:left;width:100%;margin-bottom:10px}.emp legend+*{clear:both}.emp>*+*{margin-top:10px}.guardado>.emp,.guardado>.prova,.guardado>section,.guardado>.seloDados{margin-top:14px}
 .nums{list-style:decimal;padding-left:1.3em;margin-top:6px}.nums li{margin-top:5px}.linhasHo button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:52px;padding:8px 2px;border:0;border-top:1px solid var(--friso);border-radius:0;background:none;text-align:left;font-weight:650}.linhasHo small{display:block;color:var(--tinta2);font-weight:400}.linhasHo b{white-space:nowrap}.linhasHo .duvida button{background:var(--papel);border-left:7px solid var(--tomate);padding-left:10px}
 .chegada .emp .prova,.emp .prova{margin-top:12px}.papel+.seloDados{margin-top:16px}.menu.valores b,.guardado .menu b{white-space:nowrap}.doAno{border-top:1px solid var(--friso)}
+/* a divisão do mês: a fita, em três estampas da mesma tinta, em cima de uma régua de madeira. Estampa, e não cor: quem não distingue cores lê igual,
+   e o amarelo continua sendo só do dinheiro livre. Necessidades encostam no zero e futuro encosta no fim */
+.p-nec{background:var(--tinta)}.p-des{background:repeating-linear-gradient(135deg,var(--tinta) 0 2.5px,var(--papel) 2.5px 6.5px);box-shadow:inset 0 0 0 1.5px var(--tinta)}.p-fut{background:radial-gradient(circle,var(--tinta) 1.4px,#0000 1.9px) 1px 1px/6px 6px,var(--papel);box-shadow:inset 0 0 0 1.5px var(--tinta)}.p-escolher{background:var(--papel2);box-shadow:inset 0 0 0 1.5px var(--tinta)}.p-sem{border:1.5px dashed var(--linha)}
+.regua{margin:4px 0 12px}.rg-fita{display:flex;gap:2px}.rg-fita i{display:block;height:34px;min-width:4px;border-radius:3px}
+.rg-pau{position:relative;height:38px;margin-top:4px;border:1.5px solid var(--tinta);border-radius:3px;background:linear-gradient(90deg,var(--tinta) 1.5px,#0000 1.5px) -.75px 0/10% 11px repeat-x,linear-gradient(90deg,var(--tinta2) 1px,#0000 1px) -.5px 0/2% 6px repeat-x,var(--pau)}
+.rg-pau i{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--tomate)}.rg-pau b{position:absolute;bottom:2px;transform:translateX(-50%);font-size:16px;line-height:1.2;font-weight:780}
+.rg-pau.anda i,.rg-pau.anda b{animation:anda .6s cubic-bezier(.3,.7,.3,1) backwards}@keyframes anda{from{left:var(--de)}}
+.linhas dt i[class^=p-],.leg i[class^=p-],.parte h2 i{display:inline-block;width:22px;height:15px;border-radius:3px;flex:none}.linhas dt small{font-weight:400;white-space:nowrap}
+.passo{margin-top:12px}.papel>.passo{border-top:1.5px solid var(--friso);padding-top:14px}.passo .botoes{margin-top:12px}.passo h2+p{margin-top:6px}.casa p{margin-top:6px}.casa .cab a{min-height:44px;align-content:center}
+.partes{display:grid;gap:14px;margin-top:22px;align-items:start}.partes>.papel{margin-top:0}.parte>.cab{flex-wrap:wrap;gap:2px 12px}.parte>.cab>b{font-size:19px;white-space:nowrap;margin-left:auto}.parte h2{display:flex;align-items:center;gap:10px}.parte ul{margin-top:10px}
+.rg-alvo{position:relative;height:14px;margin:12px 0 12px;background:var(--papel2);border-radius:3px}.rg-alvo i{display:block;height:100%;border-radius:3px;min-width:3px}.rg-alvo span{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--tomate);box-shadow:0 0 0 2px var(--papel)}
+.linhaP{display:grid;grid-template-columns:38px minmax(0,1fr) auto 18px;gap:10px;align-items:center;width:100%;min-height:58px;padding:8px 0;border:0;border-top:1px solid var(--friso);border-radius:0;background:none;text-align:left;font-weight:650}li:first-child>.linhaP{border-top:0}.linhaP .ico{width:38px;height:38px;border-radius:9px;background:var(--papel2);display:grid;place-items:center}.linhaP small{display:block;font-weight:400;color:var(--tinta2)}.linhaP b{white-space:nowrap}.linhaP>svg{color:var(--tinta2)}
+.escolhas .bilhete[aria-current]{border:2.5px solid var(--tinta);background:var(--papel2)}.escolhas .bilhete .v{display:inline-flex;align-items:center;gap:5px;color:var(--folha)}
+.painel{position:sticky;top:0;z-index:3;background:var(--esmalte);padding:8px 0 4px;margin-bottom:4px}.painel .papel{padding:12px 16px}.painel .regua{margin:10px 0 0}.painel .rg-fita i{height:20px}.painel .rg-pau{height:30px}.painel .leg{margin:8px 0 0;gap:2px 14px}
+.reguas .rg-pau{grid-column:2;margin:8px 0 6px}.reguas p{font-weight:400}.reguas b.bom{display:block}.tresN{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nossa p{margin-top:12px}
+/* no computador: necessidades de um lado, desejos e futuro do outro. No Início, a divisão do mês fica embaixo da conta do mês */
+@media (min-width:860px){.partes{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:14px 40px}.partes .p3-escolher{grid-column:1/-1}.partes .p3-nec{grid-row:span 2}.reguas{grid-template-columns:1fr 1fr}.tresB{grid-template-rows:auto 1fr}.tresB>:nth-child(2){grid-column:2;grid-row:1/span 2}.tresB>:nth-child(3){grid-column:1;grid-row:2}.tresB>div:nth-child(3)>section:first-child{margin-top:30px}}
+@media (max-width:430px){.tresN label{font-size:14.5px;overflow-wrap:normal}}
+@media (max-width:384px){.tresN{grid-template-columns:1fr}.linhaP{grid-template-columns:34px minmax(0,1fr) auto 16px;gap:8px}.linhaP .ico{width:34px;height:34px}}
+@media (forced-colors:active){.rg-fita i,.rg-alvo i,.rg-alvo span,.rg-pau,.rg-pau i,.linhas dt i,.leg i,.parte h2 i{forced-color-adjust:none}}

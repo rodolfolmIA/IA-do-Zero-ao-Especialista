@@ -111,3 +111,27 @@ const L=M.FERRAS,poe=(f,depois)=>{if(!L.some(x=>x.id===f.id))L.splice(L.findInde
 poe(FD,'organizacao');poe(FR,'dividas');
 raiz.LAR={dividas,resolver,LUGAR,SINAIS};if(no)module.exports=raiz.LAR;
 })(typeof window==='object'?window:globalThis);
+
+// A MINHA RÉGUA, da aula "A régua 50/30/20". A conta é a de orcamento/regua.js, a mesma do aplicativo da família.
+(raiz=>{
+const no=typeof module==='object',M=no?require('./regras-mais.js'):raiz.REGRASMAIS,G=no?require('./orcamento/regua.js'):raiz.REGUA,L=M.FERRAS;
+const rs=c=>'R$ '+(Math.abs(c)/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.'),pc=(v,r)=>(Math.round(v/r*1000)/10).toFixed(1).replace('.',',')+'%',ct=v=>Math.round((+v||0)*100);
+const faz=v=>{if(!(v.r>0))return{falta:['r','Escreva quanto chega por mês.']};
+  const n=ct(v.n),d=ct(v.d),f=ct(v.f),q=G.divide({renda:ct(v.r),contas:[{valor:n,parte:'nec'},{valor:d,parte:'des'}],guardar:f}),c=q.comecaPor,reg=q.regua,alvo=reg?q.alvoRegua:q.alvo,rot='Para a sua casa',com=reg?reg.join('/'):'50/30/20';
+  if(!n&&!d&&!f)return{falta:['n','Escreva quanto vai para as necessidades.']};
+  let cor,tit,sub,mu;
+  if(c==='passou'||q.passou){cor='vm';tit=`O mês passou ${rs(q.passou)} do que entrou`;sub='Antes da régua, a conta precisa fechar.';mu=['Separe as contas com data: elas vêm primeiro.','Escolha uma conta grande e peça um valor menor.','Se há dívida, veja a fila na aula “Sair das dívidas”.']}
+  else if(c==='anotar'){cor='am';tit='Primeiro, um mês anotado';sub=`${rs(q.sem)}, ou ${pc(q.sem,q.renda)} da renda, ainda não têm dono.`;mu=['Anote tudo por um mês, com foto ou voz. Não corte nada.','Depois, volte aqui com os valores de verdade.']}
+  else if(c==='contas'){cor='am';tit='Nenhuma régua ainda';sub='As necessidades levam mais de 75% da renda. A conversa é sobre as contas grandes.';mu=['Liste as três maiores contas da casa.','Peça um valor menor em uma delas: aluguel, plano ou financiamento.','Volte à régua quando as necessidades ficarem abaixo de 75%.']}
+  else{const acima=q.nec-alvo.nec,falta=alvo.fut-q.fut;cor='ok';tit=`Comece pela régua ${com}`;sub=acima>0?`Para caber nela, falta ajustar ${rs(acima)} nas necessidades.`:'As necessidades cabem nela.';
+    mu=falta>0&&q.sem>0?[`Mande ${rs(Math.min(falta,q.sem))} do que está sem dono para o futuro. Assim, ele chega a ${rs(q.fut+Math.min(falta,q.sem))}, sem cortar nada.`]:q.sem>0?[`Dê um nome aos ${rs(q.sem)} que estão sem dono.`]:acima>0?['Olhe a maior conta da casa e peça um valor menor.']:q.des>alvo.des?[`Os desejos passam ${rs(q.des-alvo.des)}. Escolham juntos o que pode esperar um mês.`]:falta>0?[`Faltam ${rs(falta)} para o futuro. Comece com uma parte e aumente aos poucos.`]:['Está tudo dentro. Marque um dia para rever.']}
+  if(v.v===1)mu.push('A renda muda todo mês? Refaça a conta com o menor mês dos últimos seis.');
+  const lin=[['Necessidades',q.nec,alvo.nec],['Desejos',q.des,alvo.des],['Futuro',q.fut,alvo.fut]].map(([t,h,a])=>[t,rs(a),`${rs(h)}, ou ${pc(h,q.renda)}`,h===a?'Certo':`${rs(h-a)} ${h>a?'acima':'abaixo'}`]);if(q.sem)lin.push(['Sem dono',rs(0),`${rs(q.sem)}, ou ${pc(q.sem,q.renda)}`,'Sem destino']);
+  return{cor,rot,tit,sub,bl:[{t:`O seu mês na régua ${com}`,tab:[['Pote','Régua','Hoje','Diferença'],lin]},{t:'A mudança deste mês',l:mu},
+    {t:'Para continuar a conversa com o Claude',ed:`Quero dividir o meu mês em necessidades, desejos e futuro. A renda líquida é ${rs(q.renda)}. Hoje são ${rs(q.nec)} em necessidades, ${rs(q.des)} em desejos e ${rs(q.fut)} no futuro.\n\nVou colar os gastos por categoria, sem nomes nem números de conta. Sugira uma mudança só, a de maior efeito, e mostre a conta. Se um gasto puder entrar em duas partes, pergunte.\n\nNão me dê bronca e não sugira empréstimo nem investimento.`},
+    {lk:[['Aula: A régua 50/30/20','#aula-regua'],['Aula: Orçamento da família','#aula-orcamento']]}],ps:[['Riscar','Escreva para que serve o dinheiro deste mês.'],['Separar','Ponha cada gasto em um pote só.'],['Provar','Confira se as partes somam o que entrou.'],['Medir','Compare com a régua no fim do mês.'],['Assinar','A decisão é de quem divide as contas.']]}};
+const F={id:'regua',aula:'regua',mais:['orcamento'],n:'A minha régua',f:'Quatro valores do seu mês. Veja a régua para começar e a mudança de maior efeito.',tr:'Faça primeiro com um dos exemplos. Depois, com o último mês da sua casa.',bt:'Ver a minha régua',
+ cp:[{k:'r',tp:'numero',t:'Quanto chega por mês, já com os descontos (R$)',min:1,max:1e6,dec:1},{k:'n',tp:'numero',t:'Necessidades: casa, mercado, transporte, saúde, escola e bichos (R$)',min:0,max:1e6,dec:1},{k:'d',tp:'numero',t:'Desejos: comer fora, lazer, roupas e presentes (R$)',min:0,max:1e6,dec:1,op1:1},{k:'f',tp:'numero',t:'Futuro: reserva e parcelas de dívida (R$)',min:0,max:1e6,dec:1,op1:1},{k:'v',tp:'escolha',t:'A renda muda todo mês?',op:['Não','Sim']}],
+ ex:[['Família Moreira',{r:6550,n:4016.2,d:700,f:1333.03,v:0}],['Metade sem anotação',{r:4551.4,n:2155.5,d:270,f:209.9,v:0}],['Uma pessoa só',{r:3200,n:1920,d:640,f:320,v:0}],['Contas muito altas',{r:2800,n:2240,d:200,f:150,v:1}]],faz};
+if(!L.some(f=>f.id===F.id))L.splice(L.findIndex(f=>f.id==='dividas'),0,F);
+})(typeof window==='object'?window:globalThis);

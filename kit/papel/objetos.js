@@ -309,3 +309,80 @@ O.interfonao=(t,toca=0)=>em(toca?Math.sin(doze(t)*30)*3:0,0,peca(corta(150,220,4
 O.coador=t=>recorta(`<path d="M20 30H180L122 124H78Z" fill="${C.mar}"/><path d="M34 40H166L160 52H40Z" fill="${C.mae}"/><path d="M52 150H148L138 240H62Z" fill="${C.ceu}"/><path d="M57 192H143L138 240H62Z" fill="#5b3420"/>`)+`<path d="M100 126V${n1(168+(doze(t)*40%24))}" stroke="#5b3420" stroke-width="7" stroke-linecap="round"/>`+[0,1,2].map(i=>reta(`M${70+i*30} 16q-12-18 0-34t0-30`,C.pap,6)).join('');
 // quem mora na casa do Teco
 const SONIA={pele:'#d9a27a',cabelo:'#c9c4ba',tipo:'coque',roupa:C.azu,gola:C.pap,oculos:1,rugas:1},NEIDE={pele:'#6b432c',cabelo:'#8d8a82',tipo:'cacho',roupa:C.tom,rugas:1,brinco:C.am};
+
+// régua de madeira do mês. w x 112. a e b: tamanho das duas primeiras partes, em %, e podem andar. rot: os três números escritos
+O.regua=(a,b,rot,w=1000)=>peca(corta(w,112,21,1.700,60),'#efd394',lista(51,i=>`<path d="M${n1(i*w/50)} 0V${i%5?15:28}" stroke="${C.mae}" stroke-width="${i%5?3:5}"/>`)+[a,a+b].map(p=>`<path d="M${n1(p*w/100)} -16V122" stroke="${C.ver}" stroke-width="10" stroke-linecap="round"/>`).join('')+[a/2,a+b/2,(a+b+100)/2].map((p,i)=>txt(rot[i],p*w/100,88,54,{a:'middle'})).join(''));
+// as cores dos três potes, iguais nos dois vídeos: necessidades, desejos, futuro
+const POTES=[['#2f6a76',C.pap],[C.tom,C.pap],[C.am,C.tin]];
+// quem mora na casa dos Moreira
+const MOREIRA={ana:{pele:'#a06a45',cabelo:'#2a1a12',tipo:'cacho',roupa:C.mos,gola:C.pap,brinco:C.ver},davi:{pele:'#e0a980',cabelo:'#3a2718',tipo:'topete',roupa:C.pet}};
+// casa pequena. 240 x 300. luz: janela acesa
+O.casinha=(luz=1,cor=C.ros)=>recorta(`<path d="M168 24H196V84H168Z" fill="${C.mae}"/><path d="M20 118H220V300H20Z" fill="${cor}"/><path d="M0 128L120 10L240 128Z" fill="${C.ver}"/><path d="M136 300V204H192V300Z" fill="${C.mad}"/><path d="M46 158H112V224H46Z" fill="${luz?C.am:'#23303a'}"/>`)+`<path d="M79 158V224M46 191H112" stroke="${C.tin}" stroke-width="5"/><circle cx="180" cy="254" r="5" fill="${C.am}"/>`;
+
+/* ---------- investir com pouco ---------- */
+// quem divide a casa nas aulas de investir
+const CASA2={bia:{pele:'#c98a5e',cabelo:'#1d120c',tipo:'black',roupa:C.ros,brinco:C.ver},carol:{pele:'#f0c39b',cabelo:'#8a3f1d',tipo:'liso',roupa:C.azu,gola:C.pap}};
+// vaso de barro com a muda. 220 x 340, com a terra em y 210. q: 0 só terra, 1 planta grande. t balança
+O.muda=(q=0,t=0,cor='#b5532a')=>{const h=Math.max(0,q)*196,n=Math.max(1,Math.round(q*4)),g=Math.sin(t*1.3)*2,fo=(y,l,z)=>`<path transform="translate(110 ${n1(y)}) scale(${n1(l*z*100)/100} ${n1(z*100)/100})" d="M0 0C20-34 62-40 92-12C66 18 26 16 0 0Z" fill="${l>0?C.fol:'#3f8a50'}"/>`;
+  return(h>5?recorta(`<g transform="rotate(${n1(g)} 110 216)"><path d="M110 224V${n1(214-h)}" stroke="#2f7d3c" stroke-width="12" stroke-linecap="round"/>${lista(n,i=>{const y=216-h+i*(h/(n+.4)),z=.42+q*.34+i*.1;return fo(y,1,z)+fo(y+13,-1,z)})}</g>`):'')
+   +recorta(`<path d="M32 232H188L172 340H48Z" fill="${cor}"/><path d="M20 204H200V240H20Z" fill="#cf6f43"/>`)+`<ellipse cx="110" cy="206" rx="82" ry="10" fill="#4a2c1a"/>`};
+// regador com o bico para a esquerda. 280 x 200; a água sai em (24, 40)
+O.regador=(cor=C.azu)=>recorta(`<path d="M150 66C150-16 266-16 266 70V130" fill="none" stroke="${C.tin}" stroke-width="17"/><path d="M108 66H238L250 196H96Z" fill="${cor}"/><path d="M112 104L46 34L28 50L104 160Z" fill="${cor}"/><path d="M4 48L48 4L64 22L20 66Z" fill="${C.pap}"/>`)+`<path d="M108 104H240" stroke="${C.pap}" stroke-width="7" opacity=".7"/>`;
+// gotas que caem de (0,0). h: altura da queda. n: quantas
+O.gotas=(t,h=150,n=5,cor='#8fd0ee')=>lista(n,i=>{const k=((t*1.3+i*.37)%1+1)%1;return`<path d="M${i*17-n*8} ${n1(k*h)}q-10 16 0 23q10-7 0-23Z" fill="${cor}" stroke="${C.tin}" stroke-width="2"/>`});
+// guarda-chuva aberto. 300 x 340
+O.guarda=(cor=C.pet,c2='#5b97a3')=>recorta(`<path d="M150 20V298a26 26 0 0 0 52 0" fill="none" stroke="${C.mad}" stroke-width="15" stroke-linecap="round"/><path d="M0 152Q10 14 150 8Q290 14 300 152Q262 122 226 152Q188 122 150 152Q112 122 74 152Q38 122 0 152Z" fill="${cor}"/><path d="M74 152Q84 42 150 8Q216 42 226 152Q188 122 150 152Q112 122 74 152Z" fill="${c2}"/>`);
+// manga da feira. 170 x 210. o: partes que ainda tem: casca, polpa, caroço, e a mordida
+O.manga=({casca=1,caroco=0,morde=0}={})=>recorta(`<path d="M106 14C152 22 174 66 165 114C154 170 104 206 56 198C16 190 2 156 10 116C20 66 54 4 106 14Z" fill="${casca?C.tom:C.am}"/>${casca?`<path d="M106 14C152 22 174 66 165 114C154 170 104 206 56 198C104 182 140 134 138 84C137 54 126 30 106 14Z" fill="#f29a1f"/><path d="M106 14C80 10 56 24 40 46C66 50 96 42 118 20Z" fill="${C.fol}"/>`:''}${morde?`<path d="M180 62C142 66 130 96 144 116C124 128 126 160 150 168L204 150V60Z" fill="${typeof morde==='string'?morde:C.pet}"/>`:''}`)+(casca?`<path d="M106 16q-2-16 10-24" stroke="${C.mad}" stroke-width="10" fill="none" stroke-linecap="round"/>`+recorta(`<path d="M114-4q38-30 72 0q-40 24-72 0Z" fill="#3f8a50"/>`):'')+(caroco?`<path d="M96 62C124 66 128 98 116 126C104 154 74 160 62 136C50 108 66 58 96 62Z" fill="${C.mae}" stroke="${C.tin}" stroke-width="3"/>`:'');
+// banca de feira. 620 x 440: toldo, tábua e frutas
+O.banca=()=>recorta(`<path d="M34 80H52V440H34ZM568 80H586V440H568Z" fill="${C.mad}"/><path d="M14 290H606V440H14Z" fill="${C.mad}"/>`)+recorta(lista(8,i=>`<path d="M${n1(i*77.5)} 0H${n1(i*77.5+77.5)}V92A38.8 32 0 0 1 ${n1(i*77.5)} 92Z" fill="${i%2?C.pap:C.ver}"/>`))+recorta(lista(3,i=>lista(5-i,j=>`<circle cx="${84+j*52+i*26}" cy="${264-i*40}" r="27" fill="#ee8a1d"/>`)))+recorta(lista(3,i=>lista(4-i,j=>`<ellipse cx="${372+j*58+i*29}" cy="${266-i*42}" rx="31" ry="26" fill="${(i+j)%2?C.tom:C.am}"/>`)))+recorta(`<path d="M0 284H620V318H0Z" fill="${C.mae}"/>`);
+// bolso de calça. 320 x 300
+O.bolso=(cor='#3b5f8a')=>recorta(`<path d="M0 0H320V210L160 300L0 210Z" fill="${cor}"/><path d="M0 0H320V48H0Z" fill="#2c486b"/>`)+`<path d="M16 62V202L160 283L304 202V62" fill="none" stroke="${C.am}" stroke-width="5" stroke-dasharray="14 10"/>`;
+// escova de dentes com creme. 390 x 70
+O.escova=(cor=C.tom)=>recorta(`<path d="M0 44Q0 28 16 28H250Q270 28 286 34H390V58H286Q268 64 250 64H16Q0 64 0 44Z" fill="${cor}"/>${lista(6,i=>`<path d="M${292+i*16} 6h13v30h-13z" fill="${i%2?C.ceu:C.pap}"/>`)}<path d="M288 8q8-22 26-12q12-16 26-4q14-12 26 4q18-2 20 12H288Z" fill="${C.pap}"/>`);
+// pirâmide de gente. 420 x 360. n: fileiras. cai: 0 a 1, desmancha
+O.piramide=(n=4,cai=0)=>lista(n,l=>lista(l+1,i=>{const r=((i*2+l)%3-1)*40*cai;return em(165-l*52+i*104+r*1.4,l*88+cai*(3-l)*58,recorta(`<path d="M0 92Q4 52 45 52Q86 52 90 92Z" fill="${[C.am,C.tom,C.ceu,C.fol,C.ros][(l*2+i)%5]}"/><circle cx="45" cy="29" r="25" fill="${['#b87650','#e0a980','#8a5535'][(l+i)%3]}"/>`),r)}));
+// cédula inventada. 230 x 112. v: só o número
+O.cedula=(v,cor='#8fc29a')=>peca(corta(230,112,9,1.3),cor,`<path d="M12 12H218V100H12Z" fill="none" stroke="${C.pet}" stroke-width="4"/><circle cx="62" cy="56" r="28" fill="none" stroke="${C.pet}" stroke-width="4"/><path d="M62 78C44 62 46 42 62 34C78 42 80 62 62 78Z" fill="${C.pet}"/>`+txt(v,152,78,62,{a:'middle',cor:C.pet}));
+// anda aos pulos pelos pontos P, um a cada hora de T. Devolve [x, y]
+const pulo=(t,T,P,d=.45,h=70)=>{let p=P[0];T.forEach((k,i)=>{if(t<k)return;const q=lim((doze(t)-k)/d),e=q*q*(3-2*q),a=P[i?i-1:0];p=[mist(a[0],P[i][0],e),mist(a[1],P[i][1],e)-Math.sin(e*3.1416)*h]});return p};
+
+// ---------- confeitaria (MiniERP): Joana e Otávio, sócios da Três Colheres ----------
+O.brigadeiro=(r=40)=>recorta(`<path d="M${n1(-r*1.04)} ${n1(r*.3)}L${n1(-r*.7)} ${n1(r*1.12)}H${n1(r*.7)}L${n1(r*1.04)} ${n1(r*.3)}Z" fill="${C.am}"/><circle r="${r}" fill="#54301d"/>`)+lista(11,i=>{const a=i*2.4,q=r*(.2+(i%4)*.19);return`<path d="M${n1(Math.cos(a)*q)} ${n1(Math.sin(a)*q-r*.12)}l${n1(Math.cos(a*3)*r*.17)} ${n1(Math.sin(a*3)*r*.17)}" stroke="${i%3?'#a86c44':'#f0d9b5'}" stroke-width="${n1(r*.1)}" stroke-linecap="round"/>`});
+// bolo de pote, 130 x 150
+O.potinho=(cor=C.ver)=>recorta(`<path d="M10 30H120L110 150H20Z" fill="#f6ead4"/><path d="M2 10H128V34H2Z" fill="${cor}"/>`)+`<path d="M13 58H117L115 82H15Z" fill="#7a4526"/><path d="M17 104H113L111 128H19Z" fill="#7a4526"/><path d="M28 42L35 142" stroke="#fff" stroke-width="7" opacity=".6"/>`;
+// fatia de torta, 190 x 130
+O.fatia=(cor=C.ros)=>recorta(`<path d="M0 62L150 16L190 54V130H0Z" fill="${cor}"/>`)+`<path d="M0 62L150 16L190 54Z" fill="#fff3df"/><path d="M0 96H190" stroke="#fff3df" stroke-width="13"/><circle cx="122" cy="30" r="15" fill="${C.ver}"/>`;
+// bolo inteiro no pedestal, 260 x 226
+O.bolo=(cor=C.ros)=>recorta(`<path d="M30 70Q30 40 60 40H200Q230 40 230 70V170H30Z" fill="${cor}"/><path d="M0 168H260V188H0ZM110 186H150L172 226H88Z" fill="${C.cin}"/>`)+`<path d="M30 78q20 34 40 0t40 0t40 0t40 0t40 0V66Q230 40 200 40H60Q30 40 30 66Z" fill="#fff3df"/><circle cx="130" cy="30" r="17" fill="${C.ver}"/>`;
+// copo de suco, 100 x 184
+O.suco=(cor=C.tom)=>em(0,20,recorta(`<path d="M60 34L82-18" stroke="${C.ver}" stroke-width="10"/><path d="M6 20H94L84 164H16Z" fill="#dcecf0"/>`)+`<path d="M10 54H90L82 158H18Z" fill="${cor}"/><path d="M28 64L33 150" stroke="#fff" stroke-width="6" opacity=".5"/>`);
+// forno aceso, 320 x 330
+O.fogao=(t=0)=>recorta(`<path d="M0 0H320V330H0Z" fill="#d9d2c2"/>`)+`<path d="M0 0H320V54H0Z" fill="${C.tin}"/>${lista(4,i=>`<circle cx="${52+i*46}" cy="27" r="13" fill="${C.cin}"/>`)}<path d="M30 92H290V286H30Z" fill="${C.tin}"/><path d="M48 124H272V270H48Z" fill="#f08a2a" opacity="${n1(.72+.2*Math.sin(doze(t)*6))}"/><path d="M52 106H268" stroke="${C.cin}" stroke-width="12" stroke-linecap="round"/><path d="M48 226H272" stroke="${C.tin}" stroke-width="7"/>`;
+// estante: n prateleiras de p de altura. O tampo da prateleira i fica em y = (i+1)*p-10
+O.estante=(n=2,w=560,p=150)=>recorta(`<path d="M0 0H20V${n*p+24}H0ZM${w-20} 0H${w}V${n*p+24}H${w-20}Z" fill="${C.mae}"/>`+lista(n,i=>`<path d="M0 ${(i+1)*p-10}H${w}V${(i+1)*p+12}H0Z" fill="${C.mad}"/>`));
+// gangorra, 760 de largura: g graus (negativo sobe o lado direito). O que vai em cima termina em y = 0
+O.gangorra=(g=0,esq='',dir='',w=760)=>recorta(`<path d="M${w/2-64} 210L${w/2} 66L${w/2+64} 210Z" fill="${C.pet}"/>`)+`<g transform="rotate(${n1(g)} ${w/2} 62)">${recorta(`<path d="M0 48H${w}V76H0Z" fill="${C.mad}"/>`)}<g transform="translate(120 46)">${esq}</g><g transform="translate(${w-120} 46)">${dir}</g></g>`;
+// peso com nome: base em y = 0, centrado em x = 0
+O.peso=(s,cor=C.tin,w=190,h=70,tin=C.pap,z=32)=>em(-w/2,-h,recorta(`<path d="M12 0H${w-12}L${w} ${h}H0Z" fill="${cor}"/>`)+txt(s,w/2,h*.5+z*.34,z,{a:'middle',cor:tin}));
+// ponteiro do tanque, 360 x 214: q de 0 (vazio) a 1 (cheio)
+O.tanque=(q=.5,luz=0)=>recorta(`<path d="M0 190A180 180 0 0 1 360 190V214H0Z" fill="${C.tin}"/>`)+lista(5,i=>`<path d="M180 28V56" stroke="${i?C.pap:C.ver}" stroke-width="9" transform="rotate(${-72+i*36} 180 190)"/>`)+(luz?`<circle cx="180" cy="120" r="40" fill="${C.ver}" opacity=".35"/>`:'')+`<circle cx="180" cy="120" r="22" fill="${luz?C.ver:'#4b5557'}"/><path d="M172 190L180 64L188 190Z" fill="${C.am}" transform="rotate(${n1(-72+q*144)} 180 190)"/><circle cx="180" cy="190" r="18" fill="${C.cin}"/>`;
+// foto de papel e tira de filme com n quadros
+O.polaroide=(d='',w=300,h=330)=>peca(corta(w,h,23,1.5),C.pap,`<path d="M20 20H${w-20}V${h-72}H20Z" fill="#cfe2e8"/>`+d);
+O.filme=(n=4,f=()=>'',w=190,h=150)=>recorta(`<path d="M0 0H${n*w+20}V${h+70}H0Z" fill="${C.tin}"/>`)+lista(n*4,i=>`<path d="M${n1(14+i*w/4)} 10h22v16h-22ZM${n1(14+i*w/4)} ${h+44}h22v16h-22Z" fill="${C.pap}"/>`)+lista(n,i=>`<g transform="translate(${i*w+18} 36)"><path d="M0 0H${w-16}V${h-2}H0Z" fill="#cfe2e8"/>${f(i)}</g>`);
+// gaveta do caixa, 360 x 170: q de 0 (fechada) a 1 (aberta)
+O.caixaReg=(q=1)=>recorta(`<path d="M0 0H360V64H0Z" fill="${C.pet}"/><path d="M${n1(-12*q)} 60H${n1(360+12*q)}V${n1(66+96*q)}H${n1(-12*q)}Z" fill="${C.cin}"/>`)+`<path d="M150 30H210" stroke="${C.pap}" stroke-width="9" stroke-linecap="round"/>`+(q>.5?lista(3,i=>`<path d="M${14+i*114} 84H${116+i*114}V${n1(56+96*q)}H${14+i*114}Z" fill="#4b5557"/>`):'');
+// máquina que calcula sozinha, 300 x 250
+O.conta=(t,nome,n,cor=C.pet,gira=1)=>recorta(`<path d="M20 0H280Q300 0 300 20V250H0V20Q0 0 20 0Z" fill="${cor}"/>`)+`<path d="M26 74H274V158H26Z" fill="${C.tin}"/>`+txt(nome,150,52,38,{a:'middle',cor:C.pap})+txt(n,150,136,56,{a:'middle',cor:C.am})+[[86,206,30],[150,206,24],[210,206,32]].map(([x,y,r],i)=>`<g transform="translate(${x} ${y}) rotate(${n1((i%2?-1:1)*doze(t)*80*gira)})">${lista(8,k=>`<path d="M-6 ${-r-6}H6V0H-6Z" fill="${C.cin}" transform="rotate(${k*45})"/>`)}<circle r="${r}" fill="${C.cin}"/><circle r="${n1(r*.36)}" fill="${cor}"/></g>`).join('');
+// pedido escrito à mão: folha com cabeçalho fixo, e cada linha de L aparece letra por letra na hora h[j]
+O.pedido=(t,s,L,h,cor=[],dur=.7)=>{const F=`700 52px ${MAO}`,W=x=>mede(x,F),y=j=>250+j*80,i=h.filter(k=>t>k).length-1,k=i<0?0:lim((doze(t)-h[i])/dur);
+  return bota(t,{x:200,y:104,w:880,h:476,g:-1,t0:s.c+.03,de:'baixo',dur:.4,sd:3},()=>peca(corta(874,470,12,2),C.pap,`<path d="M0 0H872V74H0Z" fill="${C.azu}"/>`+txt('Pedido ao Claude',40,52,44,{cor:C.pap})+lista(4,j=>`<path d="M36 ${y(j)-86}H838" stroke="#b9cfe0" stroke-width="3"/>`)))
+   +L.map((x,j)=>{const q=lim((doze(t)-h[j])/dur),w=W(x);return q>0?`<svg x="250" y="${y(j)-58}" width="${n1((w+30)*q)}" height="92" viewBox="0 0 ${n1((w+30)*q)} 92">${mao(x,w/2+8,58,52,cor[j]||C.tin)}</svg>`:''}).join('')
+   +(t<s.fim-.3?em(i<0?560:250+(W(L[i])+20)*k,(i<0?240:y(i))-26,O.escreve(),0,.900):'')};
+const TRES={joana:{pele:'#7a4a2e',cabelo:'#1d120c',tipo:'coque',roupa:C.ver,brinco:C.am},otavio:{pele:'#e6b08a',cabelo:'#5a3a22',tipo:'curto',roupa:C.pet,barba:'#5a3a22'}};
+// Joana usa avental
+O.tres=(q,t=0,o={})=>O.gente({...TRES[q],pisca:pisca(t+(q==='joana'?0:1.3)),...o})+(q==='joana'?`<path d="M82 300V262Q120 248 158 262V300Z" fill="${C.pap}"/><path d="M84 264L74 232M156 264L166 232" stroke="${C.pap}" stroke-width="8"/>`:'');
+// parede da cozinha
+O.cozinha=(a='#e9cfae',b='#f2dfc5')=>fundo(a,memo('coz'+a,()=>lista(23,i=>`<path d="M${i*92-400} -300V900M-500 ${i*92-180}H1800" stroke="${b}" stroke-width="5"/>`)));
+// vitrine de doces, w x 210
+O.vitrine=(w=520)=>recorta(`<path d="M0 0H${w}V210H0Z" fill="${C.mae}"/><path d="M-12 -14H${w+12}V16H-12Z" fill="${C.mad}"/>`)+`<path d="M18 26H${w-18}V158H18Z" fill="#dcecf0"/>`+lista(2,j=>lista(Math.floor((w-40)/96),i=>(i+j)%3===2?em(62+i*96-34,62+j*62-22,O.fatia(),0,.360):em(62+i*96,68+j*62,O.brigadeiro(24))))+`<path d="M40 32L108 32L62 152H32Z" fill="#fff" opacity=".45"/>`;

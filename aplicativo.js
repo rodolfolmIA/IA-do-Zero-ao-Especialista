@@ -9,6 +9,10 @@ const tr=(n,t=24)=>`<svg class="apl-d" width="${t}" height="${t}" viewBox="0 0 2
 // o que o aplicativo tem a ver com cada aula do assunto: [frase, tela que o exemplo abre]. Aula nova no assunto precisa de uma linha aqui
 const NAS_AULAS={
 orcamento:['Pratique esta aula nele: fale um gasto, fotografe uma nota e feche o mês com o extrato de treino, até o carimbo.','extratos'],
+regua:['Encha os envelopes uma vez. O aplicativo divide o mês em três e mostra um passo por vez.','regua'],
+investir:['Veja nele quanto custa um mês. É o primeiro número da sua reserva.','inicio'],
+'investir-escolher':['Antes de decidir, veja nele quanto sobra de verdade no mês.','inicio'],
+'investir-rotina':['Anote nele, em Guardar, o valor de cada mês.','inicio'],
 dividas:['Monte nele a sua fila. Ele mostra em que mês cada dívida acaba e quanto de juro você deixa de pagar.','dividas'],
 'app-familia':['Abra em outra aba e acompanhe esta aula passo a passo.','inicio'],
 tv:['A TV foi parcelada? Anote a compra uma vez, e as parcelas entram sozinhas nos outros meses.','lancar'],
@@ -44,7 +48,7 @@ const atalho=a=>tem(a)?`<a class="apl-b" href="${APP}" ${NOVA} aria-label="Abrir
 /* ---------- a página #aplicativo ---------- */
 const passos=x=>`${x.modos.map(m=>`<div><h3>${E(m.t)}</h3><ol>${m.p.map(p=>`<li><span>${neg(p)}</span></li>`).join('')}</ol></div>`).join('')}<p>${E(x.depois)}</p>${x.botao?`<p class="nota">${E(F.curto)}</p>`:''}`;
 const fontes=l=>l.map(([t,u])=>`<a href="${E(u)}" ${NOVA}>${E(t)}</a>`).join(', ');
-const aulas=()=>C.aulas.filter(a=>['orcamento','dividas','app-familia'].includes(a.id));
+const aulas=()=>C.aulas.filter(a=>['orcamento','regua','dividas','investir','investir-escolher','investir-rotina','app-familia'].includes(a.id));
 function pagina(h){const meu=F.aparelho(),q=F.qr.n+8;
   app.innerHTML=`<div class="apl apl-h w"><section><div class="apl-a"><div><div class="apl-t"><a href="${APP}" ${NOVA} aria-label="Abrir o aplicativo ${F.nome}">${icone(104)}</a><h1>${F.nome}</h1></div><p>${F.frase} Junta os gastos, as contas e as dívidas da casa em um lugar só.</p>${onde()}${botoes()}<p class="apl-v"><a href="#aplicativo-recursos">O que ele faz</a><a href="#aplicativo-instalar">Como instalar</a><a href="#aplicativo-lgpd">LGPD</a></p></div>${telas()}</div>${aviso()}</section></div>
   <div class="w" id="aplicativo-recursos"><section><h2>Tudo o que ele faz</h2><div id="apl-usar"></div><p class="apl-s" style="margin-top:34px">Agora, um por um. Cada link abre a tela no exemplo, com os números de uma família inventada. Nada do que você fizer ali fica guardado.</p><div class="apl-r">${F.recursos.map(r=>`<div id="aplicativo-${r.id}">${tr(r.ic,34)}<div><h3>${E(r.t)}</h3><ul>${r.l.map(x=>`<li>${E(x)}</li>`).join('')}</ul><p><a href="${DEMO}#${r.ver[1]}" ${NOVA}>${E(r.ver[0])}</a></p></div></div>`).join('')}</div><p class="apl-s" style="margin-top:32px">${E(F.mais)}</p></section></div>

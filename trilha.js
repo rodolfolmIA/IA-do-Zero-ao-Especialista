@@ -5,7 +5,7 @@
 //   Assistida: todas as etapas ficam feitas, menos o quiz, que vale nota. As etapas que já existiam vão guardadas na marca, para dar para voltar atrás.
 //   Não assistida: a aula volta ao começo. Se ela tinha quiz, a nota e as etapas ficam guardadas na marca e voltam quando a pessoa marcar de novo.
 // Aula concluída = quiz respondido até o fim ou marca de assistida. As duas valem igual, também para o certificado (paginas.js).
-window.TRILHA=({C,P,$,$$,E,ico,salva,app})=>{
+window.TRILHA=({tempo,C,P,$,$$,E,ico,salva,app})=>{
 const NM={s1:'Teoria',s2:'Exemplo',s3:'Laboratório',s6:'Documentos',s7:'Exercício',s4:'Quiz',s5:'Praticar'};
 const acha=id=>C.aulas.find(a=>a.id===id),AS=C.assuntos.map(x=>({...x,aulas:C.aulas.filter(a=>a.assunto===x.id)})),selo=a=>a.bonus?' <em class="bn">Bônus</em>':'';
 const nomeEt=(a,k)=>k==='s6'&&(a.docs||[]).length===1?'Documento':NM[k];
@@ -60,7 +60,7 @@ const quantas=(T,p=P)=>`${T.aulas.filter(a=>pronta(a,p)).length} de ${T.aulas.le
 /* ---------- barra fixa da aula ---------- */
 let viva=null; // barra da aula aberta
 // mais: um atalho que o assunto da aula queira ter sempre à vista
-const barra=(a,mais='')=>{const T=trilhaDe(a);return`<div class="tri w"><div><div class="tl1"><p><b class="agora"></b> <span class="cta" role="status"></span></p>${mais}<button class="ab-t" aria-expanded="false" aria-controls="tpn"><span class="so">${E(T.nome)}:</span><span class="mo-t">Assunto:</span> aula ${T.aulas.indexOf(a)+1} de ${T.aulas.length}</button></div>
+const barra=(a,mais='')=>{const T=trilhaDe(a);return`<div class="tri w" style="--cor:${T.cor}"><div><div class="tl1"><p><b class="agora"></b> <span class="cta" role="status"></span></p>${mais}<button class="ab-t" aria-expanded="false" aria-controls="tpn"><span class="so">${E(T.nome)}:</span><span class="mo-t">Assunto:</span> aula ${T.aulas.indexOf(a)+1} de ${T.aulas.length}</button></div>
   <div class="est" role="group" aria-label="Etapas desta aula">${passos(a).map(k=>`<button data-s="${k}"><i></i><span></span></button>`).join('')}</div><div class="tpn" id="tpn" hidden></div></div></div>`};
 // recomeca: volta o quiz da página para a primeira pergunta
 function liga(a,recomeca){const T=trilhaDe(a),bs=$$('.est button'),bt=$('.ab-t'),pn=$('#tpn'),ps=passos(a);let k=-1;
@@ -93,7 +93,17 @@ function liga(a,recomeca){const T=trilhaDe(a),bs=$$('.est button'),bt=$('.ab-t')
   // exercício: conta quando houve tentativa e correção
   const x=$('#exr'),vx=()=>setTimeout(()=>{const f=$$('.cpo .fb',x),certas=f.length&&f.every(q=>q.textContent&&!q.classList.contains('x')),tentou=certas||$('#rx',x).value.trim().length>=20;if(tentou&&(certas||!$('.gab',x).hidden||!$('.cor',x).hidden))etapa(a,'s7')});
   x.addEventListener('click',vx);x.addEventListener('submit',vx);
-  pinta();viva.marca()}
+  pinta();viva.marca();relogio(a)}
+/* ---------- relógio da aula: passou de metade do tempo previsto, ela se marca sozinha. As regras moram em relogio.js ---------- */
+const ABA=Math.random().toString(36).slice(2),seg=()=>Date.now()/1000,aVista=()=>document.visibilityState!=='hidden';let rel=null,pulso=0;
+function aviso(txt,bt,f){$('.avz')?.remove();const d=document.createElement('div'),p=document.createElement('p');d.className='avz';d.setAttribute('role','status');document.body.append(d);p.textContent=txt;d.append(p);if(bt){const b=document.createElement('button');b.textContent=bt;b.onclick=()=>{d.remove();f()};d.append(b)}setTimeout(()=>{if(!d.contains(document.activeElement))d.remove()},bt?30000:8000)}
+function relogio(a){clearInterval(pulso);rel=null;$('.avz')?.remove();const li=$('.rlg');if(!window.RELOGIO||!tempo||!li||!a.min)return;const recusou=()=>P._v?.[a.id]?.[0]===0;let tocava=false;
+  const r=rel=window.RELOGIO.cria({id:a.id,min:a.min,aba:ABA,loja:tempo,pronta:()=>pronta(a),recusou,marca:()=>{assiste(a,true);aviso('Você passou da metade do tempo previsto. Esta aula está marcada como assistida.','Desfazer',()=>{assiste(a,false);aviso('Pronto. Esta aula fica como não assistida até você mudar.')})}});
+  const mostra=e=>{const t=pronta(a)||recusou()?'':`${Math.floor(e.segundos/60)} de ${Math.ceil(e.meta/60)} minutos de estudo. Depois disso, a aula se marca sozinha.`;if(li.textContent!==t)li.textContent=t};
+  const bate=()=>{if(viva?.a!==a||!li.isConnected){clearInterval(pulso);if(rel===r)rel=null;return}const t=seg(),v=$$('video').some(x=>!x.paused&&!x.ended);if(v!==tocava)r.video(tocava=v,t);const e=r.bate(t);if(e.acabou){tempo.gravar(a.id,null);clearInterval(pulso)}mostra(e)};
+  if(!aVista())r.visivel(false,seg());bate();pulso=setInterval(bate,3000)}
+for(const k of['pointerdown','keydown','scroll','touchstart','wheel'])document.addEventListener(k,()=>rel?.sinal(seg()),{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>rel?.visivel(aVista(),seg()));
 function etapa(a,k){if(feita(a,k))return;if(k!=='s4'){const s=P._s||(P._s={});(s[a.id]||(s[a.id]=[])).push(k);P._u=a.id;salva()}if(viva?.a===a)viva.pinta()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viva&&viva.bt.getAttribute('aria-expanded')==='true'){viva.abre(false);viva.bt.focus()}});
 document.addEventListener('click',e=>{if(viva&&viva.bt.isConnected&&!e.target.closest('.tri')&&e.target.isConnected)viva.abre(false)});
@@ -106,7 +116,7 @@ const partes=(q,aqui)=>q.map(x=>`<li class="${x[0]?'ok':''}"><b>${x[0]?'✓':'�
 function progresso(conta,fecho=[],refaz){const r=resumo(),t=C.trilhas[P._t],sq=r.aulas-r.quiz;
   app.innerHTML=`<div class="cab w"><section><div style="display:block"><h1>Meu progresso</h1><p>${r.aulas} de ${r.total} aulas concluídas${sq?` (${sq} sem o quiz)`:''}, ${r.pct}% do curso.${conta?'':' O progresso existe só neste navegador.'}</p><div style="max-width:720px;margin-top:16px">${fitaGeral()}</div></div></section></div>
   ${conta?`<div class="sup w"><section>${conta}</section></div>`:''}
-  <div class="w"><section><p class="vsd">Já assistiu a uma aula? Marque a caixa ao lado dela. Para voltar atrás, desmarque.</p>${t?`<h2>Sua trilha: ${E(t[0])}</h2><p style="margin-top:8px">${quantas({aulas:t[2].map(acha)})}</p>${mapa(t[2].map(acha),{caixa:true})}<div style="height:44px"></div>`:''}${AS.map((x,i)=>`<h2${i?' style="margin-top:44px"':''}>${E(x.nome)}</h2><p style="margin-top:8px">${quantas(x)}.${i?'':' Cada pedaço da fita é uma etapa da aula, da teoria à prática.'}</p>${mapa(x.aulas,{caixa:true})}`).join('')}
+  <div class="w"><section><p class="vsd">Já assistiu a uma aula? Marque a caixa ao lado dela. Para voltar atrás, desmarque.</p>${t?`<h2>Sua trilha: ${E(t[0])}</h2><p style="margin-top:8px">${quantas({aulas:t[2].map(acha)})}</p>${mapa(t[2].map(acha),{caixa:true})}<div style="height:44px"></div>`:''}${AS.map((x,i)=>`<div class="faixa" style="--cor:${x.cor}"><h2>${E(x.nome)}</h2><p style="margin-top:8px">${quantas(x)}.${i?'':' Cada pedaço da fita é uma etapa da aula, da teoria à prática.'}</p>${mapa(x.aulas,{caixa:true})}</div>`).join('')}
   <h2 style="margin-top:44px">Para fechar</h2>${P._ct?`<p style="margin-top:8px">O seu certificado foi emitido em ${dia(P._ct.em)} e continua valendo. Precisa de outra cópia? Tire a 2ª\u00a0via.</p>`:''}<ul class="cer" style="margin-top:14px">${partes(fecho,'#progresso')}</ul><div class="fim"><a class="bt${P._ct||fecho.every(x=>x[0]||x[5])?' pri':''}" href="#certificado">${P._ct?'Tirar a 2ª\u00a0via':'Ver o certificado'}</a></div></section></div>`;
   // a mesma aula pode aparecer na trilha do perfil e no assunto: a tela é refeita, e o foco volta para a mesma caixa
   $$('.cxa input').forEach((c,i)=>c.onchange=()=>{const y=scrollY;assiste(acha(c.value),c.checked);refaz?.();scrollTo(0,y);$$('.cxa input')[i]?.focus({preventScroll:true})})}

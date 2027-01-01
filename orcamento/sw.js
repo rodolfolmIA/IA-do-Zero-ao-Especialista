@@ -1,8 +1,8 @@
 // SW: faz o aplicativo abrir sem internet e recebe o que outros aplicativos compartilham com ele. Não vê nem guarda os dados da família.
 'use strict';
-const V='6e69567057'; // na publicação, vira a marca do conteúdo: mudou um arquivo, muda a versão
+const V='f584cd1ddf'; // na publicação, vira a marca do conteúdo: mudou um arquivo, muda a versão
 const CASCA='orcamento-casca-'+V,PECAS='orcamento-pecas-1',RECEBIDOS='orcamento-recebidos';
-const ARQ=['./','app.css','letra.woff2','ficha.js','contas.js','leitor.js','concilia.js','contracheque.js','agenda.js','guarda.js','olho.js','app.js','entrada.js','extrato.js','holerite.js','dividas.js','mais.js','ponte.js','inicio.js','manifest.webmanifest','icones/icone.svg','icones/icone-192.png'];
+const ARQ=['./','app.css','letra.woff2','ficha.js','contas.js','regua.js','leitor.js','concilia.js','contracheque.js','agenda.js','guarda.js','olho.js','app.js','entrada.js','extrato.js','holerite.js','dividas.js','mais.js','divisao.js','ponte.js','inicio.js','manifest.webmanifest','icones/icone.svg','icones/icone-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CASCA).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('orcamento-casca-')&&k!==CASCA||k.startsWith('orcamento-pecas-')&&k!==PECAS)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('message',e=>{if(e.data==='assume')self.skipWaiting()});

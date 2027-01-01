@@ -1,0 +1,126 @@
+{
+ "paginas": {
+  "assuntos/": {
+   "miolo": "716f24271520",
+   "em": "2027-01-01"
+  },
+  "assuntos/primeiros-passos/": {
+   "miolo": "73785aa27fd9",
+   "em": "2027-01-01"
+  },
+  "assuntos/pedir-e-conferir/": {
+   "miolo": "1e07a340f2f0",
+   "em": "2027-01-01"
+  },
+  "assuntos/ferramentas-do-dia-a-dia/": {
+   "miolo": "50fec097eed7",
+   "em": "2027-01-01"
+  },
+  "assuntos/claude-duet/": {
+   "miolo": "133742b7fefe",
+   "em": "2027-01-01"
+  },
+  "assuntos/assistentes-autonomos/": {
+   "miolo": "7412306c6a9c",
+   "em": "2027-01-01"
+  },
+  "assuntos/sistemas-e-programacao/": {
+   "miolo": "d565add72c24",
+   "em": "2027-01-01"
+  },
+  "assuntos/seguranca/": {
+   "miolo": "3552b6792d4e",
+   "em": "2027-01-01"
+  },
+  "assuntos/claude-na-empresa/": {
+   "miolo": "025dc0088efe",
+   "em": "2027-01-01"
+  },
+  "assuntos/redes-sociais/": {
+   "miolo": "1405edb416ef",
+   "em": "2027-01-01"
+  },
+  "assuntos/claude-em-casa/": {
+   "miolo": "c6f6830e32b7",
+   "em": "2027-01-01"
+  },
+  "aplicativo-orcamento-da-familia/": {
+   "miolo": "eedd8fa3c46b",
+   "em": "2027-01-01"
+  },
+  "metodo-50-30-20/": {
+   "miolo": "ef44affb9212",
+   "em": "2027-01-01"
+  },
+  "minierp-para-pequeno-negocio/": {
+   "miolo": "9d14c3494681",
+   "em": "2027-01-01"
+  },
+  "boas-vindas/": {
+   "miolo": "9badfa959dd6",
+   "em": "2027-01-01"
+  },
+  "": {
+   "miolo": "f8bc6f7468b2",
+   "em": "2027-01-01"
+  }
+ },
+ "imagens": {
+  "assuntos/primeiros-passos/previa.jpg": {
+   "fonte": "9f4fac7b5d90",
+   "saida": "94b6d8463b24"
+  },
+  "assuntos/pedir-e-conferir/previa.jpg": {
+   "fonte": "49333110ba6a",
+   "saida": "869f9b92758f"
+  },
+  "assuntos/ferramentas-do-dia-a-dia/previa.jpg": {
+   "fonte": "e7a1ce47b4b5",
+   "saida": "e7094451e715"
+  },
+  "assuntos/claude-duet/previa.jpg": {
+   "fonte": "8be7e5a29980",
+   "saida": "92a3b336a693"
+  },
+  "assuntos/assistentes-autonomos/previa.jpg": {
+   "fonte": "a71bd330b6f5",
+   "saida": "d97e25ea4482"
+  },
+  "assuntos/sistemas-e-programacao/previa.jpg": {
+   "fonte": "94d9bf7098b3",
+   "saida": "e5b92893d588"
+  },
+  "assuntos/seguranca/previa.jpg": {
+   "fonte": "8752df3b0c55",
+   "saida": "4978d7228619"
+  },
+  "assuntos/claude-na-empresa/previa.jpg": {
+   "fonte": "eb51df6ccc63",
+   "saida": "7235f028cc18"
+  },
+  "assuntos/redes-sociais/previa.jpg": {
+   "fonte": "28071ab45166",
+   "saida": "8ffcbdf54a53"
+  },
+  "assuntos/claude-em-casa/previa.jpg": {
+   "fonte": "104b88f859a3",
+   "saida": "06ec1631ada5"
+  },
+  "boas-vindas/previa.jpg": {
+   "fonte": "3ae10a067ef3",
+   "saida": "5322d27bc273"
+  },
+  "aplicativo-orcamento-da-familia/previa.jpg": {
+   "fonte": "c347198850ef",
+   "saida": "d9311dc6698b"
+  },
+  "metodo-50-30-20/previa.jpg": {
+   "fonte": "41c97274d91c",
+   "saida": "6dfd8085588a"
+  },
+  "minierp-para-pequeno-negocio/previa.jpg": {
+   "fonte": "2e5d3aae0534",
+   "saida": "9c8a3d323a71"
+  }
+ }
+}

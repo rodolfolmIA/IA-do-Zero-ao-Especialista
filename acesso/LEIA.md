@@ -38,7 +38,7 @@ Volte à planilha. Devem existir as abas **Acessos**, **Progresso**, **Configura
 4. Em **Quem pode acessar**, escolha **Qualquer pessoa**. Não escolha “Qualquer pessoa com Conta do Google”: a entrada deixaria de funcionar.
 5. Clique em **Implantar** e copie o endereço do **App da Web**, que termina em `/exec`.
 
-Para conferir, abra esse endereço no navegador. Deve aparecer: *IA do Zero ao Especialista: o serviço de acesso está no ar. Versão 3.* Se ele disser que a planilha ainda não está pronta, volte ao passo 3.
+Para conferir, abra esse endereço no navegador. Deve aparecer: *IA do Zero ao Especialista: o serviço de acesso está no ar. Versão 4.* Se ele disser que a planilha ainda não está pronta, volte ao passo 3.
 
 ### 5. Ligue o curso ao serviço
 
@@ -54,7 +54,7 @@ Abra **https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/#admin**, inform
 
 ## Atualizar a planilha
 
-Faça isto quando o painel disser que falta trocar o código, ou quando este guia falar de uma versão mais nova que a sua. Nada se perde: a lista, o progresso e as configurações continuam, e ninguém precisa entrar de novo.
+Faça isto quando o painel disser que falta trocar o código, ou quando este guia falar de uma versão mais nova que a sua. A versão 4 guarda o progresso de até 200 aulas por pessoa. A anterior foi feita para 72. Nada se perde: a lista, o progresso e as configurações continuam, e ninguém precisa entrar de novo.
 
 1. Abra a planilha e vá em **Extensões, Apps Script**.
 2. Clique dentro do código, selecione tudo (Ctrl+A) e apague.
@@ -65,7 +65,7 @@ Faça isto quando o painel disser que falta trocar o código, ou quando este gui
 
 Não use “Nova implantação”: ela cria outro endereço, e o curso continuaria falando com o antigo.
 
-Para conferir, abra o endereço que termina em `/exec`. Deve aparecer *no ar. Versão 3.* A aba **Convites** aparece sozinha, no primeiro convite. As permissões são as mesmas de antes. Se o Google pedir de novo, aceite.
+Para conferir, abra o endereço que termina em `/exec`. Deve aparecer *no ar. Versão 4.* A aba **Convites** aparece sozinha, no primeiro convite. As permissões são as mesmas de antes. Se o Google pedir de novo, aceite.
 
 ## Convites
 

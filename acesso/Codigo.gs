@@ -9,7 +9,7 @@
  * Não escreva senhas aqui. As chaves são criadas sozinhas e ficam nas propriedades do script.
  */
 
-const VERSAO = 3; // aparece quando alguém abre o endereço /exec. O painel avisa quando o código da planilha é mais antigo que a página
+const VERSAO = 4; // aparece quando alguém abre o endereço /exec. O painel avisa quando o código da planilha é mais antigo que a página
 const SITE = 'https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/'; // para onde os convites levam. O conferidor compara com marca.js
 const ABAS = {
   acessos: { nome: 'Acessos', cab: ['E-mail', 'Nome', 'Situação', 'Papel', 'Liberado em'] },
@@ -18,6 +18,8 @@ const ABAS = {
   convites: { nome: 'Convites', cab: ['E-mail', 'Nome', 'Situação', 'Convidado por', 'Enviado em', 'Respondido em', 'Decidido em', 'Código (não mexa)'] }
 };
 const CURSO = 'IA do Zero ao Especialista';
+const MAX_AULAS = 200; // quantas aulas e certificados a conta de cada pessoa guarda
+const MAX_CELULA = 45000; // o Google aceita 50.000 letras em uma célula. A folga evita perder o progresso de quem fez tudo
 const OP_CODIGO = 'Pedir código por e-mail', OP_CONVITES = 'Convites por mês de cada aluno';
 const DIAS_ALUNO = 90, DIAS_ADM = 7;
 const CONVITES_MES = 2;  // convites por mês de cada aluno, enquanto a opção não estiver em Configurações
@@ -658,18 +660,18 @@ function pacote_(x) {
   const inteiro = function (v, max) { return typeof v === 'number' && v >= 0 && v <= max && Math.floor(v) === v; };
   const etapas = function (v) { return Array.isArray(v) ? v.filter(function (q, i, a) { return /^s[1-9]$/.test(q) && q !== 's4' && a.indexOf(q) === i; }) : []; };
   if (!x || typeof x !== 'object') throw erro_('dados');
-  Object.keys(x.n || {}).slice(0, 80).forEach(function (k) { if (id.test(k) && inteiro(x.n[k], 50)) r.n[k] = x.n[k]; });
-  Object.keys(x.s || {}).slice(0, 80).forEach(function (k) {
+  Object.keys(x.n || {}).slice(0, MAX_AULAS).forEach(function (k) { if (id.test(k) && inteiro(x.n[k], 50)) r.n[k] = x.n[k]; });
+  Object.keys(x.s || {}).slice(0, MAX_AULAS).forEach(function (k) {
     const v = etapas(x.s[k]);
     if (id.test(k) && v.length) r.s[k] = v;
   });
   // marca de aula assistida: [1 sim ou 0 não, quantas vezes trocou, nota guardada, etapas guardadas]
-  Object.keys(x.v || {}).slice(0, 80).forEach(function (k) {
+  Object.keys(x.v || {}).slice(0, MAX_AULAS).forEach(function (k) {
     const m = x.v[k];
     if (id.test(k) && Array.isArray(m) && (m[0] === 0 || m[0] === 1) && inteiro(m[1], 1e6) && m[1] > 0) r.v[k] = [m[0], m[1], inteiro(m[2], 50) ? m[2] : null, etapas(m[3])];
   });
-  if (Array.isArray(x.e)) r.e = x.e.filter(function (q) { return typeof q === 'string' && /^[a-z0-9-]{1,30}:\d{1,3}$/.test(q); }).slice(0, 200);
-  if (inteiro(x.d, 200) && inteiro(x.dn, 200) && x.dn > 0 && x.d <= x.dn) { r.d = x.d; r.dn = x.dn; }
+  if (Array.isArray(x.e)) r.e = x.e.filter(function (q) { return typeof q === 'string' && /^[a-z0-9-]{1,30}:\d{1,3}$/.test(q); }).slice(0, 400);
+  if (inteiro(x.d, 600) && inteiro(x.dn, 600) && x.dn > 0 && x.d <= x.dn) { r.d = x.d; r.dn = x.dn; }
   if (inteiro(x.t, 50)) r.t = x.t;
   if (typeof x.u === 'string' && id.test(x.u)) r.u = x.u;
   if (inteiro(x.tt, 2000)) r.tt = x.tt;
@@ -678,6 +680,8 @@ function pacote_(x) {
   if (p && Array.isArray(p.n) && p.n.length === 5 && p.n.every(function (v) { return inteiro(v, 3); })) {
     r.pj = { n: p.n, por: ['eu', 'claude', 'pessoa'].indexOf(p.por) < 0 ? 'eu' : p.por, em: typeof p.em === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.em) ? p.em : '' };
   }
+  // se não couber na célula, saem primeiro as questões guardadas para rever. As aulas e as notas nunca saem
+  while (r.e.length && JSON.stringify(r).length > MAX_CELULA) r.e = r.e.slice(0, Math.floor(r.e.length / 2));
   return r;
 }
 /** A mesma aula vinda de dois aparelhos. A última troca de marca decide; sem marca, vale a soma. Precisa dar o mesmo que juntaAula, em trilha.js. */

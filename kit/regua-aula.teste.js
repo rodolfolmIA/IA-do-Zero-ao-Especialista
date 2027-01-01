@@ -1,0 +1,34 @@
+// TESTES DA AULA, DO LABORATÓRIO E DA FERRAMENTA "A MINHA RÉGUA". Nenhum número da aula é digitado e esquecido: todos são refeitos aqui pela conta do aplicativo. Rode: node kit/regua-aula.teste.js
+globalThis.window=globalThis;const b=require('./base.js'),K=require('../orcamento/contas.js'),G=require('../orcamento/regua.js');
+Object.assign(globalThis,{MARCA:b.MARCA,FATOS:b.FATOS,CONTAS:K,LEITOR:require('../orcamento/leitor.js')});require('../regras.js');const M=require('../regras-mais.js');for(const f of['vitrine','equipe','rede','lar'])require('../'+f+'.js');
+const antes={CURSO:globalThis.CURSO,DOCS:globalThis.DOCS,PLANILHAS:globalThis.PLANILHAS};for(const f of['curso','familia','bonus'])new Function('window',b.le(f+'.js'))(globalThis);const CU=globalThis.CURSO;Object.assign(globalThis,antes);
+let ok=0;const er=[],c=(x,m)=>x?ok++:er.push(m),ig=(a,x,m)=>c(JSON.stringify(a)===JSON.stringify(x),`${m}: veio ${JSON.stringify(a)}, esperado ${JSON.stringify(x)}`);
+const sem=t=>t.replace(/\u00a0/g,' '),reais=v=>sem(K.reais(v)).replace('R$ ',''),pc=(v,r)=>(Math.round(v/r*1000)/10).toFixed(1).replace('.',',').replace(',0','')+'%',ct=t=>Math.round(parseFloat(String(t).replace(/[^\d,]/g,'').replace(',','.'))*100),j=r=>sem(JSON.stringify(r));
+const A=CU.aulas.find(a=>a.id==='regua');c(A,'a aula existe');
+
+/* ---------- a aula ---------- */
+// "Qual régua usar": a tabela da aula e a da conta dizem o mesmo
+ig(A.quadro2.lin.slice(0,3).map(l=>l[1]),G.PRONTAS.map(G.nomeRegua),'as três réguas da aula');for(const[l,p]of[[0,55],[1,65],[2,75]]){c(A.quadro2.lin[l][0].includes(p+'%'),'limite '+p);ig(G.nomeRegua(G.qual(p)),A.quadro2.lin[l][1],'régua em '+p+'%')}c(/Mais de 75%/.test(A.quadro2.lin[3][0])&&G.qual(75.1)===null,'acima de 75%');
+c(/20% da renda está sem dono/.test(A.quadro2.nota)&&/não uma regra oficial/.test(A.quadro2.nota),'a nota diz o que é regra do curso');
+// "As três réguas em reais"
+const T=A.blocos.s1[0];ig(T.cab.slice(1),G.PRONTAS.map(G.nomeRegua),'cabeçalho das réguas em reais');for(const l of T.lin)G.PRONTAS.forEach((q,i)=>ig(l[i+1].split(/, | e /).map(ct),G.reparte(ct(l[0]),q),`réguas em reais, ${l[0]}, ${q}`));
+// o caso da Família Moreira, com as contas que estão dentro do próprio pedido
+const P=A.caso.p[0][1],num=x=>{const m=P.match(new RegExp(x+' ([\\d.]+,\\d\\d)'));if(!m)er.push('pedido sem '+x);return m?ct(m[1]):0},gasto=(cat,x)=>({cat,valor:num(x)}),m=G.divide({renda:ct(P.match(/líquida é R\$ ([\d.]+,\d\d)/)[1]),contas:[{valor:num('Contas da casa')}],gastos:[gasto('mercado','mercado'),gasto('transporte','transporte'),gasto('saude','saúde'),gasto('bichos','bichos'),gasto('comer','comer fora'),gasto('lazer','lazer'),gasto('pessoal','roupas')],parcelas:num('parcelas de dívida'),extra:num('valor extra na dívida'),guardar:num('reserva')});
+for(const[k,x]of[['nec','Necessidades'],['des','Desejos'],['fut','Futuro']])c(A.caso.p[0][2].includes(`${x}: ${reais(m[k])}, ou ${pc(m[k],m.renda)}`),`caso, ${x}: a conta dá ${reais(m[k])}, ou ${pc(m[k],m.renda)}`);c(A.caso.p[0][2].includes('Sem dono: '+reais(m.sem)),'caso, sem dono');c(A.caso.p[2][2].includes('R$ '+reais(m.sem)),'caso, destino');
+c(A.caso.p[1][2].includes('passavam R$ '+reais(m.nec-m.alvo.nec))&&A.caso.p[1][2].includes('faltam só R$ '+reais(m.nec-m.alvoRegua.nec))&&G.nomeRegua(m.regua)==='60/20/20','caso, réguas');
+// o exercício e o gabarito
+const X=A.ex.s.match(/R\$ [\d.]+,\d\d/g).map(ct),e=G.divide({renda:X[0],contas:[{valor:X[1],parte:'nec'},{valor:X[2],parte:'des'}],guardar:X[3]}),gb=A.ex.gabarito;c(e.sem===32000&&gb.includes(`Necessidades: ${reais(e.nec)}, ou ${pc(e.nec,e.renda)}. Passam ${reais(e.nec-e.alvo.nec).replace('.','.')}`),'gabarito, necessidades');
+c(gb.includes(`Desejos: ${reais(e.des)}, ou ${pc(e.des,e.renda)}. Ficam ${reais(e.alvo.des-e.des)} abaixo`)&&gb.includes(`Futuro: ${reais(e.fut)}, ou ${pc(e.fut,e.renda)}. Ficam ${reais(e.alvo.fut-e.fut)} abaixo`)&&gb.includes(`Sem dono: ${reais(e.sem)}, ou ${pc(e.sem,e.renda)}`)&&gb.includes(`chega a R$ ${reais(e.fut+e.sem)}`)&&e.fut+e.sem===e.alvo.fut,'gabarito, o resto');
+// o laboratório e o quadro põem cada coisa na mesma parte que o aplicativo
+const onde={Aluguel:'moradia','Ração':'bichos','Mercado do mês':'mercado','Serviço de filmes':'lazer','Entrega de comida na sexta à noite':'comer','Remédio de uso contínuo':'saude','Parcela do empréstimo':'juros','Dinheiro da reserva':'guardar','Tênis novo, com o velho ainda bom':'pessoal'};let vistos=0;
+for(const[t,r]of A.lab.itens)if(onde[t]){vistos++;const p=K.CATS.some(x=>x.id===onde[t])?G.parteDe(onde[t],{}):'nec';ig(['nec','des','fut'][r],p,'laboratório, '+t)}ig(vistos,Object.keys(onde).length,'o laboratório tem os itens conferidos');ig(A.lab.itens.filter(x=>x[1]===3).length,2,'dois casos em que a casa decide');
+// toda tela citada existe no aplicativo
+const AP=b.le('orcamento/divisao.js')+b.le('orcamento/app.js');for(const l of A.blocos.s2[0].lin)for(const x of l[1].match(/“[^”]+”/g)||[]){const t=x.slice(1,-1);c(AP.includes(t)||t==='Como o mês se divide'&&/Como o mês se \$\{m\.modo==='foi'\?'dividiu':'divide'\}/.test(AP),'a aula cita uma tela que o aplicativo não tem: '+t)}
+c(/não são monitorados/.test(A.blocos.s2[0].nota)&&/LGPD/.test(A.blocos.s2[0].nota),'aviso dos dados');c(CU.docsExtras['regua-da-familia']&&A.docs.includes('regua-da-familia'),'documento da aula');c(CU.desafio.some(x=>x[2]==='regua'),'pergunta no desafio final');c(CU.glossario.filter(x=>x[2]==='regua').length===2,'dois termos no glossário');c(CU.trilhas.some(t=>t[2].includes('regua')),'a aula está em uma trilha');
+
+/* ---------- a ferramenta ---------- */
+const F=M.FERRAS.find(f=>f.id==='regua'),ex=i=>j(F.faz(F.ex[i][1]));
+c(/régua 60\/20\/20/.test(ex(0))&&/86,20 nas necessidades/.test(ex(0))&&/500,77/.test(ex(0))&&/61,3%/.test(ex(0)),'Moreira: '+ex(0).slice(0,300));c(/um mês anotado/.test(ex(1))&&/1\.916,00/.test(ex(1))&&/42,1%/.test(ex(1)),'sem anotação');c(/320,00 do que está sem dono/.test(ex(2))&&/chega a R\$ 640,00/.test(ex(2)),'exercício: '+ex(2).slice(0,400));c(/Nenhuma régua ainda/.test(ex(3))&&/menor mês/.test(ex(3)),'contas altas');
+for(let r=1000;r<=9000;r+=400)for(let n=0;n<=1.1;n+=.1)for(const d of[0,.1,.3,.5])for(const f of[0,.05,.2,.4]){const v={r,n:r*n,d:r*d,f:r*f,v:0},x=F.faz(v);if(x.falta){c(!n&&!d&&!f,'só pede valor quando não há nenhum');continue}const t=j(x);c(!/undefined|NaN|[—–]/.test(t),'texto '+JSON.stringify(v));const q=G.divide({renda:r*100,contas:[{valor:Math.round(r*n*100),parte:'nec'},{valor:Math.round(r*d*100),parte:'des'}],guardar:Math.round(r*f*100)});c((q.passou>0)===(x.cor==='vm'),'vermelho só quando passa '+JSON.stringify(v))}
+if(require.main===module){console.log(er.length?`FALHOU ${er.length}\n${er.slice(0,10).join('\n')}`:`A régua na aula e na ferramenta: ${ok} provas certas.`);process.exit(er.length?1:0)}
+module.exports={ok:()=>ok,ruim:er};

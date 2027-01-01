@@ -48,7 +48,8 @@ for(const l of Object.values(F.fontes))for(const[t,u]of l)ok(t&&/^https:\/\/(sup
 /* ---------- a promessa no código: nada sai do aparelho por conta própria ---------- */
 {const html=O('index.html'),csp=/http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(html)?.[1]||'',regra=k=>(csp.split(';').map(x=>x.trim()).find(x=>x.startsWith(k+' '))||'').slice(k.length+1);
   ok(regra('default-src')==="'self'"&&regra('connect-src')==="'self' https://script.google.com https://script.googleusercontent.com",`orcamento/index.html: o navegador deixa o aplicativo falar com ${regra('connect-src')||'qualquer lugar'}. A promessa é só com a própria página e com o Google da família`);
-  ok(!/<(script|link|img|iframe)[^>]+(src|href)="https?:/.test(html),'orcamento/index.html carrega algo de outro site');
+  const semCanon=html.replace(/<link rel="canonical" href="([^"]+)">/,(t,u)=>u===F.endereco?'':t);ok(semCanon!==html,'orcamento/index.html: falta o endereço oficial (canonical), igual ao de ficha.js');
+  ok(!/<(script|link|img|iframe)[^>]+(src|href)="https?:/.test(semCanon),'orcamento/index.html carrega algo de outro site');
   for(const[f,t]of[...fonte,['sw.js',O('sw.js')]]){
     ok(!/sendBeacon|XMLHttpRequest|new WebSocket|EventSource|analytics|gtag\(|plausible|matomo|hotjar|sentry/i.test(t),`orcamento/${f}: tem código que mede uso ou manda dado sem avisar`);
     ok(!/method: ?['"]POST/i.test(t)||f==='ponte.js',`orcamento/${f}: envia dados. Só a ponte, que a família liga, pode enviar`);
@@ -60,7 +61,7 @@ for(const l of Object.values(F.fontes))for(const[t,u]of l)ok(t&&/^https:\/\/(sup
 /* ---------- dentro do curso: aviso em todo lugar e uma frase para cada aula ---------- */
 {for(const f of['regras','regras-mais','equipe','rede','lar'])require(`../${f}.js`);
   const antes={CURSO:globalThis.CURSO,DOCS:globalThis.DOCS,PLANILHAS:globalThis.PLANILHAS};
-  for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','autonomos','familia','casa','logistica','linkedin','instagram','jarvis','bonus'])new Function('window',b.le(f+'.js'))(globalThis);
+  for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','autonomos','familia','casa','logistica','minierp','linkedin','instagram','jarvis','investir','bonus'])new Function('window',b.le(f+'.js'))(globalThis);
   const C=globalThis.CURSO,casa=C.assuntos.find(x=>x.id==='casa').aulas;C.assuntos.forEach(s=>s.aulas.forEach(i=>{const a=C.aulas.find(x=>x.id===i);if(a)a.assunto=s.id}));
   globalThis.FICHA=F;globalThis.MARCA=MARCA;require('../aplicativo.js');
   const vistos=[],DOIS=['app-familia-instalar','app-familia-usar'];globalThis.VIDEOS=Object.fromEntries(DOIS.map(id=>[id,{dur:1}]));

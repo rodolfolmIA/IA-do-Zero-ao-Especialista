@@ -111,7 +111,7 @@ function categoria(desc,regras){
 const chaveRegra=desc=>palavras(desc).filter(p=>!/^(ltda|eireli|comercio|compra|cartao|debito|credito|pag|pagamento|pix|enviado|recebido|loja|final|parcela|bra|com|para)$/.test(p)).slice(0,3).join(' ');
 
 /* ---------- o mês ---------- */
-// dados: {cfg:{entradas,guardar,extra,limites,formas},lanc:[],contas:[],dividas:[]}
+// dados: {cfg:{entradas,guardar,guardarVem,extra,limites,formas},lanc:[],contas:[],dividas:[]}
 // conta: {id,nome,valor,dia,repete:'mensal'|'unica',data,ate,tipo:'fixa'|'fatura',forma,pagos:{'AAAA-MM':{data,valor}}}
 const cartaoSomado=(c,cfg)=>c.tipo==='fatura'&&((cfg?.formas||[]).find(f=>f.id===c.forma)||{}).detalha!==false;
 function contasDoMes(dados,mes){
@@ -128,7 +128,9 @@ function contasDoMes(dados,mes){
     if(d.apagado||d.quitada&&d.quitada<=mes&&!(d.pagos||{})[mes]||!d.parcela)continue;if(d.desde&&mes<d.desde)continue;
     if(d.restam&&d.desdeRestam&&entreMeses(d.desdeRestam,mes)>=d.restam)continue;
     const pg=(d.pagos||{})[mes];
-    saida.push({id:d.id,nome:d.nome,data:noMes(mes,d.dia||10),valor:pg?pg.valor:Math.min(d.parcela,d.saldo||d.parcela),previsto:d.parcela,pago:pg||null,tipo:'divida',cat:'juros',forma:'',essencial:!!d.essencial,repete:'mensal',
+    // a última parcela é o que falta mais o juro do mês. Sem o juro, sobraria um resto de centavos, e a dívida nunca acabaria
+    const fim=d.saldo?d.saldo+Math.round(d.saldo*(+d.juros||0)/100):d.parcela;
+    saida.push({id:d.id,nome:d.nome,data:noMes(mes,d.dia||10),valor:pg?pg.valor:Math.min(d.parcela,fim),previsto:d.parcela,pago:pg||null,tipo:'divida',cat:'juros',forma:'',essencial:!!d.essencial,repete:'mensal',
       // parcela descontada do salário: o líquido já chega sem ela. Somar de novo tiraria o mesmo dinheiro duas vezes
       naoSoma:!!d.folha,folha:!!d.folha})}
   return saida.sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:a.nome.localeCompare(b.nome))}
@@ -146,9 +148,10 @@ function resumo(dados,mes,h=hoje()){
   const cheio=id=>lanc.reduce((m,l)=>l.tipo==='entrada'&&l.renda===id&&l.inteira?Math.max(m,l.valor+(l.adiant||0)):m,0),certo=(cfg.entradas||[]).reduce((s,e)=>s+(cheio(e.id)||e.valor||0),0)+lanc.reduce((s,l)=>s+(l.tipo==='entrada'&&l.extra&&l.cat!=='fora'?l.valor:0),0);
   const entra=Math.max(certo,recebido),contas=contasDoMes(dados,mes),vale=contas.filter(c=>!c.naoSoma);
   const fixas=vale.filter(c=>c.tipo!=='divida').reduce((s,c)=>s+c.valor,0),parcelas=vale.filter(c=>c.tipo==='divida').reduce((s,c)=>s+c.valor,0);
-  const extra=(dados.dividas||[]).some(d=>!d.apagado&&!d.quitada)?cfg.extra||0:0;
+  const devendo=(dados.dividas||[]).some(d=>!d.apagado&&!d.quitada),extra=devendo?cfg.extra||0:0;
   const gastos=lanc.filter(l=>l.tipo!=='entrada'&&conta1(l)),guardado=gastos.filter(l=>l.cat==='guardar').reduce((s,l)=>s+l.valor,0);
-  const guardar=Math.max(cfg.guardar||0,guardado),cats={};let gasto=0;
+  // guardarVem: a parcela da última dívida, que passa para Guardar a partir do mês combinado
+  const vem=cfg.guardarVem,guardar=Math.max((cfg.guardar||0)+(vem&&!devendo&&mes>=vem.desde?vem.valor:0),guardado),cats={};let gasto=0;
   for(const l of gastos){if(l.cat==='guardar')continue;const k=CATS.some(c=>c.id===l.cat)?l.cat:'outros';cats[k]=(cats[k]||0)+l.valor;gasto+=l.valor}
   const receitas={};for(const l of lanc)if(l.tipo==='entrada'&&l.cat!=='fora'){const k=RECEITAS.some(c=>c.id===l.cat)?l.cat:'receita';receitas[k]=(receitas[k]||0)+l.valor}
   const paraGastar=entra-fixas-parcelas-extra-guardar,livre=paraGastar-gasto,atual=h.slice(0,7);

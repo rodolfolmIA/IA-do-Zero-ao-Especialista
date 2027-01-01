@@ -4,7 +4,7 @@ globalThis.window=globalThis;
 const b=require('./base.js'),{FATOS,MARCA}=b,K=require('../orcamento/contas.js'),Z=require('../orcamento/leitor.js');globalThis.CONTAS=K;globalThis.LEITOR=Z;
 require('../regras.js');const RM=require('../regras-mais.js');require('../equipe.js');require('../rede.js');require('../lar.js');
 const antes={CURSO:globalThis.CURSO,DOCS:globalThis.DOCS,PLANILHAS:globalThis.PLANILHAS};
-for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','autonomos','familia','casa','logistica','linkedin','instagram','jarvis','bonus','planilhas','docs'])new Function('window',b.le(f+'.js'))(globalThis);
+for(const f of['curso','duet','github','seguranca','escritorio','dicas','agentes','cloudflare','autonomos','familia','casa','logistica','minierp','linkedin','instagram','jarvis','investir','bonus','planilhas','docs'])new Function('window',b.le(f+'.js'))(globalThis);
 const CU=globalThis.CURSO,DO=globalThis.DOCS,PL=globalThis.PLANILHAS;Object.assign(globalThis,antes);
 let ok=0;const erros=[],conf=(c,m)=>{if(c)ok++;else if(erros.length<400)erros.push(m)};
 const igual=(a,x,m)=>conf(JSON.stringify(a)===JSON.stringify(x),`${m}: veio ${JSON.stringify(a)}, esperado ${JSON.stringify(x)}`),perto=(a,x,m,t=.006)=>conf(Math.abs(a-x)<=t,`${m}: a conta dá ${a}, e o texto diz ${x}`);
@@ -81,7 +81,7 @@ const MOREIRA=[{id:'cartao',nome:'Cartão Jatobá atrasado',saldo:285000,juros:1
   c.lab.recortes.forEach(x=>conf(x[1]===2||x[3]&&/^https:/.test(x[3][1]),'recorte sem fonte: '+x[0]))}
 
 /* ================= o que o assunto promete ================= */
-{const s=CU.assuntos.find(x=>x.id==='casa');igual(s.aulas,['tv','computador','casa-carro','curiosidades','orcamento','dividas','app-familia'],'ordem das aulas');
+{const s=CU.assuntos.find(x=>x.id==='casa');igual(s.aulas,['tv','computador','casa-carro','curiosidades','orcamento','regua','dividas','investir','investir-escolher','investir-rotina','app-familia'],'ordem das aulas');
   for(const i of s.aulas){const a=aula(i);conf(a.objetivos.length===4&&a.pontos.length===8&&a.quadro&&a.etapas&&a.erro&&a.caso.p.length>=3&&a.lab&&a.lab2&&a.pratica&&a.docs.length,`aula ${i}: falta uma parte da metodologia`);conf(a.docs.every(d=>DO[d]&&(DO[d].aula===i)),`aula ${i}: documento de outra aula`);
     conf(CU.desafio.some(d=>d[2]===i)&&CU.guia.some(g=>g[2]===i)&&CU.glossario.some(g=>g[2]===i),`aula ${i}: falta no desafio, no guia ou no glossário`)}
   // endereço do aplicativo: um só, e no site do curso

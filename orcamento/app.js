@@ -1,6 +1,6 @@
 // APP: o estado, os endereços das telas e as telas do dia a dia (início, contas, lançamentos e envelopes).
 // As contas ficam em contas.js, a leitura em leitor.js, os dados em guarda.js, a entrada em entrada.js, o banco em concilia.js e extrato.js,
-// as dívidas em dividas.js e o resto em mais.js.
+// as dívidas em dividas.js, a divisão do mês em regua.js e divisao.js, e o resto em mais.js.
 (raiz=>{
 'use strict';
 const C=CONTAS,G=GUARDA,A=AGENDA,$=(s,p=document)=>p.querySelector(s);
@@ -85,13 +85,13 @@ function colunas(f){const max=Math.max(...f.map(x=>x.total),1),K=[['contas','con
 TELAS.inicio=()=>{const d=D();if(!d.cfg?.pronto)return raiz.COMECO();
   const r=C.resumo(d,E.mes,H()),atual=H().slice(0,7),neste=E.mes===atual,frac=r.paraGastar>0?Math.max(0,Math.min(1,r.livre/r.paraGastar)):0,prox=neste?C.proximas(d,H(),7):r.abertas,fila=raiz.ENTRADA.espera();
   const rot=E.mes<atual?(r.livre>=0?'Sobrou':'Faltou'):r.livre<0?'Passou do que entra':neste?'Ainda dá para gastar':'Vai dar para gastar',sub=E.mes<atual?`em ${C.nomeMes(E.mes)}`:r.livre<0?'Veja abaixo onde dá para cortar':`${R(r.porDia)} por dia${neste?` até dia ${C.ultimo(E.mes)}`:''}`;
-  return`<div class="topo"><p><b>${h(d.cfg.familia||'Nossa família')}</b></p>${mesTopo()}</div><div class="duas"><div>
+  return`<div class="topo"><p><b>${h(d.cfg.familia||'Nossa família')}</b></p>${mesTopo()}</div><div class="duas tresB"><div>
   ${envelope(frac,`<h1 class="so-leitor">Início</h1><p>${rot}</p><p class="num${r.livre<0?' ruim':''}">${R(Math.abs(r.livre))}</p><p class="suave">${sub}</p>`)}
   ${fila?`<a class="bt cheio gema" style="margin-top:16px" href="#conferir">${ic('certo')} ${fila}</a>`:''}${raiz.EXTRATO.noInicio()}${raiz.PASSOS?.()||''}${recibo(r)}
   <div class="botoes"><a class="bt" href="#mes">Ver o mês por dentro</a></div></div><div>
   <section><div class="cab"><h2>${neste?'Contas da semana':'Contas em aberto'}</h2><a href="#contas">Ver todas</a></div>${prox.length?`<ul>${prox.slice(0,4).map(c=>`<li>${boleto(c)}</li>`).join('')}</ul>${prox.length>4?`<p style="margin-top:10px"><a href="#contas">Mais ${prox.length-4}</a></p>`:''}`:`<p>${neste?'Nada vence nos próximos 7 dias.':'Nenhuma conta em aberto.'}</p>`}</section>
-  <section><div class="cab"><h2>Envelopes</h2><a href="#limites">Mudar limites</a></div>${r.envelopes.length?`<div class="envs">${r.envelopes.map(mini).join('')}</div>`:`<div class="papel vazio"><p>Diga quanto cada tipo de gasto pode levar por mês. A nota de cada envelope afunda conforme o dinheiro sai.</p><a class="bt forte" href="#limites">Encher os envelopes</a></div>`}</section>
-  <section><h2>O que já está comprometido</h2><p>Antes de parcelar, olhe os próximos meses.</p>${colunas(C.futuro(d,E.mes,6))}</section></div></div>`};
+  <section><div class="cab"><h2>Envelopes</h2><a href="#limites">Mudar limites</a></div>${r.envelopes.length?`<div class="envs">${r.envelopes.map(mini).join('')}</div>`:`<div class="papel vazio"><p>Diga quanto cada tipo de gasto pode levar por mês. A nota de cada envelope afunda conforme o dinheiro sai.</p><a class="bt forte" href="#limites">Encher os envelopes</a></div>`}</section></div>
+  <div>${raiz.DIVISAO.cartao()}<section><h2>O que já está comprometido</h2><p>Antes de parcelar, olhe os próximos meses.</p>${colunas(C.futuro(d,E.mes,6))}</section></div></div>`};
 
 /* ---------- contas ---------- */
 TELAS.contas=()=>{const d=D(),r=C.resumo(d,E.mes,H()),ab=r.contas.filter(c=>!c.pago),pg=r.contas.filter(c=>c.pago);
@@ -128,7 +128,7 @@ TELAS.lanc=id=>{const novo=id==='novo',l=novo?{tipo:'gasto',data:H(),pessoa:eu()
 /* ---------- limites e o mês por dentro ---------- */
 TELAS.limites=()=>{const d=D(),r=C.resumo(d,E.mes,H()),m=C.media(d,E.mes),l=cfg().limites||{};
   return`${volta('inicio','Início')}<h1>Encher os envelopes</h1><div class="estreita"><p style="margin-top:8px">Depois das contas, das dívidas e do que vai guardar, sobram <b>${R(Math.max(0,r.paraGastar))}</b> por mês. Divida esse valor.</p>
-  <form data-form="limites" class="campos" data-total="${r.paraGastar}"><p class="papel" id="faltaDividir" role="status"></p>${C.CATS.filter(c=>!c.fora&&!c.plano&&c.id!=='juros').map(c=>`<label style="display:grid;grid-template-columns:38px 1fr 132px;gap:10px;align-items:center"><span class="ico" style="display:grid;place-items:center">${ic(c.id)}</span><span>${c.nome}${m.cats[c.id]?`<small>média de ${R(m.cats[c.id])}</small>`:''}</span>${valorCampo('l_'+c.id,l[c.id],`aria-label="Limite de ${c.nome}"`)}</label>`).join('')}
+  <form data-form="limites" class="campos" data-total="${r.paraGastar}"><div class="painel"><p class="papel" id="faltaDividir" role="status"></p><div id="reguaViva"></div></div>${C.CATS.filter(c=>!c.fora&&!c.plano&&c.id!=='juros').map(c=>`<label style="display:grid;grid-template-columns:38px 1fr 132px;gap:10px;align-items:center"><span class="ico" style="display:grid;place-items:center">${ic(c.id)}</span><span>${c.nome}${m.cats[c.id]?`<small>média de ${R(m.cats[c.id])}</small>`:''}</span>${valorCampo('l_'+c.id,l[c.id],`aria-label="Limite de ${c.nome}"`)}</label>`).join('')}
   <div class="botoes"><button class="forte">Guardar limites</button>${m.meses?`<button type="button" data-f="usaMedia">Usar a média dos ${m.meses===1?'últimos 30 dias':`últimos ${m.meses} meses`}</button>`:''}</div></form></div>`};
 TELAS.mes=()=>{const d=D(),r=C.resumo(d,E.mes,H()),a=C.resumo(d,C.maisMes(E.mes,-1),H()),l=Object.entries(r.cats).sort((x,y)=>y[1]-x[1]),max=Math.max(...l.map(x=>x[1]),1),ant=C.nomeMes(C.maisMes(E.mes,-1)).replace(/ de \d+/,''),rec=Object.entries(r.receitas).sort((x,y)=>y[1]-x[1]);
   return`${volta('inicio','Início')}<div class="topo"><h1>O mês por dentro</h1>${mesTopo()}</div><div class="duas"><div>${recibo(r)}<div class="botoes"><button data-f="resumoMes">${ic('manda',20)} Enviar resumo</button><a class="bt" href="#claude/mes">${ic('balao',20)} Levar ao Claude</a></div></div>
@@ -136,7 +136,7 @@ TELAS.mes=()=>{const d=D(),r=C.resumo(d,E.mes,H()),a=C.resumo(d,C.maisMes(E.mes,
   ${rec.length?`<section><h2>De onde veio</h2><ul class="linhas papel" style="margin-top:10px">${rec.map(([k,v])=>`<li><span>${h(k?C.nomeCat(k):'Sem categoria')}</span><span class="v">${R(v)}</span></li>`).join('')}</ul></section>`:''}
   <section><h2>Tudo o que entrou e saiu</h2><div class="botoes"><a class="bt" href="#lancamentos">${ic('busca',20)} Ver lançamentos</a></div></section></div></div>`};
 function textoMes(m=E.mes){const d=D(),r=C.resumo(d,m,H()),l=Object.entries(r.cats).sort((x,y)=>y[1]-x[1]),n=t=>t.replace(/\u00a0/g,' ');
-  return n(`${cfg().familia||'Nossa família'}: ${C.nomeMes(m)}\n\nEntra: ${R(r.entra)}\nContas da casa: ${R(r.fixas)}\nDívidas: ${R(r.parcelas+r.extra)}\nGuardar: ${R(r.guardar)}\nGastos: ${R(r.gasto)}\n${r.livre>=0?'Livre':'Passou'}: ${R(Math.abs(r.livre))}\n\nPara onde foi:\n${l.map(([k,v])=>`- ${C.nomeCat(k)}: ${R(v)}${(cfg().limites||{})[k]?` de ${R(cfg().limites[k])}`:''}`).join('\n')||'- nada anotado'}\n\nContas em aberto:\n${r.abertas.map(c=>`- ${C.dataBr(c.data)} ${c.nome}: ${R(c.valor)}`).join('\n')||'- nenhuma'}`)}
+  return n(`${cfg().familia||'Nossa família'}: ${C.nomeMes(m)}\n\nEntra: ${R(r.entra)}\nContas da casa: ${R(r.fixas)}\nDívidas: ${R(r.parcelas+r.extra)}\nGuardar: ${R(r.guardar)}\nGastos: ${R(r.gasto)}\n${r.livre>=0?'Livre':'Passou'}: ${R(Math.abs(r.livre))}\n\nPara onde foi:\n${l.map(([k,v])=>`- ${C.nomeCat(k)}: ${R(v)}${(cfg().limites||{})[k]?` de ${R(cfg().limites[k])}`:''}`).join('\n')||'- nada anotado'}${(x=>x&&`\n\n${x}.`)(raiz.REGUA.linha(raiz.REGUA.doMes(d,m,H())))}\n\nContas em aberto:\n${r.abertas.map(c=>`- ${C.dataBr(c.data)} ${c.nome}: ${R(c.valor)}`).join('\n')||'- nenhuma'}`)}
 
 /* ---------- ações ---------- */
 const FACA={
@@ -156,7 +156,9 @@ const FORM={
     if(!id||v.vale!=='mes'){nova.valor=valor;if(nova.valores)nova.valores=Object.fromEntries(Object.entries(nova.valores).filter(([m])=>m<E.mes))}else if(valor!==((a.valores||{})[E.mes]??a.valor))nova.valores={...a.valores,[E.mes]:valor};
     await salva(nova,true);if(nova.data)E.mes=nova.data.slice(0,7);location.hash='contas';avisa(id?'Conta guardada.':`${nova.nome} entrou nas contas.`,id?null:{r:'Pôr na agenda',f:()=>raiz.MAIS.folhaAgenda([C.contasDoMes(D(),E.mes).find(c=>c.id===nova.id)||C.contasDoMes(D(),C.maisMes(E.mes,1)).find(c=>c.id===nova.id)])})},
   async pago(f,v){const x=E.itens.get(f.dataset.id),n=carimba(x,f.dataset.m,{data:v.data,valor:C.centavos(v.valor)||0});
-    E.bateu=x.id;fecha();await salva(n);E.bateu='';if(n.quitada&&!x.quitada)avisa(`${x.nome} acabou. A parcela dela agora ajuda na próxima dívida.`)},
+    E.bateu=x.id;fecha();await salva(n);E.bateu='';
+    // ainda há dívida: a parcela que acabou ajuda na próxima da fila. Era a última: o dinheiro ganha outro destino
+    if(n.quitada&&!x.quitada){if(D().dividas.some(d=>!d.quitada))avisa(`${x.nome} acabou. A parcela dela agora ajuda na próxima dívida.`);else raiz.DIVISAO.acabou()}},
   async lanc(f,v){const id=f.dataset.id,a=id?E.itens.get(id):{id:C.novoId(),t:'lanc',origem:'mao',criado:H()},valor=C.centavos(v.valor);if(!valor||valor<0)return avisa('Escreva o valor. Exemplo: 45,90');
     const n={...a,tipo:v.tipo,valor,data:v.data,desc:v.desc.trim(),cat:v.tipo==='entrada'?a.cat==='fora'?'fora':v.renda||'':v.cat||'outros',forma:v.tipo==='entrada'?'':v.forma||'',pessoa:v.pessoa||''},k=+v.vezes||1;
     if(!id&&k>1&&v.tipo==='gasto'){n.parc={n:1,de:k,g:n.id};n.valor=Math.round(valor/k)}
@@ -164,10 +166,13 @@ const FORM={
   async limites(f,v){const l={};for(const k in v)if(k.startsWith('l_')){const x=C.centavos(v[k]);if(x>0)l[k.slice(2)]=x}await salvaCfg({limites:l});location.hash='inicio';avisa('Limites guardados.')}};
 // a família corrige a categoria uma vez, e o aplicativo aprende o nome daquela loja
 function ensina(n,antes){if(n.tipo==='entrada'||!n.cat||!n.desc||n.cat===antes)return null;const k=C.chaveRegra(n.desc),c=cfg();if(!k||C.categoria(n.desc,c.regras)===n.cat)return null;return{id:'cfg',t:'cfg',...c,regras:{...c.regras,[k]:n.cat}}}
-function faltaDividir(){const f=$('[data-form=limites]');if(!f)return;const t=+f.dataset.total,s=[...f.querySelectorAll('[name^=l_]')].reduce((a,i)=>a+(C.centavos(i.value)||0),0),x=t-s,p=$('#faltaDividir');p.className='papel '+(x<0?'ruim':'');p.innerHTML=x===0?'<b>Todo o dinheiro já tem envelope.</b>':x>0?`Ainda falta dividir <b>${R(x)}</b>.`:`<b>Os envelopes passam ${R(-x)}</b> do que sobra. Diminua algum.`}
+function faltaDividir(){const f=$('[data-form=limites]');if(!f)return;const t=+f.dataset.total,l={};for(const i of f.querySelectorAll('[name^=l_]')){const v=C.centavos(i.value);if(v>0)l[i.name.slice(2)]=v}
+  const s=Object.values(l).reduce((a,v)=>a+v,0),x=t-s,p=$('#faltaDividir');p.className='papel '+(x<0?'ruim':'');p.innerHTML=x===0?'<b>Todo o dinheiro já tem envelope.</b>':x>0?`Ainda falta dividir <b>${R(x)}</b>.`:`<b>Os envelopes passam ${R(-x)}</b> do que sobra. Diminua algum.`;
+  // a divisão do mês acompanha o que a pessoa digita
+  $('#reguaViva').innerHTML=raiz.DIVISAO.viva(raiz.REGUA.doMes({...D(),cfg:{...cfg(),limites:l}},E.mes,H(),'combinado'))}
 
 /* ---------- desenho e navegação ---------- */
-const BARRA=[['inicio','Início','inicio'],['contas','Contas','contas'],['lancar','Lançar','mais1'],['dividas','Dívidas','dividas'],['mais','Mais','mais']],DE={conta:'contas',agenda:'contas',lanc:'inicio',lancamentos:'inicio',envelope:'inicio',limites:'inicio',mes:'inicio',conferir:'lancar',divida:'dividas',trocar:'dividas',juros:'dividas',negociar:'dividas'};
+const BARRA=[['inicio','Início','inicio'],['contas','Contas','contas'],['lancar','Lançar','mais1'],['dividas','Dívidas','dividas'],['mais','Mais','mais']],DE={conta:'contas',agenda:'contas',lanc:'inicio',lancamentos:'inicio',envelope:'inicio',limites:'inicio',mes:'inicio',regua:'inicio',conferir:'lancar',divida:'dividas',trocar:'dividas',juros:'dividas',negociar:'dividas'};
 const rota=()=>{const[t,...a]=decodeURIComponent(location.hash.slice(1)).split('/');return[TELAS[t]?t:'inicio',a.join('/')]};
 let ultima='';
 function mostra(){const[t,arg]=rota(),m=$('#tela'),k=document.activeElement?.dataset?.k,pos=document.activeElement?.selectionStart,nova=ultima!==t+'/'+arg,pronto=!!D().cfg?.pronto;
@@ -186,5 +191,5 @@ document.addEventListener('input',e=>{if(e.target.id==='busca'){E.busca=e.target
 // o aviso da ação que acabou de acontecer fica; o de antes sai quando a pessoa muda de tela
 addEventListener('hashchange',()=>{fecha();if(Date.now()-desde>900)limpaAviso();mostra()});
 
-raiz.APP={E,D,dadosDe,H,h,ic,$,cfg,ctx,salva,muda,salvaCfg,tira,guardaFila,avisa,folha,fecha,copia,manda,baixa,TELAS,FACA,FORM,opc,selCat,selForma,valorCampo,lado,volta,sumiu,quando,formas,nomeForma,nomePessoa,boleto,mostra,rota,ensina,carimba,eu,textoMes,envelope,listaDias};
+raiz.APP={E,D,dadosDe,H,h,ic,$,cfg,ctx,salva,muda,salvaCfg,tira,guardaFila,avisa,folha,fecha,copia,manda,baixa,TELAS,FACA,FORM,opc,selCat,selForma,valorCampo,lado,volta,mesTopo,sumiu,quando,formas,nomeForma,nomePessoa,boleto,mostra,rota,ensina,carimba,eu,textoMes,envelope,listaDias};
 })(window);
