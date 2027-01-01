@@ -31,7 +31,7 @@ O selo dos vídeos
   Documentos do Word e o certificado são montados na hora, com o texto atual. Não têm como ficar para trás.
 
 As páginas abertas: o que a busca encontra
-  As aulas abrem só para quem tem convite. Para a busca e para quem ainda não entrou, o site tem treze páginas abertas:
+  As aulas abrem só para quem tem convite. Para a busca e para quem ainda não entrou, o site tem quinze páginas abertas:
   ../assuntos/ (o programa), uma por assunto, ../boas-vindas/ (o vídeo), ../aplicativo-orcamento-da-familia/ e
   ../metodo-50-30-20/, com uma conta que funciona ali mesmo. Ela usa os limites de ../orcamento/regua.js.
   A página do MiniERP mora em ../minierp-para-pequeno-negocio/ (MINI, em apresenta-textos.js). Os números dela são os da aula.
